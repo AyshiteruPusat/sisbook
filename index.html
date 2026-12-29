@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sisbook — Hasil Paper Emas</title>
+<style>
+:root{--navy:#0a1128;--navy2:#101a38;--kartu:#131f42;--garis:#2a3a66;--emas:#d4af37;--emas-terang:#f0d47a;
+--teks:#f4f6fb;--redup:#b9c4dd;--plus:#34d399;--minus:#fb7185;--radius:16px}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{font-family:"Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;
+margin:0;background:var(--navy);color:var(--teks);line-height:1.6}
+.bungkus-halaman{max-width:980px;margin:0 auto;padding:0 16px 40px}
+header{background:linear-gradient(160deg,#0d1734,#0a1128 70%);border-bottom:3px solid var(--emas);
+padding:28px 16px 22px;text-align:center}
+header .dalam{max-width:980px;margin:0 auto}
+.merek{font-size:15px;letter-spacing:.35em;color:var(--emas-terang);font-weight:700;margin:0}
+h1{font-size:clamp(30px,6vw,44px);margin:6px 0 4px;line-height:1.15}
+.sub{color:var(--redup);margin:0 auto;max-width:640px}
+.angka-utama{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:22px auto 6px;max-width:760px}
+.kotak-angka{background:var(--kartu);border:1px solid var(--garis);border-radius:var(--radius);
+padding:16px 22px;flex:1 1 200px;min-width:200px}
+.kotak-angka .label{font-size:13px;letter-spacing:.12em;color:var(--redup);text-transform:uppercase;margin:0}
+.kotak-angka .nilai{font-size:clamp(30px,6vw,42px);font-weight:800;margin:2px 0;line-height:1.15;
+font-variant-numeric:tabular-nums}
+.status{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:999px;font-weight:700;
+background:#1d2c56;color:var(--emas-terang);border:1px solid var(--emas)}
+nav{position:sticky;top:0;z-index:10;background:rgba(10,17,40,.96);border-bottom:1px solid var(--garis);
+display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;color:var(--teks);text-decoration:none;font-weight:600;font-size:15px;
+padding:10px 16px;min-height:44px;display:flex;align-items:center;border:1px solid var(--garis);
+border-radius:999px;background:var(--navy2);transition:background .2s,color .2s}
+nav a:hover,nav a:focus-visible{background:var(--emas);color:#0a1128}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--emas-terang);outline-offset:2px}
+section{background:var(--navy2);border:1px solid var(--garis);border-radius:var(--radius);
+padding:22px 20px;margin:18px 0;scroll-margin-top:76px}
+h2{color:var(--emas-terang);font-size:clamp(22px,4.5vw,28px);margin:0 0 12px;
+padding-bottom:10px;border-bottom:2px solid var(--garis)}
+h3{font-size:18px;margin:20px 0 8px;color:#fff}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:16px 18px;margin:12px 0}
+.kartu h3{margin-top:0;color:var(--emas-terang)}
+.bungkus{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+.bungkus table{min-width:560px}
+td,th{padding:10px 12px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:top}
+th{color:var(--emas-terang);background:#0d1734;font-size:14px;letter-spacing:.04em}
+tr:last-child td{border-bottom:none}
+.plus{color:var(--plus);font-weight:800} .minus{color:var(--minus);font-weight:800}
+.nol{color:#e2e8f0;font-weight:800}
+.besar{font-size:clamp(34px,7vw,48px);font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums}
+.kosong{color:var(--redup)}
+.grafik{display:flex;align-items:flex-end;gap:8px;overflow-x:auto;padding:14px 4px 4px;
+border-bottom:2px solid var(--garis);min-height:130px}
+.batang{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:40px}
+.batang div{width:30px;border-radius:6px 6px 0 0}
+.batang span{font-size:12px;color:var(--redup);margin-top:6px}
+details summary{cursor:pointer;color:var(--emas-terang);font-weight:700;padding:10px 0;min-height:44px}
+ul{padding-left:22px} li{margin:6px 0}
+.grid-garapan{display:grid;grid-template-columns:1fr;gap:4px}
+@media (min-width:760px){.grid-garapan{grid-template-columns:1fr 1fr;gap:14px}
+ .grid-garapan .kartu{margin:0}}
+.kepala-garapan{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 6px}
+.jenis{color:var(--redup);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.status-garapan{font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.st-utama{background:var(--emas);color:#0a1128}
+.st-cadangan{background:#14532d;color:#86efac;border:1px solid #22c55e}
+.st-tunggu{background:#1d2c56;color:var(--redup);border:1px solid var(--garis)}
+footer{text-align:center;color:var(--redup);padding:10px 16px 30px;font-size:14px}
+@media (max-width:560px){
+ section{padding:18px 14px} .kotak-angka{min-width:140px;padding:14px}
+ table{font-size:14px} .bungkus table{min-width:500px} td,th{padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+</style></head><body>
+<header><div class="dalam">
+<p class="merek">SISBOOK</p>
+<h1>Hasil Paper Emas</h1>
+<p class="sub">Uji trading di akun demo. Uang pura-pura, tapi diperlakukan seperti uang asli.
+Halaman pribadi Boss, hanya bisa dibuka sesudah login email. Diperbarui 29 December 2026 19.26 WIB.</p>
+<div class="angka-utama">
+<div class="kotak-angka"><p class="label">Saldo demo</p><p class="nilai">$5,000.00</p></div>
+<div class="kotak-angka"><p class="label">Total hasil</p>
+<p class="nilai nol">$0.00</p>
+<p class="label">+0.00% dari $5.000</p></div>
+<div class="kotak-angka"><p class="label">Posisi selesai / terbuka</p>
+<p class="nilai">0 / 0</p></div>
+</div>
+<p class="status">Menunggu sinyal, belum ada posisi</p>
+</div></header>
+<nav aria-label="Menu bagian">
+<a href="#saldo">Saldo</a><a href="#analisa">Analisa hari ini</a><a href="#tiga">Tiga uji emas</a>
+<a href="#posisi">Posisi</a><a href="#garapan">Garapan cuan</a><a href="#duabelas">12 cara main</a><a href="#pasar">Hasil per pasar</a>
+<a href="#kriteria">Kriteria uji</a><a href="#berita">Jurnal berita</a><a href="#butuh">Yang dibutuhkan</a>
+</nav>
+<main class="bungkus-halaman">
+
+<section id="saldo"><h2>Saldo demo</h2>
+<p class="besar">$5,000.00</p>
+<p>Total hasil: <span class="nol">$0.00 (+0.00%)</span> dari saldo awal $5.000,00.
+Posisi selesai: 0. Posisi terbuka: 0. Sinyal dilewati/dibatalkan tercatat: 0.</p>
+<p>Arti R: satuan risiko. Risiko tiap posisi 0,5% saldo demo = $25, jadi rugi 1R = rugi $25,
+untung 1R = untung $25. Target cara sabar 2R = $50, cara momentum dan breakout 1,5R = $37,50.</p>
+<h3>Grafik hasil harian (30 hari terakhir)</h3>
+<p class='kosong'>Belum ada posisi selesai, grafik masih kosong. Hasil masih $0,00.</p>
+<h3>Hasil harian</h3><p class='kosong'>Belum ada posisi selesai. Hasil masih $0,00.</p>
+<h3>Hasil mingguan</h3><p class='kosong'>Belum ada posisi selesai. Hasil masih $0,00.</p>
+<h3>Hasil bulanan</h3><p class='kosong'>Belum ada posisi selesai. Hasil masih $0,00.</p>
+<h3>Lama posisi</h3><table>
+<tr><th>Kelompok</th><th>Posisi selesai</th><th>Hasil</th></tr>
+<tr><td>Scalping (beberapa jam lalu tutup)</td><td>0</td><td class="nol">$0.00</td></tr>
+<tr><td>Intraday (tutup hari yang sama)</td><td>0</td><td class="nol">$0.00</td></tr>
+<tr><td>Beberapa hari</td><td>0</td><td class="nol">$0.00</td></tr>
+</table>
+<p class="kosong">Catatan jujur: scalping belum jalan. Hasil ujinya negatif dan data biaya aslinya belum ada;
+menunggu akun demo pialang berizin Bappebti. Yang jalan sekarang tiga cara main emas di bawah,
+posisinya bisa beberapa jam sampai beberapa hari.</p></section>
+
+<section id="analisa"><h2>Analisa hari ini</h2>
+<p><b>Tren emas: turun jelas.</b> Harga harian terakhir $3.584,09, di bawah rata-rata 50 hari
+$3.697,92 dan rata-rata 200 hari $4.078,56, dan rata-rata 50 hari sedang menurun.
+Artinya semua cara main hanya boleh cari <b>jual</b>. Beli mati sampai tren harian berbalik jelas.</p>
+<p><b>Skenario utama:</b> tren turun lanjut. Yang ditunggu salah satu dari dua pintu masuk jual:
+harga naik dulu ke area $3.590–$3.618 lalu berbalik turun (cara sabar), atau candle 4 jam tutup
+menembus ke bawah $3.542,71 dengan tenaga besar tanpa mengejar (cara momentum).</p>
+<p><b>Skenario alternatif:</b> harga naik menembus dan bertahan di atas area $3.618–$3.633
+(batas atas 20 candle 4 jam). Kalau itu terjadi, rencana jual dibatalkan dan bacaan diperbarui tertulis.
+Itu invalidasinya: batas yang kalau ditembus, skenario utama dianggap salah.</p>
+<p><b>Area harga penting:</b> batas bawah 20 candle $3.542,71; batas bawah 60 candle $3.553,12
+(sudah ditembus sesaat); area tunggu cara sabar $3.590,52–$3.618,38; batas atas 20 candle $3.633,33;
+batas atas 60 candle $3.666,70; batas atas harian 20 hari $3.828,55.
+Gerak khas candle 4 jam (ATR) sekitar $18,58, gerak khas harian sekitar $58,55.</p>
+<p><b>Berita besar terdekat:</b> FOMC Minutes, catatan rapat bank sentral Amerika,
+Kamis 31 Desember 2026 jam 02.00 WIB. Masuk posisi jam 01.30–03.00 WIB hari itu dilarang.
+Rabu malam ada Chicago PMI 21.45 WIB dan stok minyak 22.30 WIB, dampaknya kecil untuk emas.
+Kamis pasar sepi akhir tahun, spread bisa melebar. Jumat 1 Januari 2027 libur Tahun Baru.</p>
+<p class="kosong">Harga di atas dari proksi harga emas yang sama dengan data uji lama (PAXG di Binance),
+dicek silang harga emas berjangka. Harga di demo MRG bisa beda tipis. Level persis dihitung ulang
+saat sinyal benar-benar terjadi, pada cek terjadwal jam 03.05, 07.05, 19.05, 23.05 WIB.
+Probabilitas arah tidak diklaim angka pasti; yang dipakai skenario dan invalidasi di atas.</p>
+<details><summary>Bacaan lengkap tiap uji (dari catatan terakhir)</summary>
+<h3>Cara sabar</h3><ul><li>Bacaan pertama — Rabu 30 Desember 2026, 01.50 WIB</li><li>Sumber harga: PAXGUSDT Binance 4h/1d via data-api.binance.vision</li><li>(proksi harga emas yang sama dengan backtest, diambil 01.50 WIB).</li><li>Harga XAUUSD demo MRG bisa beda tipis; level rencana dihitung ulang</li><li>dari candle sinyal saat sinyal benar-benar close. Indikator dihitung</li><li>dengan cara yang sama persis dengan backtest.</li><li>Kondisi</li><li>Harga proksi terakhir (candle H4 berjalan 23.00–03.00 WIB):</li><li>$3.530,67. Candle H4 terakhir yang sudah close (19.00–23.00 WIB,</li><li>29 Des): O 3.571,66 / H 3.580,00 / L 3.542,71 / C 3.546,01.</li><li>Tren harian turun jelas. D1 terakhir close penuh (28 Des):</li><li>close 3.584,09 &lt; MA50 3.697,92 &lt; MA200 4.078,56, MA50 menurun.</li><li>Artinya cara ini hanya boleh cari jual; beli mati sampai tren</li><li>harian berbalik jelas.</li><li>H4: close terakhir 3.546,01, MA50 H4 3.599,81, ATR14 H4 $18,58,</li><li>rezim 0,87 (lolos, batas 0,6–1,8).</li><li>Batas atas 20 candle H4 (resistance20): 3.633,33.</li><li>Setup: BELUM ada, menunggu harga naik dulu ke area MA50</li><li>Cara konservatif ini tidak mengejar harga yang sedang jatuh. Ia</li><li>menunggu harga naik kembali menyentuh area MA50, lalu berbalik</li><li>turun. Sekarang harga jauh di bawah area itu.</li><li>Sinyal jual sah hanya bila ada candle H4 sesi ramai (mulai</li><li>15/19/23 WIB) yang close dengan semua ini:</li><li>High candle masuk area tunggu. Dengan angka candle terakhir,</li><li>areanya $3.590,52 – $3.618,38 (MA50 3.599,81, ATR 18,58).</li><li>Area ini bergeser tiap candle; angka persisnya dihitung ulang</li><li>pada cek terjadwal.</li><li>Close kembali di bawah MA50 dan di bawah resistance20 3.633,33.</li><li>Candle merah dan close di paruh bawah range candle.</li><li>Rezim ATR lolos dan tidak kena rem berita besar.</li><li>Bila sah: entry open candle berikutnya, stop loss di atas</li><li>max(high candle sinyal, resistance20) + 0,25×ATR, target 2R,</li><li>lot dari risiko $25. Rencana persisnya ditulis pada cek terjadwal</li><li>sebelum Boss eksekusi.</li><li>Candle berjalan malam ini (23.00–03.00 WIB) high-nya baru 3.548,84,</li><li>jauh di bawah area tunggu, jadi malam ini tidak ada sinyal</li><li>konservatif. Ini beda dengan paper momentum yang justru menunggu</li><li>close di bawah support malam ini juga; dua-duanya dicatat di jurnal</li><li>masing-masing sesuai aturan bentrok di protokol.</li><li>Berita besar terdekat</li><li>Kamis 31 Des 2026, 02.00 WIB: FOMC Minutes — berita bintang 3</li><li>terdekat. Entry yang open-nya 01.30–03.00 WIB 31 Des dilarang.</li><li>Rabu 30 Des malam ada Chicago PMI 21.45 WIB dan stok minyak AS</li><li>22.30 WIB, dampaknya kecil untuk emas.</li><li>Kamis 31 Des likuiditas tipis akhir tahun, spread bisa melebar;</li><li>Jumat 1 Jan 2027 libur Tahun Baru.</li><li>Tindakan Boss</li><li>Tidak ada entry sekarang. Yang ditunggu: harga naik ke area</li><li>$3.590–$3.618 lalu berbalik turun sesuai syarat di atas. Sebelum</li><li>eksekusi pertama, verifikasi contract size XAUUSD di Specification</li><li>MT4 demo MRG dan kabari angkanya supaya hitungan lot persis.</li></ul>
+<h3>Cara ikut gerak kuat</h3><ul><li>Bacaan pertama — Rabu 30 Desember 2026, 01.15 WIB</li><li>Sumber harga: PAXGUSDT Binance 4h/1d via data-api.binance.vision (proksi</li><li>harga emas yang sama dengan backtest; diambil 01.15 WIB), cek silang</li><li>GC=F Yahoo Finance (harga terakhir $3.562,70 pukul 01.05 WIB). Harga</li><li>XAUUSD demo MRG bisa beda tipis (spread/sumber); level rencana dihitung</li><li>ulang dari candle sinyal saat sinyal benar-benar close. Indikator dihitung</li><li>dengan primitif yang sama persis dengan backtest v2/v3.</li><li>Kondisi</li><li>Harga proksi terakhir (candle H4 berjalan 23.00–03.00 WIB): $3.534,33.</li><li>Candle H4 terakhir yang sudah close (19.00–23.00 WIB, 29 Des):</li><li>O 3.571,66 / H 3.580,00 / L 3.542,71 / C 3.546,01.</li><li>Tren D1: turun berkualitas. D1 terakhir close penuh (28 Des):</li><li>close 3.584,09 &lt; MA50 3.697,92 &lt; MA200 4.078,56, MA50 menurun</li><li>(10 candle lalu 3.774,33). ATR14 D1 $58,55. Artinya racikan hanya</li><li>boleh mencari short; long mati sampai tren D1 berbalik berkualitas.</li><li>H4: close 3.546,01 di bawah MA50 H4 3.599,81 dan MA200 H4 3.660,07.</li><li>ATR14 H4 $18,58, rasio rezim 0,87 (dalam 0,6–1,8, lolos).</li><li>Candle close terakhir penolakan kuat short, volume 1,80× rata-rata 20,</li><li>range 2,01×ATR — partisipasi besar, tapi belum breakout.</li><li>S/R kunci H4: resistance20 3.633,33; support20 candle berjalan</li><li>3.542,71; support60 3.553,12 (sudah ditembus intraday); resistance60</li><li>3.666,70. D1: support20 3.553,12, resistance20 3.828,55.</li><li>Setup: BELUM terpicu, menunggu close 03.00 WIB</li><li>Momentum-v3 short — kandidat terpicu malam ini. Candle H4 berjalan</li><li>(23.00–03.00 WIB, sesi likuid) saat ini di bawah support20 3.542,71.</li><li>Sinyal SAH hanya bila candle ini CLOSE pukul 03.00 WIB dengan:</li><li>close &lt; 3.542,71 dan ≥ 3.542,71 − 0,5×ATR (≈ 3.533,42 dengan ATR</li><li>terakhir; ATR final dihitung dari candle close-nya), partisipasi</li><li>volume ≥ 1,5× rata-rata 20 atau range ≥ 1,5×ATR, rezim ATR lolos,</li><li>tanpa veto berita. Bila close &lt; ≈3.533,42 = sudah kejar, sinyal batal</li><li>dan dijurnal dilewati. Bila sah: rencana entry open candle 03.00 WIB,</li><li>SL = 3.542,71 + 1,0×ATR ≈ 3.561,29, TP = entry − 1,5R, lot dari</li><li>risiko $25 (contoh contract size 100: 0,01 lot). Rencana persisnya</li><li>ditulis pada cek 03.05 WIB sebelum Boss eksekusi.</li><li>Candle close terakhir (23.00 WIB) sendiri TIDAK sinyal: close 3.546,01</li><li>masih di atas support20 saat itu 3.565,00.</li><li>Konservatif-v3 short — menunggu pullback. Butuh high H4 masuk zona</li><li>MA50 [3.590,52 – 3.618,38] (MA50 3.599,81, ATR 18,58) lalu penolakan</li><li>kuat short dengan close &lt; MA50 dan &lt; resistance20. Harga sekarang</li><li>jauh di bawah zona; tidak ada sinyal konservatif malam ini.</li><li>Long kedua racikan mati: melawan tren D1 turun.</li><li>Berita terdekat (sumber kalender publik, banding silang 2+ sumber)</li><li>Rabu 30 Des 2026, 19.00 UTC = Kamis 31 Des 02.00 WIB: FOMC Meeting</li><li>Minutes — satu-satunya event berdampak tinggi minggu ini (folder</li><li>merah/bintang 3). Masuk jendela veto: entry yang open-nya 01.30–03.00</li><li>WIB 31 Des dilarang. Perhatikan: bila sinyal momentum short terpicu</li><li>close 03.00 WIB 30 Des dan posisi masih terbuka saat minutes rilis</li><li>02.00 WIB 31 Des, itu risiko event yang dicatat di jurnal; SL tetap</li><li>tidak digeser menjauh.</li><li>Rabu 30 Des: Chicago PMI 14.45 UTC (21.45 WIB, dampak rendah),</li><li>stok minyak AS 15.30 UTC (22.30 WIB, rendah untuk emas).</li><li>Kamis 31 Des: PMI manufaktur China 01.30 UTC (08.30 WIB, menengah),</li><li>klaim pengangguran AS 13.30 UTC (20.30 WIB, menengah); banyak bursa</li><li>libur/tutup awal, likuiditas tipis akhir tahun — spread bisa melebar,</li><li>gate biaya dan veto spread abnormal berlaku penuh.</li><li>Jumat 1 Jan 2027: libur Tahun Baru, market global tutup/sangat sepi.</li><li>Tindakan Boss</li><li>Tidak ada entry sekarang. Yang ditunggu: cek 03.05 WIB untuk vonis</li><li>sinyal momentum short di atas. Sebelum eksekusi pertama, verifikasi</li><li>contract size XAUUSD di Specification MT4 demo MRG (protokol bagian</li><li>risiko) dan kabari angkanya supaya hitungan lot persis.</li></ul>
+<h3>Cara tembus sesi Amerika</h3><ul><li>30 Desember 2026 — disiapkan</li><li>Jurnal terpisah siap, kosong. Belum ada posisi, belum ada sinyal dicatat.</li><li>Cara ini hanya jalan di sesi New York, hari kerja Amerika. Akhir tahun</li><li>likuiditas tipis dan 1 Januari libur, jadi sinyal pertama yang wajar</li><li>dinilai sesudah libur, tetap mengikuti aturan persis di protokol.</li><li>Berita besar terdekat: FOMC Minutes Kamis 31 Desember 2026 jam 02.00 WIB.</li><li>Itu di luar jendela New York, tapi posisi yang masih terbuka saat itu</li><li>dicatat risiko beritanya dan stop loss tidak digeser.</li><li>Yang masih dibutuhkan sebelum masuk pertama: angka contract size,</li><li>tick value, dan volume minimum XAUUSD dari Specification MT4 demo Boss,</li><li>supaya hitungan lot persis. Akun demo baru tidak dibutuhkan untuk cara ini.</li></ul>
+</details></section>
+
+<section id="tiga"><h2>Tiga uji emas yang jalan di demo</h2>
+<p>Tiga-tiganya jalan bersama, catatannya terpisah, hasilnya tidak dicampur.
+Aturan bentroknya: total risiko posisi terbuka maksimal 1% saldo demo (maksimal 2 posisi),
+arah berlawanan dengan posisi terbuka tidak dieksekusi cuma dicatat,
+rugi gabungan satu hari kena −2% semua berhenti masuk hari itu.
+Tiap uji minimum 1 bulan dan 20 posisi selesai. Eksekusi manual Boss, Muse tidak membuka posisi.</p>
+<div class="kartu"><h3>1. Konservatif emas — sabar menunggu harga ke area penting</h3>
+<p><b>Aturan simpelnya:</b> Tunggu harga emas naik kembali ke area rata-rata 50 candle (MA50), lalu berbalik searah tren harian. Baru masuk di candle berikutnya. Stop loss di balik batasnya, target 2 kali risiko. Risiko 0,5% saldo demo ($25) per posisi.</p>
+<p><b>Hasil data lama:</b> Data lama: 78 posisi, menang 51,3%, rata-rata +0,378R (sekitar +$9,45 per posisi), penurunan terdalam 2,07%. Catatan jujur: di data futures emas hasilnya negatif kecil, jadi uji demo ini pembuktiannya.</p>
+<p><b>Status sekarang:</b> Jalan di demo. Tren turun, hanya cari jual. Area tunggu $3.590–$3.618, harga terakhir sekitar $3.531, jadi belum ada sinyal.</p>
+<p><b>Hasil demo cara ini:</b> 0 posisi selesai, <span class="nol">$0.00</span></p></div><div class="kartu"><h3>2. Momentum emas — ikut gerak kuat</h3>
+<p><b>Aturan simpelnya:</b> Kalau candle 4 jam tutup menembus batas 20 candle searah tren harian dengan tenaga besar, ikut arahnya. Tidak boleh mengejar kalau sudah kejauhan. Target 1,5 kali risiko, risiko 0,5% per posisi.</p>
+<p><b>Hasil data lama:</b> Data lama emas: 72 posisi, rata-rata +0,284R (sekitar +$7,10 per posisi). Di luar emas cara ini dibuang: 117 posisi rugi −16,07R.</p>
+<p><b>Status sekarang:</b> Jalan di demo. Menunggu penutupan di bawah $3.542,71 tanpa mengejar (tidak di bawah sekitar $3.533,42). Belum ada posisi.</p>
+<p><b>Hasil demo cara ini:</b> 0 posisi selesai, <span class="nol">$0.00</span></p></div><div class="kartu"><h3>3. Breakout emas sesi Amerika — tembus batas saat pasar Amerika buka</h3>
+<p><b>Aturan simpelnya:</b> Hanya emas, hanya sesi New York. Kalau candle 1 jam tutup menembus batas range Asia, ikut arah tembusannya. Target 1,5 kali risiko, posisi ditutup paling lama 6 jam sesudah masuk.</p>
+<p><b>Hasil data lama:</b> Data lama: 71 posisi, menang 54,9%, rata-rata +0,199R (sekitar +$4,98 per posisi), penurunan terdalam 2,84%. Kerapuhan: untungnya menumpuk di 2026, jadi statusnya bersyarat.</p>
+<p><b>Status sekarang:</b> Jalan di demo, jurnal terpisah. Akhir tahun pasar sepi dan 1 Januari libur, sinyal pertama yang wajar dinilai sesudah libur.</p>
+<p><b>Hasil demo cara ini:</b> 0 posisi selesai, <span class="nol">$0.00</span></p></div></section>
+
+<section id="posisi"><h2>Semua posisi</h2>
+<div class="bungkus"><table>
+<tr><th>Cara main</th><th>Arah</th><th>Masuk</th><th>Harga masuk</th><th>Stop loss</th><th>Target</th><th>Tutup</th><th>Harga tutup</th><th>Hasil</th></tr>
+<tr><td colspan='9' class='kosong'>Belum ada posisi. Menunggu sinyal, apa adanya.</td></tr></table></div></section>
+
+<section id="garapan"><h2>Daftar garapan cuan</h2>
+<p>Website ini bukan cuma trading. Ini daftar pekerjaan yang bisa menghasilkan uang:
+clipper, microstock, konten, afiliasi, freelance, produk digital, dan bounty.
+Data dari laporan garapan pagi terakhir, 2026-12-29, diperbarui tiap laporan pagi baru.</p>
+<p class="besar">Rp0</p>
+<p>Angka jujurnya: pendapatan nyata yang sudah masuk <b>Rp0</b>, menunggu keputusan Rp0.
+Belum ada jalur payout yang dibuka, jadi belum ada uang masuk. Semua bayaran di bawah
+tarif resmi atau skenario hitungan, bukan janji hasil.</p>
+<p><b>Target utama</b> ditandai emas, <b>cadangan</b> ditandai hijau.
+Penghalang utamanya satu: Boss memilih garapan, akun kerja atau posting, dan tujuan payout.
+Akun Bernard hanya untuk riset. Muse tidak menerima job, menawar, mengirim, atau
+berkomitmen atas nama Bernard. KYC, akun, dan uang asli keputusan Boss.</p>
+<div class="grid-garapan"><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Clipper</span>
+<span class="status-garapan st-utama">TARGET UTAMA</span></p>
+<h3>CliperClip, campaign Klip Kenalan</h3>
+<p><b>Bayarannya:</b> Rp4.000 per 1.000 views, utuh tanpa potongan. Cair pertama mulai Rp10.000, berikutnya Rp50.000, ditahan 5 hari. Sisa budget campaign 97%.</p>
+<p><b>Syaratnya:</b> Gratis, tanpa minimum follower disebut, tanpa KTP disebut. Verifikasi akun sosmed lewat login resmi atau kode di bio.</p>
+<p><b>Risiko dan tanda bahaya:</b> Minimum views belum terverifikasi: ada bacaan 1.000 dan 2.500 per video. Bukti payout independen belum ada, platform masih kecil.</p>
+<p><b>Langkah berikutnya:</b> Uji 1 sampai 3 klip dulu sampai pencairan pertama terbukti.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: pilih akun posting dan tujuan payout. Muse yang edit dan siapkan klip.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Clipper</span>
+<span class="status-garapan st-cadangan">CADANGAN</span></p>
+<h3>Konten.com, campaign Hyperplay UGC</h3>
+<p><b>Bayarannya:</b> Tarif tertinggi terlihat Rp15.000 per 1.000 views, bersih sekitar Rp12.000 sesudah potongan 20%. Biaya cair Rp10.000, minimum tarik Rp50.000.</p>
+<p><b>Syaratnya:</b> Gratis, tanpa KTP. OTP WhatsApp atau email. E-wallet wajib premium atau terverifikasi.</p>
+<p><b>Risiko dan tanda bahaya:</b> Minimum tarik tinggi untuk akun kecil, permainan volume. Campaign cepat habis budgetnya.</p>
+<p><b>Langkah berikutnya:</b> Siapkan sebagai cadangan kalau CliperClip mentok.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: OTP WhatsApp dan e-wallet premium. Muse yang edit dan klaim views.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Clipper dan UGC</span>
+<span class="status-garapan st-tunggu">LATAR</span></p>
+<h3>Wefluence</h3>
+<p><b>Bayarannya:</b> Rp1.000 sampai 17.000 per 1.000 views. Potongan tarik 5%, tarikan pertama gratis, minimum tarik Rp20.000.</p>
+<p><b>Syaratnya:</b> Gratis, tanpa minimum follower, tanpa deposit. Daftar campaign terkunci login.</p>
+<p><b>Risiko dan tanda bahaya:</b> Tarif realistis campaign aktif belum terverifikasi tanpa login. Platform bisa meminta dokumen identitas sebelum payout.</p>
+<p><b>Langkah berikutnya:</b> Cek campaign aktif sesudah Boss pilih akun.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: akun posting dan payout. Muse yang kerjakan sisanya.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Clipper bayaran tetap</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>AyoKlip</h3>
+<p><b>Bayarannya:</b> Bayaran tetap per video: misi terbuka Rp100.000 dan Rp150.000 per video. Minimum tarik kini Rp10.000.</p>
+<p><b>Syaratnya:</b> Dua misi terbuka hanya level Pilihan: lamaran plus contoh karya, dipilih brand. Tenggat 23 Februari 2027.</p>
+<p><b>Risiko dan tanda bahaya:</b> Level Pilihan belum tentu terbuka untuk akun baru. Bukti payout belum terverifikasi. Misi testimoni hanya jujur kalau benar pelanggan.</p>
+<p><b>Langkah berikutnya:</b> Pantau misi bounty pemula yang terbuka lagi.</p>
+<p><b>Siapa yang kerja:</b> Muse pantau sendiri. Eksekusi butuh akun Boss.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Konten brand</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>ICAS, freelance dan KOL</h3>
+<p><b>Bayarannya:</b> Contoh: Rp55.000 minimum 200 follower, Rp170.000 sampai 420.000 minimum 1.000 sampai 10.000 follower.</p>
+<p><b>Syaratnya:</b> Mayoritas butuh minimum 1.000 follower. Jadwal dan cara payout umumnya tidak disebut.</p>
+<p><b>Risiko dan tanda bahaya:</b> Payout dan KYC belum terverifikasi. Hindari vape, buzzer, dan visit fisik.</p>
+<p><b>Langkah berikutnya:</b> Ambil hanya yang followernya cukup dan payoutnya jelas.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss untuk akun dan payout.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Microstock</span>
+<span class="status-garapan st-tunggu">ASET LAMBAT</span></p>
+<h3>Adobe Stock Contributor</h3>
+<p><b>Bayarannya:</b> Sekitar $0,33 sampai 0,99 per download. Minimum payout $25, ditambah 45 hari sejak penjualan pertama.</p>
+<p><b>Syaratnya:</b> Gratis. Gambar AI diterima asal diberi label. Kontributor Indonesia wajib Payoneer dan formulir pajak.</p>
+<p><b>Risiko dan tanda bahaya:</b> Lambat dan jenuh. Butuh puluhan download sebelum cair pertama. Bukan uang pertama.</p>
+<p><b>Langkah berikutnya:</b> Siapkan batch aset sambil jalur clipper jalan, kalau Boss setuju buka akunnya.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: akun, Payoneer, nomor HP, formulir pajak. Muse generate dan siapkan asetnya.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Microstock</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>Magnific dan Vecteezy</h3>
+<p><b>Bayarannya:</b> Magnific sekitar 0,046 euro per download, Vecteezy bagi hasil 50%. Minimum payout $25.</p>
+<p><b>Syaratnya:</b> Magnific wajib 150 sampai 200 aset sebelum review pertama, ID wajib untuk payout.</p>
+<p><b>Risiko dan tanda bahaya:</b> Bayaran per download kecil. Layak hanya sebagai saluran kedua aset yang sama.</p>
+<p><b>Langkah berikutnya:</b> Nanti, sesudah aset Adobe Stock jalan.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss untuk akun dan payout.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Freelance</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>Projects.co.id</h3>
+<p><b>Bayarannya:</b> Per project, dana terkunci di escrow. Fee 12%, project Rp500.000 diterima Rp440.000. Tarik minimum Rp10.000.</p>
+<p><b>Syaratnya:</b> Identitas asli, rekening bank Indonesia, tanpa deposit. Contoh project terlihat Rp6 sampai 12 juta.</p>
+<p><b>Risiko dan tanda bahaya:</b> Harus menang bidding dulu. Escrow dan payout belum diverifikasi di halaman resmi untuk project terbaru.</p>
+<p><b>Langkah berikutnya:</b> Pilih project kecil dulu buat bukti.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: akun, rekening, pilihan project dan harga bid. Muse bantu kerjakan hasilnya.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Freelance jasa</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>Fastwork.id</h3>
+<p><b>Bayarannya:</b> Paket pasar sekitar Rp60.000, bersih sekitar Rp51.600. Pencairan minimum Rp50.000 tiap Selasa.</p>
+<p><b>Syaratnya:</b> WNI 18 tahun ke atas, KTP dan rekening pribadi saat daftar.</p>
+<p><b>Risiko dan tanda bahaya:</b> Aturan AI belum terverifikasi, wajib jujur soal bantuan AI.</p>
+<p><b>Langkah berikutnya:</b> Alternatif jasa tanpa bidding, klien yang datang.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: KTP dan rekening.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Freelance global</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>Fiverr</h3>
+<p><b>Bayarannya:</b> Paket pemula realistis $10 sampai 25, penjual terima 80%. Tanpa biaya bidding.</p>
+<p><b>Syaratnya:</b> AI diizinkan asal berkualitas dan jujur. Payout PayPal atau Payoneer.</p>
+<p><b>Risiko dan tanda bahaya:</b> 2 sampai 4 minggu tanpa order itu normal. Jangka panjang, bukan uang cepat.</p>
+<p><b>Langkah berikutnya:</b> Bangun gig pelan-pelan kalau Boss mau jalur global.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: akun asli dan payout.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Afiliasi</span>
+<span class="status-garapan st-tunggu">PERSIAPAN</span></p>
+<h3>Shopee Affiliate</h3>
+<p><b>Bayarannya:</b> Komisi sampai 4% ditambah XTRA penjual. Order Rp100.000 pada komisi 9% sekitar Rp9.000.</p>
+<p><b>Syaratnya:</b> Tanpa minimum follower, tanpa modal. Pencairan butuh KTP dan rekening nama sama.</p>
+<p><b>Risiko dan tanda bahaya:</b> Audiens kecil, awal realistis Rp0 sampai puluhan ribu per bulan.</p>
+<p><b>Langkah berikutnya:</b> Siapkan konten produk sambil akun sosmed tumbuh.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: akun Shopee, KTP, bank. Muse riset produk dan buat konten.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Afiliasi</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>Blibli dan tiket.com Affiliate</h3>
+<p><b>Bayarannya:</b> Komisi sampai 12%, maks Rp50.000 per produk. Cair minimum Rp20.000 tiap Selasa.</p>
+<p><b>Syaratnya:</b> Tanpa wajib follower. Daftar pakai KTP dan rekening.</p>
+<p><b>Risiko dan tanda bahaya:</b> 0 sampai 3 penjualan per bulan di awal adalah skenario wajar.</p>
+<p><b>Langkah berikutnya:</b> Satu booking hotel bisa langsung lewat ambang cair.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: daftar, KTP, rekening.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Produk digital</span>
+<span class="status-garapan st-tunggu">ASET LAMBAT</span></p>
+<h3>Payhip dan Midtrans</h3>
+<p><b>Bayarannya:</b> Template Rp49.000 bersih sekitar Rp46.200 lewat QRIS. Tanpa biaya bulanan, potongan 5% per penjualan.</p>
+<p><b>Syaratnya:</b> KYC perorangan: KTP, NPWP, rekening nama sendiri.</p>
+<p><b>Risiko dan tanda bahaya:</b> Tanpa traffic sendiri, 0 penjualan adalah hasil bawaan.</p>
+<p><b>Langkah berikutnya:</b> Pilih satu fondasi produk: Payhip atau KDP, jangan dua-duanya sekaligus.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: akun dan KYC. Muse buat produknya.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Ebook</span>
+<span class="status-garapan st-tunggu">ASET LAMBAT</span></p>
+<h3>Amazon KDP</h3>
+<p><b>Bayarannya:</b> Royalti 70%, ebook $4,99 sekitar $3,43 per penjualan. Payout ke bank Indonesia tanpa minimum.</p>
+<p><b>Syaratnya:</b> AI diizinkan, wajib lapor ke Amazon. Profil pajak menentukan potongan 10% atau 30%.</p>
+<p><b>Risiko dan tanda bahaya:</b> Pemula realistis 0 sampai 2 penjualan per bulan tanpa promosi. Spam buku mati.</p>
+<p><b>Langkah berikutnya:</b> Satu ebook niche yang benar-benar berguna, bukan banyak buku asal.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss: akun, pajak, rekening. Muse tulis dan siapkan bukunya.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Bounty</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>Superteam Earn dan HackerOne</h3>
+<p><b>Bayarannya:</b> Superteam: hadiah hanya pemenang. HackerOne: bayaran per temuan keamanan yang diterima.</p>
+<p><b>Syaratnya:</b> Superteam butuh wallet dan KYC. HackerOne butuh skill keamanan tinggi dan data pajak.</p>
+<p><b>Risiko dan tanda bahaya:</b> Bisa $0 berbulan-bulan. Bukan jalur uang pertama.</p>
+<p><b>Langkah berikutnya:</b> Pantau saja, jangan jadikan tumpuan.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss untuk wallet, KYC, dan keputusan ikut.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Clipper</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>Clippo</h3>
+<p><b>Bayarannya:</b> Rp2.000 sampai 5.000 per 1.000 views, minimum tarik Rp100.000.</p>
+<p><b>Syaratnya:</b> KYC foto KTP dan selfie wajib sebelum pencairan pertama.</p>
+<p><b>Risiko dan tanda bahaya:</b> Minimum tarik paling tinggi di antara clipper, potongan pemula 13% ditambah pajak.</p>
+<p><b>Langkah berikutnya:</b> Kalah dari CliperClip dan Konten.com untuk mulai.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss untuk KYC.</p></div><div class="kartu garapan">
+<p class="kepala-garapan"><span class="jenis">Konten dan afiliasi</span>
+<span class="status-garapan st-tunggu">TUNGGU</span></p>
+<h3>TryBuzzer dan TikTok Shop Affiliate</h3>
+<p><b>Bayarannya:</b> TryBuzzer Rp3.000 sampai 10.000 per 1.000 views. TikTok affiliate komisi produk.</p>
+<p><b>Syaratnya:</b> TryBuzzer wajib Discord dan ambang views sekitar 10.000. TikTok affiliate penuh butuh 600 follower dan KTP.</p>
+<p><b>Risiko dan tanda bahaya:</b> Ambangnya belum tercapai akun sekarang.</p>
+<p><b>Langkah berikutnya:</b> Nanti kalau follower dan views sudah cukup.</p>
+<p><b>Siapa yang kerja:</b> Butuh Boss untuk akun dan KTP.</p></div></div>
+<h3>Yang dilewati, dan kenapa</h3>
+<ul>
+<li><b>Outlier, Toloka, Clickworker, DataAnnotation:</b> melarang AI agent mengerjakan tugasnya.</li>
+<li><b>Shutterstock, Canva, Envato, dan sejenisnya:</b> melarang konten AI dari kontributor.</li>
+<li><b>Airdrop dan quest kripto:</b> isinya referral, connect wallet, dan deposit. Baca saja, tidak disentuh.</li>
+<li><b>Sewa akun WhatsApp, jual beli akun, review palsu, survei diisi AI:</b> data palsu dan akun bisa hangus.</li>
+<li><b>Sinyal VIP, titip dana, EA trading:</b> bukan garapan, itu jalan rugi.</li>
+</ul></section>
+
+<section id="duabelas"><h2>Status 12 cara main, semua gelombang</h2>
+<p>Gelombang pertama 3 cara, gelombang kedua 4 cara, gelombang ketiga 5 cara. Semua sudah diuji.
+Ringkasnya: 3 cara emas jalan di demo, 1 jurnal berita jalan, sisanya dibuang atau menunggu data/akun.
+Belum ada satu pun yang layak uang asli.</p>
+<div class="bungkus"><table><tr><th>Cara main</th><th>Status</th><th>Bukti angkanya</th></tr><tr><td>Konservatif, sabar</td><td>Jalan demo (emas)</td><td>78 posisi, menang 51,3%, rata-rata +0,378R, penurunan terdalam 2,07%</td></tr><tr><td>Konfluensi, skor banyak tanda</td><td>Dibuang</td><td>62 posisi rugi −9,41R; skornya tidak menambah hasil</td></tr><tr><td>Momentum, ikut gerak kuat</td><td>Jalan demo (emas saja)</td><td>Emas 72 posisi +0,284R; di luar emas 117 posisi rugi −16,07R, dibuang</td></tr><tr><td>Ranging, pantulan sideways</td><td>Sebagian dibuang, menunggu data</td><td>Cara lama dan RSI2 dibuang; versi Bollinger positif di beberapa pair tapi belum 50 posisi per pair</td></tr><tr><td>Swing saham fundamental + teknikal</td><td>Teknikal dibuang, fundamental menunggu data</td><td>Tiga cara teknikal berturut-turut negatif; data fundamental lama tidak ada yang gratis</td></tr><tr><td>Event berita bintang 3</td><td>Jalan jurnal</td><td>234 berita besar diuji; perkiraan pasar zaman dulu tidak ada datanya, sekarang dicatat ke depan</td></tr><tr><td>Scalping trend</td><td>Menunggu akun/data</td><td>Uji pengganti 1 jam arahnya negatif; data menit dan spread asli belum ada</td></tr><tr><td>Scalping ranging</td><td>Menunggu akun/data, 1 versi dibuang</td><td>238 calon, 0 lolos saringan biaya; data menit/spread belum ada</td></tr><tr><td>Breakout sesi London/New York</td><td>Jalan demo (emas New York)</td><td>71 posisi, menang 54,9%, +0,199R; London dan pair mata uang gagal</td></tr><tr><td>Scanner momentum saham IDX</td><td>Menunggu data</td><td>121 calon hanya jadi 7 posisi; data intraday zaman dulu tidak ada</td></tr><tr><td>Trend kripto BTC/ETH</td><td>Menunggu sampel</td><td>BTC 15 posisi +0,291R tapi runtuh tanpa 3 posisi terbesar; ETH negatif</td></tr><tr><td>Emas spesialis sesi dan berita dolar</td><td>Menunggu data</td><td>Dua versi positif 27 dan 33 posisi (+0,155R, +0,246R), sampel kurang; versi Asia dibuang</td></tr></table></div></section>
+
+<section id="pasar"><h2>Hasil per pasar</h2>
+<p>Putaran cepat 30 Desember 2026: 352 kombinasi cara main × pasar diuji sekaligus, hitungnya 32 detik.
+Hasilnya tidak ada yang lulus: 63 gagal, 5 belum layak, 284 belum cukup bukti.
+Karena 352 kombinasi dicoba sekaligus, yang kelihatan paling bagus pun bisa cuma beruntung;
+pagar anti-beruntungnya menangkap itu, jadi tidak ada yang dipaksakan lulus.</p>
+<div class="bungkus"><table><tr><th>Pasar</th><th>Kombinasi</th><th>Gagal</th><th>Belum cukup bukti</th><th>Catatan</th></tr><tr><td>Forex</td><td>70</td><td>26</td><td>44</td><td>Terlemah. Konservatif USDJPY positif (43–46 posisi, +0,36R) tapi sampel kurang.</td></tr><tr><td>Komoditas</td><td>70</td><td>27</td><td>39</td><td>Breakout perak paling menarik: 57 posisi +0,341R, tapi data 1 jam cuma 2,2 tahun.</td></tr><tr><td>Indeks</td><td>74</td><td>7</td><td>66</td><td>Paling menjanjikan: konservatif DAX 46 posisi +0,450R, US30 dan NAS100 positif. Sampel belum 50.</td></tr><tr><td>Saham IDX</td><td>96</td><td>3</td><td>93</td><td>Hampir semua belum cukup bukti; biaya saham berat, scanner tetap lemah.</td></tr><tr><td>Kripto</td><td>42</td><td>0</td><td>42</td><td>Tidak ada yang gagal keras, tapi juga belum ada yang cukup bukti; biaya besar dan hanya bisa beli.</td></tr></table></div>
+<p>Kesimpulannya: hitungan bisa sangat cepat, masalahnya bukti. Emas tetap satu-satunya
+yang buktinya berulang, dan tiga uji demo di atas adalah pembuktian aslinya.</p></section>
+
+<section id="kriteria"><h2>Kriteria uji standar trader profesional</h2>
+<p>Yang dimaksimalkan bukan seringnya menang, tapi rata-rata untung bersih tiap posisi
+dengan penurunan saldo yang terkendali. Menang 90% tapi sekali kalah besar tetap bangkrut;
+menang 35% dengan untung 3 kali risiko bisa sangat untung.</p>
+<h3>Tiga tingkat vonis</h3>
+<table>
+<tr><th>Tingkat</th><th>Artinya</th><th>Syarat ringkas</th></tr>
+<tr><td><b>Kandidat demo</b></td><td>Layak diuji maju di akun demo. Belum bukti.</td>
+<td>Minimal 50 posisi di data lama, 20 di bagian uji akhir, rata-rata hasil bersih positif sesudah biaya, penurunan terdalam terkendali.</td></tr>
+<tr><td><b>Lulus uji profesional</b></td><td>Bukti data lama kuat. Tetap belum izin uang asli.</td>
+<td>Minimal 100 posisi, 40 di uji jalan ke depan, data minimal 5 tahun atau 2 keadaan market, semua syarat di bawah lulus.</td></tr>
+<tr><td><b>Layak uang asli</b></td><td>Boleh dipertimbangkan Boss untuk modal uji kecil.</td>
+<td>Lulus uji profesional, lalu lulus uji demo minimal 1 bulan dan 20–30 posisi dengan kepatuhan rencana minimal 90%, dan keputusan Boss sendiri soal akun berizin dan modal.</td></tr>
+</table>
+<h3>Syarat lulusnya</h3>
+<ul>
+<li>Rata-rata hasil bersih minimal +0,10R per posisi sesudah semua biaya, dan cukup kuat secara hitungan, bukan kebetulan.</li>
+<li>Total untung minimal 1,30 kali total rugi; di bagian uji akhir minimal 1,15 kali.</li>
+<li>Penurunan saldo terdalam maksimal 10%; di atas 15% gagal keras.</li>
+<li>Hasil tetap positif kalau biaya dinaikkan 1,5 kali lipat.</li>
+<li>Untung tidak menumpuk di satu tahun saja (tahun terbaik maksimal 50% total) dan tidak ditopang 3 posisi terbesar.</li>
+<li>Kalah beruntun terpanjang maksimal 10 posisi.</li>
+<li>Pagar anti-beruntung: makin banyak kombinasi dicoba, makin ketat syaratnya.</li>
+<li>Aturan ditulis persis sebelum diuji, tidak diubah di tengah jalan, semua varian dilaporkan termasuk yang gagal.</li>
+<li>Risiko 0,5% per posisi, berhenti hari itu kalau rugi −2%, berhenti total kalau penurunan demo −10%.</li>
+<li>Hanya platform berizin Indonesia untuk rencana uang asli. Tanpa leverage tinggi, tanpa EA, tanpa ikut sinyal orang.</li>
+</ul>
+<p class="kosong">Cuan pasti tidak bisa dijanjikan siapa pun. Yang dijanjikan prosesnya:
+acuan asli dibandingkan, cara main diuji, hanya yang lulus yang dipakai, risiko terkendali.</p></section>
+
+<section id="berita"><h2>Jurnal berita besar</h2>
+<p>Berita adalah yang utama karena sangat mempengaruhi gerakan market. Jurnal ini mencatat tiap berita
+besar sebelum dan sesudah rilis: perkiraan pasar, hasil asli dari sumber resmi, dan gerakan harga emas
+1, 5, 15, 60 menit sesudahnya. Cuma mencatat dan simulasi, tidak membuka posisi.
+Perkiraan pasar zaman dulu tidak ada datanya yang gratis, jadi bagian ini dibuktikan ke depan mulai sekarang.</p>
+<div class="bungkus"><table><tr><th>Berita</th><th>Rilis (WIB)</th><th>Kelas</th><th>Status</th></tr><tr><td>FOMC Minutes (rapat 8-9 Des 2026)</td><td>2026-12-31 02:00 WIB</td><td>pendamping</td><td>menunggu rilis</td></tr><tr><td>NFP / Employment Situation AS</td><td>2027-01-08 20:30 WIB</td><td>inti</td><td>menunggu rilis</td></tr><tr><td>CPI AS</td><td>2027-01-13 20:30 WIB</td><td>inti</td><td>menunggu rilis</td></tr><tr><td>PPI AS</td><td>2027-01-14 20:30 WIB</td><td>pendamping</td><td>menunggu rilis</td></tr><tr><td>Keputusan BI / RDG (BI-Rate)</td><td>2027-01-20 BELUM_DIUMUMKAN WIB</td><td>inti</td><td>menunggu rilis</td></tr><tr><td>Keputusan BoJ + Outlook Report</td><td>2027-01-22 TIDAK_TETAP WIB</td><td>inti</td><td>menunggu rilis</td></tr><tr><td>FOMC keputusan + statement + press conference</td><td>2027-01-28 02:00 WIB</td><td>inti</td><td>menunggu rilis</td></tr><tr><td>GDP advance Q4 2026 + Personal Income &amp; Outlays/PCE Des 2026</td><td>2027-01-28 20:30 WIB</td><td>pendamping</td><td>menunggu rilis</td></tr><tr><td>Keputusan ECB + press conference</td><td>2027-02-04 20:15 WIB</td><td>inti</td><td>menunggu rilis</td></tr></table></div>
+<p>Peta arah simpelnya: inflasi Amerika di atas perkiraan, dolar cenderung kuat dan emas tertekan;
+di bawah perkiraan, sebaliknya. Data tenaga kerja kuat, dolar kuat. Suku bunga naik, mata uangnya kuat.
+Yang menggerakkan harga terutama selisih hasil asli lawan perkiraan, bukan sekadar berita bagus atau jelek.
+Menit-menit pertama rilis dilarang masuk; yang dipanen reaksi yang sudah terkonfirmasi di area harga penting.</p></section>
+
+<section id="butuh"><h2>Yang dibutuhkan dari Boss</h2>
+<table><tr><th>Kebutuhan</th><th>Buat apa</th><th>Status</th></tr>
+<tr><td>Angka contract size, tick value, volume minimum emas dari menu Specification MT4 demo MRG</td>
+<td>Hitungan lot tiga uji emas persis, tidak menebak. Tanpa ini rencana lot belum boleh dieksekusi.</td>
+<td><b>Menunggu Boss</b> — gratis, bukan akun baru</td></tr>
+<tr><td>Akun demo pialang berizin Bappebti</td>
+<td>Menguji scalping dengan biaya asli tercatat, dan membuktikan biaya emas jalur resmi Indonesia.</td>
+<td><b>Belum dibuat</b> — gratis, tanpa deposit, keputusan Boss</td></tr>
+<tr><td>Akun gratis data harga (Twelve Data / Alpha Vantage / Tiingo)</td>
+<td>Data candle 4 jam yang panjang, buat membuktikan ranging, emas spesialis, dan indeks yang sampelnya kurang.</td>
+<td><b>Belum dibuat</b> — gratis, pilihan Boss</td></tr>
+<tr><td>Data fundamental saham dan perkiraan berita zaman dulu</td>
+<td>Menguji swing saham fundamental dan surprise berita di data lama.</td>
+<td>Berbayar — saran: jangan beli dulu</td></tr>
+<tr><td>Data scanner saham intraday</td>
+<td>Menguji scanner saham seperti kondisi aslinya.</td>
+<td>Berbayar — nanti saja</td></tr>
+</table>
+<p>Tidak ada akun yang dibuat sendiri, tidak ada daftar berbayar, tidak ada deposit,
+tidak ada trading uang asli. Keputusan akun, modal, dan uang asli tetap di tangan Boss.</p></section>
+
+</main>
+<footer>Sisbook, halaman pribadi Boss. Data dari jurnal uji demo dan laporan pengujian 30 Desember 2026.
+Aturan tiap uji tidak diubah di tengah jalan; hasil dilaporkan apa adanya, lulus atau gagal.</footer>
+</body></html>
