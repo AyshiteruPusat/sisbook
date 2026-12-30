@@ -1009,13 +1009,16 @@ stroke-linecap="round" stroke-linejoin="round"/>
      {cache:'no-store',headers:{'x-sisbook-token':token}})
    .then(function(r){
      if(r.status===401||r.status===403){
-       localStorage.removeItem('sisbook_token');
+       localStorage.removeItem('sisbook_token');localStorage.removeItem('sisbook_master');
        document.dispatchEvent(new Event('sisbook-terkunci'));
        throw new Error('sesi');
      }
      if(!r.ok)throw new Error('backend');
      return r.json();
-   }).then(function(j){tampil(j.reports||[]);})
+   }).then(function(j){
+     localStorage.setItem('sisbook_master',j.is_master?'1':'0');
+     if(window.aturMenuLisensi)window.aturMenuLisensi(Boolean(j.is_master));
+     tampil(j.reports||[]);})
    .catch(function(){
      daftar.innerHTML='<tr><td colspan="6" class="lap-kosong">Laporan akun '+
        'belum bisa dimuat. Coba segarkan halaman.</td></tr>';
@@ -1025,7 +1028,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
  if(localStorage.getItem('sisbook_token'))muat();
  var keluar=document.getElementById('keluarSisbook');
  if(keluar)keluar.addEventListener('click',function(){
-   localStorage.removeItem('sisbook_token');
+   localStorage.removeItem('sisbook_token');localStorage.removeItem('sisbook_master');
    document.dispatchEvent(new Event('sisbook-terkunci'));
  });
 })();
@@ -1039,7 +1042,27 @@ stroke-linecap="round" stroke-linejoin="round"/>
      kode=document.getElementById('kodeLisensi'),
      tombol=document.getElementById('tombolLisensi'),
      galat=document.getElementById('galatLisensi');
+ function aturMenuLisensi(master){
+   // Lisensi utama: semua menu. Lisensi member: hanya
+   // Laporan Akun + Garapan Lain.
+   ['trading','sosial','skill'].forEach(function(g){
+     document.querySelectorAll(
+       '[data-grup="'+g+'"],[data-grup-panel="'+g+'"]'
+     ).forEach(function(el){el.style.display=master?'':'none';});
+   });
+   if(!master){
+     var aktif=document.querySelector('.panel-isi:not([hidden])');
+     if(aktif&&aktif.id!=='panel-laporan-semua'&&
+        aktif.id.indexOf('panel-garapan')!==0){
+       document.querySelectorAll('.panel-isi').forEach(
+         function(x){x.hidden=x.id!=='panel-laporan-semua';});
+     }
+   }
+ }
+ window.aturMenuLisensi=aturMenuLisensi;
  function buka(){
+   aturMenuLisensi(
+     localStorage.getItem('sisbook_master')==='1');
    document.body.classList.remove('terkunci');
    gerbang.hidden=true;
    document.dispatchEvent(new Event('sisbook-terbuka'));
@@ -1059,6 +1082,8 @@ stroke-linecap="round" stroke-linejoin="round"/>
        if(!r.ok||!j.sisbook_token)
          throw new Error(j.error||'Kode lisensi tidak diterima.');
        localStorage.setItem('sisbook_token',j.sisbook_token);
+       localStorage.setItem('sisbook_master',j.is_master?'1':'0');
+       aturMenuLisensi(Boolean(j.is_master));
        buka();
      });
    }).catch(function(e){
