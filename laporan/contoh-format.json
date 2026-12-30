@@ -1,0 +1,19 @@
+{
+  "garapan": [
+    {
+      "nama": "Contoh garapan",
+      "kategori": "Garapan Lain",
+      "status": "Contoh saja, bukan data karyawan",
+      "sudah_mengerjakan": null,
+      "satuan": "pekerjaan",
+      "harian": [],
+      "mingguan": [],
+      "bulanan": [],
+      "kendala": [],
+      "sosmed_diblokir": []
+    }
+  ],
+  "kendala": [],
+  "sosmed_diblokir": [],
+  "airdrop": []
+}
