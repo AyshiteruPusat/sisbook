@@ -674,7 +674,11 @@ stroke-linecap="round" stroke-linejoin="round"/>
  }
  function bukaGrup(kunci){
    var tombol=document.querySelector('[data-grup="'+kunci+'"]');
-   if(!tombol)return;
+   if(!tombol||tombol.hasAttribute('data-langsung')||
+      !document.querySelector(
+        '[data-grup-panel="'+kunci+'"]')){
+     tutupGrup();return;
+   }
    clearTimeout(tutupTimer);
    grupTerbuka=kunci;
    grup.forEach(function(t){
@@ -708,10 +712,16 @@ stroke-linecap="round" stroke-linejoin="round"/>
  var bisaHover=window.matchMedia('(hover:hover) and (min-width:761px)');
  grup.forEach(function(t){
    t.addEventListener('click',function(){
+     if(t.hasAttribute('data-langsung')){
+       tampil(t.getAttribute('data-target'));
+       tandaiAktif(t.getAttribute('data-grup'));
+       tutupGrup();return;
+     }
      var kunci=t.getAttribute('data-grup');
      if(grupTerbuka===kunci)tutupGrup();else bukaGrup(kunci);
    });
    t.addEventListener('mouseenter',function(){
+     if(t.hasAttribute('data-langsung')){tutupGrup();return;}
      if(bisaHover.matches)bukaGrup(t.getAttribute('data-grup'));
    });
    t.addEventListener('mouseleave',function(){
