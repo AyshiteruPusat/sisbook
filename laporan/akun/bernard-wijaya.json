@@ -1,0 +1,42 @@
+{
+  "akun": {
+    "nama_akun": "Bernard Wijaya",
+    "atas_nama": "Bernard Wijaya",
+    "username": "@bernard.wijaya_",
+    "status": "Aktif",
+    "terakhir_laporan": null
+  },
+  "garapan": [
+    {
+      "nama": "Trading",
+      "kategori": "Trading",
+      "disetujui_boss": true,
+      "status": "Paper test berjalan, uang asli belum",
+      "sudah_mengerjakan": null,
+      "satuan": "racikan/paper",
+      "harian": [],
+      "mingguan": [],
+      "bulanan": [],
+      "kendala": ["Belum ada racikan yang lulus untuk uang asli."],
+      "sosmed_diblokir": []
+    },
+    {
+      "nama": "Sosial Media pr.social",
+      "kategori": "Sosial Media pr.social",
+      "disetujui_boss": true,
+      "status": "Disetujui Boss, laporan hasil belum masuk",
+      "sudah_mengerjakan": null,
+      "satuan": "pekerjaan",
+      "harian": [],
+      "mingguan": [],
+      "bulanan": [],
+      "kendala": [],
+      "sosmed_diblokir": []
+    }
+  ],
+  "kendala": ["Threads @bernard.wijaya_ suspend, menunggu banding/konfirmasi manusia."],
+  "sosmed_diblokir": [
+    {"layanan": "Threads", "username": "@bernard.wijaya_", "status": "Suspend (Banding)"}
+  ],
+  "airdrop": []
+}
