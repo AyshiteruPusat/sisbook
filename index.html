@@ -1195,7 +1195,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
      tampilanDetail=document.getElementById('lapTampilanDetail'),
      detailIsi=document.getElementById('lapDetailIsi');
  if(!daftar)return;
- var SEMUA=[];
+ var SEMUA=[],MEMBER=[];
  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){
    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function teks(v,kosong){return v==null||v===''?(kosong||'Belum ada laporan'):esc(v);}
@@ -1350,7 +1350,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
  }
  function isiPilihan(){
    var status={},garapan={};
-   SEMUA.forEach(function(d){
+   MEMBER.forEach(function(d){
      var s=(d.akun||{}).status; if(s)status[s]=1;
      (d.garapan||[]).forEach(function(g){if(g.nama)garapan[g.nama]=1;});
    });
@@ -1375,8 +1375,8 @@ stroke-linecap="round" stroke-linejoin="round"/>
    return hay.indexOf(q)>-1;
  }
  function gambarDaftar(){
-   var tampil=SEMUA.filter(cocok);
-   if(SEMUA.length===0){
+   var tampil=MEMBER.filter(cocok);
+   if(MEMBER.length===0){
      daftar.innerHTML='<tr><td colspan="6" class="lap-kosong">'+
        '<b>Belum ada karyawan di lisensi ini.</b><br>'+
        'Tambah karyawan dulu di aplikasi Ayshiteru Office. '+
@@ -1386,17 +1386,21 @@ stroke-linecap="round" stroke-linejoin="round"/>
      jumlah.textContent='Menampilkan 0 dari 0 karyawan';
      return;
    }
-   daftar.innerHTML=tampil.map(function(d){return barisHtml(d,SEMUA.indexOf(d));}).join('');
+   daftar.innerHTML=tampil.map(function(d){return barisHtml(d,MEMBER.indexOf(d));}).join('');
    tidakAda.hidden=tampil.length>0;
-   jumlah.textContent='Menampilkan '+tampil.length+' dari '+SEMUA.length+' karyawan';
+   jumlah.textContent='Menampilkan '+tampil.length+' dari '+MEMBER.length+' karyawan';
  }
  function tampil(semua){
    SEMUA=urut(semua);
-   var aktif=SEMUA.filter(function(d){return (d.akun||{}).status!=='Resign';}).length;
-   var garapan=SEMUA.reduce(function(n,d){return n+((d.garapan||[]).length);},0);
-   var blokir=SEMUA.reduce(function(n,d){return n+semuaBlokir(d).length;},0);
+   /* Member hanya karyawan Member (+resign); Admin tampil
+      di Team Admin, tidak dobel di Member. */
+   MEMBER=SEMUA.filter(function(d){
+     return ((d.akun||{}).peran||'')!=='Admin';});
+   var aktif=MEMBER.filter(function(d){return (d.akun||{}).status!=='Resign';}).length;
+   var garapan=MEMBER.reduce(function(n,d){return n+((d.garapan||[]).length);},0);
+   var blokir=MEMBER.reduce(function(n,d){return n+semuaBlokir(d).length;},0);
    ringkas.innerHTML=
-     '<article class="nada-navy"><span>AKUN TERCATAT</span><b>'+SEMUA.length+
+     '<article class="nada-navy"><span>AKUN TERCATAT</span><b>'+MEMBER.length+
      '</b><small>'+aktif+' aktif</small></article>'+
      '<article class="nada-emas"><span>GARAPAN DILAPORKAN</span><b>'+garapan+
      '</b><small>per akun dan per garapan</small></article>'+
@@ -1417,7 +1421,15 @@ stroke-linecap="round" stroke-linejoin="round"/>
        return '<div class="blok"><div class="lap-orang">'+
          avatarHtml(a,false)+'<span><span class="lap-nama">'+
          teks(a.nama_akun,'Admin')+'</span><span class="lap-user">'+
-         teks(a.username,'')+' · '+t.length+' tugas</span></span></div>'+
+         teks(a.username,'')+' · Admin · '+t.length+' tugas</span></span></div>'+
+         '<div class="lap-baris"><span>Terakhir laporan</span><b>'+
+         tanggalWib(a.terakhir_laporan)+'</b></div>'+
+         '<div class="lap-baris"><span>Garapan</span><b>'+
+         garapanRingkasHtml(d)+'</b></div>'+
+         '<div class="lap-baris"><span>Perlu perhatian</span><b>'+
+         perhatianHtml(d)+'</b></div>'+
+         ((d.garapan||[]).length?(d.garapan||[]).map(garapanHtml).join(''):'')+
+         '<p><b>Tugas admin</b></p>'+
          (t.length?'<ul class="lap-daftar">'+t.map(function(x){
            return '<li><b>'+teks(x.judul)+'</b> — '+teks(x.status)+'</li>';
          }).join('')+'</ul>':
@@ -1481,12 +1493,12 @@ stroke-linecap="round" stroke-linejoin="round"/>
  document.getElementById('lapKembali').addEventListener('click',tutupDetail);
  daftar.addEventListener('click',function(e){
    var tr=e.target.closest('tr[data-i]');
-   if(tr)bukaDetail(SEMUA[Number(tr.getAttribute('data-i'))]);
+   if(tr)bukaDetail(MEMBER[Number(tr.getAttribute('data-i'))]);
  });
  daftar.addEventListener('keydown',function(e){
    var tr=e.target.closest('tr[data-i]');
    if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();
-     bukaDetail(SEMUA[Number(tr.getAttribute('data-i'))]);}
+     bukaDetail(MEMBER[Number(tr.getAttribute('data-i'))]);}
  });
  cari.addEventListener('input',gambarDaftar);
  saringStatus.addEventListener('change',gambarDaftar);
