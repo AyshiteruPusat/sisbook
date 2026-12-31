@@ -4,7 +4,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="sisbook-versi" content="2026-12-31-1100">
+<meta name="sisbook-versi" content="kantor-draf-2026-12-31">
 <title>Sisbook</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%23c9a13b'/%3E%3Cpath d='M32 17c-4.2-3.1-9.4-4.4-15-4.2v33c5.6-.2 10.8 1.1 15 4.2 4.2-3.1 9.4-4.4 15-4.2v-33c-5.6-.2-10.8 1.1-15 4.2z' fill='%2310233f'/%3E%3Cpath d='M21 37l6-6 4 3.4L39.5 26' fill='none' stroke='%23e8c96a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -612,6 +612,154 @@ border-left:6px solid var(--emas,#c9a13b);border-radius:18px;padding:20px 22px;m
 .kabar ul{margin:0;padding-left:18px}.kabar li{margin:0 0 10px;line-height:1.5}
 .kabar li b{color:var(--navy,#14213d)}
 .kabar .kabar-cap{color:#8a6d1f;font-weight:700;font-size:13px;letter-spacing:.06em}
+</style><style>
+/* ===== Website Kantor gabungan (Multi Muse dll) ===== */
+.kelompok{margin:0 0 14px}
+.kelompok-judul{display:flex;align-items:center;justify-content:space-between;width:100%;
+background:none;border:0;color:var(--emas);font:inherit;font-size:12px;font-weight:800;
+letter-spacing:.14em;padding:8px 12px 6px;text-align:left}
+.kelompok-judul .lipat{transition:transform .18s;font-size:11px}
+.kelompok.tertutup .kelompok-judul .lipat{transform:rotate(-90deg)}
+.kelompok.tertutup .kelompok-isi{display:none}
+.kelompok-isi{display:grid;gap:2px}
+.kelompok-isi .grup-tombol{min-height:44px;padding:8px 12px;font-size:15px}
+.kantor{background:#fbf7ee;border:1px solid #eadfc4;border-radius:22px;
+padding:26px clamp(16px,3vw,34px) 30px;box-shadow:var(--bayang)}
+.kantor-kepala{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;
+justify-content:space-between;margin:0 0 18px}
+.kantor-kepala h2{font-family:Montserrat,Inter,sans-serif;font-size:clamp(30px,4vw,42px);
+line-height:1.05;color:var(--navy);margin:0}
+.kantor-sub{color:#5b3ea8;font-weight:700;font-size:18px;margin:6px 0 0}
+.kantor-alat{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kantor-cari,.kantor-saring{height:46px;border:1.5px solid #c9d2e0;border-radius:12px;
+padding:0 14px;font:inherit;background:#fff;color:var(--teks);min-width:210px}
+.kantor-saring{min-width:160px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;
+padding:9px 20px;border-radius:999px;border:1.5px solid #c9d2e0;background:#fff;
+color:var(--navy);font:inherit;font-weight:700;text-decoration:none}
+.btn:hover{border-color:var(--emas)}
+.btn-utama{background:#4636c9;border-color:#4636c9;color:#fff}
+.btn-utama:hover{background:#372aa6;border-color:#372aa6}
+.btn-hapus{background:#d92d20;border-color:#d92d20;color:#fff}
+.btn-hapus:hover{background:#b42318;border-color:#b42318}
+.btn-emas{background:var(--emas);border-color:var(--emas);color:#231a02}
+.btn-kecil{min-height:38px;padding:6px 14px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.contoh-banner{background:#fff3cd;border:1px solid #e8c96a;color:#6b5205;border-radius:12px;
+padding:10px 14px;font-weight:700;margin:0 0 16px}
+.kosong-jujur{background:#fff;border:1px dashed #cbbd93;border-radius:16px;
+padding:26px 22px;color:var(--redup);text-align:center}
+.kosong-jujur b{color:var(--navy)}
+.galat-kantor{background:#fdecea;border:1px solid #f2b8b5;color:#8a1f1a;border-radius:12px;
+padding:12px 16px;margin:0 0 16px;font-weight:600}
+/* Kartu Multi Muse */
+.mm-daftar{display:grid;gap:18px}
+.mm-kartu{display:grid;grid-template-columns:300px 1fr;gap:0;background:#fff;
+border:1.5px solid #d8cdb2;border-radius:20px;padding:20px 24px}
+.mm-kiri{text-align:center;border-right:1px solid #e3dcc8;padding-right:24px;
+display:flex;flex-direction:column;align-items:center}
+.mm-foto{width:92px;height:92px;border-radius:50%;border:3px solid var(--emas);
+display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;
+color:var(--navy);background:#fffdf6;overflow:hidden;flex:0 0 auto}
+.mm-foto img{width:100%;height:100%;object-fit:cover}
+.mm-peran{color:#5b3ea8;font-weight:800;margin:10px 0 8px}
+.mm-nama{font-size:22px;font-weight:800;color:#141414;margin:0;text-align:left;width:100%}
+.mm-user{color:#5b3ea8;font-weight:600;margin:2px 0 0;text-align:left;width:100%;
+word-break:break-all}
+.mm-status{display:flex;gap:16px;margin:4px 0 0;text-align:left;width:100%;font-weight:700}
+.mm-status .ok{color:#12805c}.mm-status .putus{color:#d92d20}
+.mm-kanan{padding-left:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.saldo{border-radius:14px;padding:14px 20px 16px}
+.saldo-mingguan{background:#eceafd}
+.saldo-ekstra{background:#e3f6ea}
+.saldo-baris{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.saldo-judul{font-weight:800;color:var(--navy);font-size:17px}
+.saldo-persen{font-weight:800;color:#4636c9;font-size:17px;white-space:nowrap}
+.saldo-ekstra .saldo-persen{color:#4636c9}
+.saldo-persen.rendah{color:#d97706}
+.saldo-kecil{color:#5c6b80;font-size:14px;margin-top:3px}
+.saldo-bar{height:8px;border-radius:99px;background:rgba(16,35,63,.12);margin-top:10px;overflow:hidden}
+.saldo-bar i{display:block;height:100%;border-radius:99px;background:#4636c9}
+.saldo-ekstra .saldo-bar i{background:#12805c}
+.mm-tombol{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:2px}
+.mm-tombol .btn{min-height:42px}
+.pending-box{margin-top:18px;background:#fff;border:1px solid #ead9a8;border-radius:16px;padding:16px 20px}
+.pending-box h3{margin:0 0 8px;color:var(--navy)}
+.pending-box ul{margin:0;padding-left:18px}
+/* Tabel kantor */
+.kt-bungkus{background:#fff;border:1px solid #e3dcc8;border-radius:16px;overflow-x:auto}
+.kt-tabel{width:100%;border-collapse:collapse;min-width:640px}
+.kt-tabel th{text-align:left;color:var(--redup);font-size:13px;letter-spacing:.04em;
+padding:13px 16px;border-bottom:1px solid var(--garis)}
+.kt-tabel td{padding:12px 16px;border-bottom:1px solid #eef1f6;vertical-align:middle}
+.kt-tabel tbody tr{cursor:pointer}
+.kt-tabel tbody tr:hover{background:#fdf8ea}
+.kt-orang{display:flex;align-items:center;gap:12px;min-width:0}
+.kt-ava{width:42px;height:42px;border-radius:50%;border:2px solid var(--emas);flex:0 0 auto;
+display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy);
+background:#fffdf6;overflow:hidden}
+.kt-ava img{width:100%;height:100%;object-fit:cover}
+.kt-nama{font-weight:750;color:var(--navy)}
+.kt-user{color:var(--redup);font-size:13.5px;word-break:break-all}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:750;
+background:#eceafd;color:#4636c9;white-space:nowrap}
+.pill.hijau{background:#e3f6ea;color:#0f6b38}
+.pill.merah{background:#fdecea;color:#b42318}
+.pill.abu{background:#eef1f6;color:#52647c}
+.pill.emas{background:#fdf3d8;color:#7a5c14}
+.kt-jumlah{color:var(--redup);font-size:14px}
+/* Grup */
+.grup-ruang{background:#fff;border:1px solid #e3dcc8;border-radius:18px;padding:18px;
+display:flex;flex-direction:column;gap:12px;max-height:56vh;overflow-y:auto}
+.bubble{max-width:78%;padding:11px 15px;border-radius:16px;background:#f1f4f9;
+align-self:flex-start}
+.bubble.boss{background:#4636c9;color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.bubble.sistem{background:#fdf3d8;color:#6b5205;align-self:center;text-align:center;font-size:14px}
+.bubble:not(.boss):not(.sistem){border-bottom-left-radius:5px}
+.bubble-nama{font-weight:800;font-size:13.5px;margin-bottom:3px}
+.bubble.boss .bubble-nama{color:#e8c96a}
+.bubble-isi{white-space:pre-wrap;word-break:break-word}
+.bubble-meta{font-size:12px;opacity:.75;margin-top:5px}
+.grup-kirim{display:flex;gap:10px;margin-top:14px}
+.grup-kirim textarea{flex:1;border:1.5px solid #c9d2e0;border-radius:14px;padding:12px 14px;
+font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
+.grup-catatan{color:var(--redup);font-size:13.5px;margin:8px 0 0}
+/* Kartu ringkas / sistem */
+.kk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.kk{background:#fff;border:1px solid #e3dcc8;border-radius:16px;padding:18px 20px}
+.kk h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+.kk p{margin:0 0 8px;color:var(--redup)}
+.kk .besar{font-size:20px;font-weight:800;color:var(--navy)}
+.baris-fakta{display:flex;justify-content:space-between;gap:14px;padding:9px 0;
+border-bottom:1px solid #eef1f6}
+.baris-fakta:last-child{border-bottom:0}
+.baris-fakta span{color:var(--redup)}
+.baris-fakta b{color:var(--navy);text-align:right;word-break:break-word}
+.judul-bagian{font-family:Montserrat,Inter,sans-serif;color:var(--navy);margin:26px 0 12px;font-size:21px}
+/* Modal */
+.modal-tabir{position:fixed;inset:0;background:rgba(12,28,51,.55);z-index:120;
+display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-tabir[hidden]{display:none}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:88vh;
+overflow-y:auto;padding:26px 28px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 6px;color:var(--navy);font-size:23px;font-family:Montserrat,Inter,sans-serif}
+.modal .modal-sub{color:var(--redup);margin:0 0 16px}
+.modal label{display:block;font-weight:700;color:var(--navy);margin:14px 0 6px}
+.modal input,.modal select,.modal textarea{width:100%;border:1.5px solid #c9d2e0;
+border-radius:12px;padding:11px 13px;font:inherit;background:#fff;color:var(--teks)}
+.modal-tombol{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:22px}
+.modal-galat{color:#b42318;font-weight:650;margin-top:12px}
+@media (max-width:900px){
+ .mm-kartu{grid-template-columns:1fr;padding:18px}
+ .mm-kiri{border-right:0;border-bottom:1px solid #e3dcc8;padding:0 0 16px}
+ .mm-nama,.mm-user,.mm-status{text-align:center;justify-content:center}
+ .mm-kanan{padding:16px 0 0}
+ .mm-tombol{grid-template-columns:1fr 1fr}
+ .kantor-cari{flex:1;min-width:0}
+ .bubble{max-width:92%}
+ .grup-kirim{flex-direction:column}
+ .grup-kirim .btn{width:100%}
+}
 </style></head><body class="terkunci">
 
 <div class="gerbang" id="gerbangLisensi" role="dialog" aria-modal="true"
@@ -656,7 +804,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 <p class="merek">SIS<span>BOOK</span></p>
 <p class="diperbarui" id="dataDiperbarui">Data diperbarui: memuat…</p>
-<div class="menu"><button type="button" class="grup-tombol" data-grup="teamadmin" data-target="team-admin" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.4-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><span>Team Admin</span></button><button type="button" class="grup-tombol" data-grup="laporan" data-target="laporan-semua" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Member</span></button><button type="button" class="grup-tombol" data-grup="airdrop" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M4 21h16"/></svg><span>Airdrop</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="trading" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg><span>Trading</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="sosial" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.1.2 3.5 1.6 4 4.4"/></svg><span>Sosial Media</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="skill" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Katalog Skill</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="garapan" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 13h16"/></svg><span>Garapan Lain</span><span class="panah">&#9656;</span></button></div>
+<div class="menu"><div class="kelompok" data-kelompok="kantor"><button type="button" class="kelompok-judul" aria-expanded="true"><span>KANTOR</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="kantor-multi" data-target="kantor-multi" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14"/></svg><span>Multi Muse</span></button><button type="button" class="grup-tombol" data-grup="kantor-karyawan" data-target="kantor-karyawan" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.1.2 3.5 1.6 4 4.4"/></svg><span>Karyawan</span></button><button type="button" class="grup-tombol" data-grup="kantor-grup" data-target="kantor-grup" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Grup</span></button><button type="button" class="grup-tombol" data-grup="kantor-tugas" data-target="kantor-tugas" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="m8.5 12 2.5 2.5L15.5 10"/></svg><span>Tugas</span></button><button type="button" class="grup-tombol" data-grup="kantor-laporan" data-target="kantor-laporan" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-8"/></svg><span>Laporan</span></button><button type="button" class="grup-tombol" data-grup="kantor-jaringan" data-target="kantor-jaringan" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg><span>Jaringan Kantor</span></button><button type="button" class="grup-tombol" data-grup="kantor-sistem" data-target="kantor-sistem" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Sistem</span></button></div></div><div class="kelompok" data-kelompok="laporan"><button type="button" class="kelompok-judul" aria-expanded="true"><span>LAPORAN</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="teamadmin" data-target="team-admin" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.4-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><span>Team Admin</span></button><button type="button" class="grup-tombol" data-grup="laporan" data-target="laporan-semua" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Member</span></button><button type="button" class="grup-tombol" data-grup="airdrop" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M4 21h16"/></svg><span>Airdrop</span><span class="panah">&#9656;</span></button></div></div><div class="kelompok" data-kelompok="garapan"><button type="button" class="kelompok-judul" aria-expanded="true"><span>GARAPAN</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="trading" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg><span>Trading</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="sosial" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.1.2 3.5 1.6 4 4.4"/></svg><span>Sosial Media</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="skill" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Katalog Skill</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="garapan" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 13h16"/></svg><span>Garapan Lain</span><span class="panah">&#9656;</span></button></div></div></div>
 <button type="button" class="keluar-lisensi" id="keluarSisbook" title="Keluar dari lisensi ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Keluar</span></button>
 </nav>
 <div class="tabir" id="tabirMenu" hidden></div>
@@ -772,7 +920,60 @@ stroke-linecap="round" stroke-linejoin="round"/>
 <p><b>Syarat</b>Superteam butuh wallet dan KYC. HackerOne butuh skill keamanan tinggi dan data pajak.</p><p><b>Risiko</b>Bisa $0 berbulan-bulan. Bukan jalur uang pertama.</p>
 <p><b>Siapa kerja</b>Butuh Boss untuk wallet, KYC, dan keputusan ikut.</p></details></article></div><div class="dua-blok"><div class="blok nada-sebab blok-sebab"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>Kenapa Belum Lulus</h2><ul class="daftar"><li><b>Belum dieksekusi:</b> menunggu keputusan Boss soal akun, payout, dan pilihan garapan.</li><li><b>Belum ada payout terbukti</b> dari pilihan mana pun di panel ini. Angka bayaran dari halaman platform dan laporan garapan, bukan uang masuk.</li><li>Risiko tiap pilihan tertulis di kartunya, buka Detail.</li></ul></div><div class="blok nada-baik blok-baik"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.6 2.4 3.4-.6a4 4 0 0 1-5.4 3.4L8 19.2a2 2 0 0 1-2.8-2.8l8.4-8.4a4 4 0 0 1 .9-1.5z"/></svg></span>Perbaikan</h2><ul class="daftar"><li>Boss pilih satu jalur dulu, uji kecil sampai payout pertama terbukti.</li><li>Muse kerjakan bagian online-nya. Akun, KTP/KYC, dan payout tetap keputusan Boss.</li></ul></div></div><details class="detail-besar"><summary>Yang dilewati</summary><div class="bungkus"><table><tr><th>Jenis</th><th>Alasan</th></tr><tr><td>Outlier, Toloka, Clickworker</td><td>AI agent dilarang</td></tr><tr><td>Shutterstock, Canva, Envato</td><td>Konten AI dilarang</td></tr><tr><td>Airdrop dan quest kripto</td><td>Referral, wallet, deposit</td></tr><tr><td>Sewa akun, review palsu</td><td>Data palsu, akun hangus</td></tr><tr><td>Sinyal VIP, titip dana, EA</td><td>Risiko rugi</td></tr></table></div></details></section><section class="panel-isi" id="panel-menulis-kaskus" hidden><div class="panel-judul"><p class="label">GARAPAN LAIN · MENULIS</p><h2>Kaskus Kreator</h2><p>Thread orisinil lolos review, dibayar koin per view. Syarat resmi sudah terverifikasi 30 Desember 2026. Belum dikerjakan, hasil Rp0.</p></div><div class="kpi "><article class="nada-merah"><span>STATUS PENDAFTARAN</span><b class="minus">Ditutup</b><small>kata halaman resmi Kaskus, belum dibuka lagi</small></article><article class="nada-emas"><span>BAYARAN</span><b class="">100 koin</b><small>per 1.000 view, 1 thread lolos review</small></article><article class="nada-navy"><span>MINIMAL TUKAR</span><b class="">5.000 koin</b><small>senilai Rp50.000 ke saldo Kaspay</small></article><article class="nada-emas"><span>HASIL NYATA</span><b class="">Rp0</b><small>belum ada akun, belum ada thread</small></article></div><div class="blok nada-uji "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/></svg></span>Sudah Dicek</h2><div class="bungkus"><table><tr><th>Hal</th><th>Isi resmi</th></tr><tr><td><b>Pendaftaran</b></td><td>Sedang <b>ditutup</b> menurut halaman resmi bantuan.kaskus.co.id. Belum ada tanggal buka lagi.</td></tr><tr><td><b>Syarat daftar</b></td><td>Pernah membuat minimal 1 thread, aktif berkomentar minimal 5 post, verifikasi kartu identitas. Perorangan, bukan media/brand/institusi.</td></tr><tr><td><b>Cara bayar</b></td><td>Per 1.000 view dari 1 thread lolos review = 100 koin, berlaku kelipatan. View antar-thread tidak bisa digabung. Sisa view tersimpan, tidak kedaluwarsa. Nilai tukar bisa berubah sewaktu-waktu.</td></tr><tr><td><b>Tukar koin</b></td><td>Minimal 5.000 koin = Rp50.000, maksimal 10.000 koin = Rp100.000 per hari. Koin menunggu masa tenggang 72 jam dulu. Saldo Kaspay bisa dicairkan ke rekening bank terdaftar.</td></tr><tr><td><b>Contoh grup</b></td><td>859,9808 koin senilai Rp8.598.080. Hasil orang lain di screenshot, bukan hasil kita, bukan janji.</td></tr><tr><td><b>Sumber</b></td><td>Syarat dan Ketentuan KASKUS Kreator, Syarat Thread Lolos Review, FAQ KASKUS Kreator di bantuan.kaskus.co.id.</td></tr></table></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Tulisan yang Dimau Kaskus</h2><div class="bungkus"><table><tr><th>Aturan</th><th>Detail</th></tr><tr><td><b>Orisinil</b></td><td>Belum pernah diposting di Kaskus, blog pribadi, atau media lain. Artikel blog lama yang dipindah dianggap plagiarisme, tidak lolos.</td></tr><tr><td><b>Panjang</b></td><td>Minimal 2.000 karakter tulisan sendiri. Kutipan, ayat, caption medsos, dan quote orang lain tidak dihitung.</td></tr><tr><td><b>Judul</b></td><td>Menarik perhatian, tapi isi harus sesuai judul. Judul clickbait tidak lolos review.</td></tr><tr><td><b>Isi</b></td><td>Memikat dari awal, misalnya cerita yang membawa suasana atau tips/tutorial. Rapi dan nyaman dibaca.</td></tr><tr><td><b>Media</b></td><td>Sertakan gambar, foto, video, atau suara pendukung, lengkap dengan sumbernya. View video saja tidak jadi koin, video di-embed di thread teks.</td></tr><tr><td><b>Sumber</b></td><td>Keterangan sumber atau referensi wajib bila ada. Blog pribadi boleh jadi referensi, tidak boleh dipromosikan.</td></tr><tr><td><b>Dilarang</b></td><td>SARA pemicu konflik, porno/dewasa, unsur promosi termasuk tautan blog pribadi, field report (FR), info/promo kalangan terbatas. Hyperlink boleh asal bukan promosi.</td></tr><tr><td><b>Review</b></td><td>Maksimal 3 hari kerja. Thread ditolak boleh direvisi, tapi tidak bisa diloloskan lagi. Hot Thread tidak menjamin lolos Kreator, begitu juga sebaliknya.</td></tr></table></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Cara Kerja</h2><div class="cara-kerja"><article><span class="nomor">1</span><p>Tunggu pendaftaran dibuka lagi. Sambil menunggu, siapkan akun Kaskus: 1 thread dan 5 komentar aktif.</p></article><article><span class="nomor">2</span><p>Daftar Kreator dan verifikasi kartu identitas. Ini keputusan dan data Boss.</p></article><article><span class="nomor">3</span><p>Muse tulis thread orisinil minimal 2.000 karakter, judul menarik tidak clickbait, media dan sumber lengkap. Boss setujui sebelum terbit.</p></article><article><span class="nomor">4</span><p>Thread lolos review, kumpulkan view. Tiap 1.000 view jadi 100 koin, tukar mulai 5.000 koin ke Kaspay lalu rekening.</p></article></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Skill</h2><div class="bungkus"><table><tr><th>Skill</th><th>Keadaan</th></tr><tr><td><b>Skill khusus Kaskus</b></td><td>Belum ada di katalog 654 skill skill-studio. Dicari dengan kata Kaskus, tidak ketemu.</td></tr><tr><td><b>Skill referensi lokal</b></td><td>hook_writer (judul dan pembuka), educational_content_and_how_to (tips/tutorial), content_research_and_sourcing (sumber dan referensi), writing_style_and_tone + antislop_copywriting (gaya manusia, anti tulisan AI kaku), thread_writer (alur thread, aslinya untuk X/Threads).</td></tr><tr><td><b>Skill referensi GitHub</b></td><td>seo-content-writer (francanete/skills) dan blog-write (AgriciDaniel/claude-blog): struktur artikel, riset sumber, cek kualitas. Diaudit dari isi SKILL.md-nya saja, script repo orang tidak dijalankan, tidak dipasang.</td></tr><tr><td><b>Skill jadi untuk Kaskus</b></td><td><b>kaskus_kreator_writer</b>: gabungan skill referensi di atas ditambah aturan resmi Kaskus (2.000 karakter orisinil, judul anti-clickbait, media + sumber, tanpa promosi/SARA/porno, cek sebelum kirim). Namanya dicatat di website ini saja, tidak dimasukkan ke repo skill-studio Boss.</td></tr></table></div></div><div class="dua-blok"><div class="blok nada-sebab blok-sebab"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>Kenapa Belum Lulus</h2><ul class="daftar"><li><b>Pendaftaran sedang ditutup.</b> Ini penghalang utama sekarang, bukan tulisan kita.</li><li><b>Belum dikerjakan:</b> belum ada akun Kaskus, belum ada thread, hasil Rp0.</li><li>Bayaran kecil per view: 50.000 view baru jadi Rp50.000. Hasil tergantung ramainya thread.</li><li>Pelanggaran atau kecurangan bisa banned permanen dan saldo Kaspay diblokir.</li></ul></div><div class="blok nada-baik blok-baik"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.6 2.4 3.4-.6a4 4 0 0 1-5.4 3.4L8 19.2a2 2 0 0 1-2.8-2.8l8.4-8.4a4 4 0 0 1 .9-1.5z"/></svg></span>Perbaikan</h2><ul class="daftar"><li>Pantau halaman resmi sampai pendaftaran dibuka, siapkan akun dan riwayat positif dari sekarang.</li><li>Uji satu thread sesuai aturan resmi, ukur view dan koin aslinya, baru putuskan lanjut.</li><li>Akun, kartu identitas, dan rekening payout tetap keputusan Boss. Muse yang riset dan menulis.</li></ul></div></div></section><section class="panel-isi" id="panel-menulis-idntimes" hidden><div class="panel-judul"><p class="label">GARAPAN LAIN · MENULIS</p><h2>IdnTimes</h2><p>Menulis dibayar per view. Direkomendasikan. Belum dikerjakan, hasil Rp0.</p></div><div class="kpi tiga"><article class="nada-navy"><span>STATUS</span><b class="">Belum dikerjakan</b><small>baru dicatat dari screenshot grup</small></article><article class="nada-emas"><span>HASIL NYATA</span><b class="">Rp0</b><small>belum ada tulisan terbit</small></article><article class="nada-navy"><span>DATA</span><b class="">Screenshot grup</b><small>tarif resmi belum terverifikasi</small></article></div><div class="blok nada-uji "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/></svg></span>Sudah Dicek</h2><div class="bungkus"><table><tr><th>Hal</th><th>Isi</th></tr><tr><td>Dibayar dari</td><td>Per view</td></tr><tr><td>Rekomendasi grup</td><td>Ya</td></tr><tr><td>Hasil nyata</td><td>Rp0. Belum ada tulisan terbit, belum ada payout.</td></tr></table></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Cara Kerja</h2><div class="cara-kerja"><article><span class="nomor">1</span><p>Muse riset syarat dan tarif resmi platform ini.</p></article><article><span class="nomor">2</span><p>Muse tulis artikelnya.</p></article><article><span class="nomor">3</span><p>Boss menyetujui sebelum terbit.</p></article><article><span class="nomor">4</span><p>Views atau artikel diterima jadi bayaran.</p></article></div></div><div class="dua-blok"><div class="blok nada-sebab blok-sebab"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>Kenapa Belum Lulus</h2><ul class="daftar"><li><b>Belum dikerjakan sama sekali:</b> belum ada akun, belum ada tulisan terbit.</li><li><b>Tarif per view resmi belum terverifikasi.</b></li><li>Per view berarti hasil tergantung ramai tidaknya tulisan.</li></ul></div><div class="blok nada-baik blok-baik"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.6 2.4 3.4-.6a4 4 0 0 1-5.4 3.4L8 19.2a2 2 0 0 1-2.8-2.8l8.4-8.4a4 4 0 0 1 .9-1.5z"/></svg></span>Perbaikan</h2><ul class="daftar"><li>Cek syarat dan tarif resmi IdnTimes dulu.</li><li>Uji satu tulisan, ukur views dan bayaran aslinya.</li><li>Akun dan payout keputusan Boss. Muse yang riset dan menulis.</li></ul></div></div></section><section class="panel-isi" id="panel-menulis-remotivi" hidden><div class="panel-judul"><p class="label">GARAPAN LAIN · MENULIS</p><h2>Remotivi</h2><p>Menulis dibayar per artikel. Belum dikerjakan, hasil Rp0.</p></div><div class="kpi tiga"><article class="nada-navy"><span>STATUS</span><b class="">Belum dikerjakan</b><small>baru dicatat dari screenshot grup</small></article><article class="nada-emas"><span>HASIL NYATA</span><b class="">Rp0</b><small>belum ada tulisan terbit</small></article><article class="nada-navy"><span>DATA</span><b class="">Screenshot grup</b><small>tarif resmi belum terverifikasi</small></article></div><div class="blok nada-uji "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/></svg></span>Sudah Dicek</h2><div class="bungkus"><table><tr><th>Hal</th><th>Isi</th></tr><tr><td>Dibayar dari</td><td>Per artikel</td></tr><tr><td>Hasil nyata</td><td>Rp0. Belum ada tulisan terbit, belum ada payout.</td></tr></table></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Cara Kerja</h2><div class="cara-kerja"><article><span class="nomor">1</span><p>Muse riset syarat dan tarif resmi platform ini.</p></article><article><span class="nomor">2</span><p>Muse tulis artikelnya.</p></article><article><span class="nomor">3</span><p>Boss menyetujui sebelum terbit.</p></article><article><span class="nomor">4</span><p>Views atau artikel diterima jadi bayaran.</p></article></div></div><div class="dua-blok"><div class="blok nada-sebab blok-sebab"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>Kenapa Belum Lulus</h2><ul class="daftar"><li><b>Belum dikerjakan sama sekali:</b> belum ada akun, belum ada tulisan terbit.</li><li><b>Tarif per artikel resmi belum terverifikasi,</b> artikel harus diterima dulu.</li></ul></div><div class="blok nada-baik blok-baik"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.6 2.4 3.4-.6a4 4 0 0 1-5.4 3.4L8 19.2a2 2 0 0 1-2.8-2.8l8.4-8.4a4 4 0 0 1 .9-1.5z"/></svg></span>Perbaikan</h2><ul class="daftar"><li>Cek syarat kirim artikel dan tarif resminya.</li><li>Uji satu artikel yang sesuai tema medianya.</li><li>Akun dan payout keputusan Boss. Muse yang riset dan menulis.</li></ul></div></div></section><section class="panel-isi" id="panel-menulis-mojok" hidden><div class="panel-judul"><p class="label">GARAPAN LAIN · MENULIS</p><h2>Mojok</h2><p>Menulis dibayar per artikel. Belum dikerjakan, hasil Rp0.</p></div><div class="kpi tiga"><article class="nada-navy"><span>STATUS</span><b class="">Belum dikerjakan</b><small>baru dicatat dari screenshot grup</small></article><article class="nada-emas"><span>HASIL NYATA</span><b class="">Rp0</b><small>belum ada tulisan terbit</small></article><article class="nada-navy"><span>DATA</span><b class="">Screenshot grup</b><small>tarif resmi belum terverifikasi</small></article></div><div class="blok nada-uji "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/></svg></span>Sudah Dicek</h2><div class="bungkus"><table><tr><th>Hal</th><th>Isi</th></tr><tr><td>Dibayar dari</td><td>Per artikel</td></tr><tr><td>Hasil nyata</td><td>Rp0. Belum ada tulisan terbit, belum ada payout.</td></tr></table></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Cara Kerja</h2><div class="cara-kerja"><article><span class="nomor">1</span><p>Muse riset syarat dan tarif resmi platform ini.</p></article><article><span class="nomor">2</span><p>Muse tulis artikelnya.</p></article><article><span class="nomor">3</span><p>Boss menyetujui sebelum terbit.</p></article><article><span class="nomor">4</span><p>Views atau artikel diterima jadi bayaran.</p></article></div></div><div class="dua-blok"><div class="blok nada-sebab blok-sebab"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>Kenapa Belum Lulus</h2><ul class="daftar"><li><b>Belum dikerjakan sama sekali:</b> belum ada akun, belum ada tulisan terbit.</li><li><b>Tarif per artikel resmi belum terverifikasi,</b> artikel harus diterima dulu.</li></ul></div><div class="blok nada-baik blok-baik"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.6 2.4 3.4-.6a4 4 0 0 1-5.4 3.4L8 19.2a2 2 0 0 1-2.8-2.8l8.4-8.4a4 4 0 0 1 .9-1.5z"/></svg></span>Perbaikan</h2><ul class="daftar"><li>Cek syarat kirim artikel dan tarif resminya.</li><li>Uji satu artikel yang sesuai gaya medianya.</li><li>Akun dan payout keputusan Boss. Muse yang riset dan menulis.</li></ul></div></div></section><section class="panel-isi" id="panel-menulis-medium" hidden><div class="panel-judul"><p class="label">GARAPAN LAIN · MENULIS</p><h2>Medium</h2><p>Menulis, direkomendasikan grup. Belum dikerjakan, hasil Rp0.</p></div><div class="kpi tiga"><article class="nada-navy"><span>STATUS</span><b class="">Belum dikerjakan</b><small>baru dicatat dari screenshot grup</small></article><article class="nada-emas"><span>HASIL NYATA</span><b class="">Rp0</b><small>belum ada tulisan terbit</small></article><article class="nada-navy"><span>DATA</span><b class="">Screenshot grup</b><small>tarif resmi belum terverifikasi</small></article></div><div class="blok nada-uji "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/></svg></span>Sudah Dicek</h2><div class="bungkus"><table><tr><th>Hal</th><th>Isi</th></tr><tr><td>Dibayar dari</td><td>Belum disebut di screenshot</td></tr><tr><td>Rekomendasi grup</td><td>Ya</td></tr><tr><td>Hasil nyata</td><td>Rp0. Belum ada tulisan terbit, belum ada payout.</td></tr></table></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Cara Kerja</h2><div class="cara-kerja"><article><span class="nomor">1</span><p>Muse riset syarat dan tarif resmi platform ini.</p></article><article><span class="nomor">2</span><p>Muse tulis artikelnya.</p></article><article><span class="nomor">3</span><p>Boss menyetujui sebelum terbit.</p></article><article><span class="nomor">4</span><p>Views atau artikel diterima jadi bayaran.</p></article></div></div><div class="dua-blok"><div class="blok nada-sebab blok-sebab"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>Kenapa Belum Lulus</h2><ul class="daftar"><li><b>Belum dikerjakan sama sekali:</b> belum ada akun, belum ada tulisan terbit.</li><li><b>Cara bayar dan syarat payout belum terverifikasi</b> untuk akun Indonesia.</li></ul></div><div class="blok nada-baik blok-baik"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.6 2.4 3.4-.6a4 4 0 0 1-5.4 3.4L8 19.2a2 2 0 0 1-2.8-2.8l8.4-8.4a4 4 0 0 1 .9-1.5z"/></svg></span>Perbaikan</h2><ul class="daftar"><li>Cek program bayar Medium dan syarat payout-nya dulu.</li><li>Uji satu tulisan berbahasa Inggris kalau syaratnya masuk.</li><li>Akun dan payout keputusan Boss. Muse yang riset dan menulis.</li></ul></div></div></section><section class="panel-isi" id="panel-menulis-novel" hidden><div class="panel-judul"><p class="label">GARAPAN LAIN · MENULIS</p><h2>Novel</h2><p>Menulis novel dibayar per novel. Belum dikerjakan, hasil Rp0.</p></div><div class="kpi tiga"><article class="nada-navy"><span>STATUS</span><b class="">Belum dikerjakan</b><small>baru dicatat dari screenshot grup</small></article><article class="nada-emas"><span>HASIL NYATA</span><b class="">Rp0</b><small>belum ada tulisan terbit</small></article><article class="nada-navy"><span>DATA</span><b class="">Screenshot grup</b><small>tarif resmi belum terverifikasi</small></article></div><div class="blok nada-uji "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/></svg></span>Sudah Dicek</h2><div class="bungkus"><table><tr><th>Hal</th><th>Isi</th></tr><tr><td>Dibayar dari</td><td>Per novel</td></tr><tr><td>Catatan screenshot</td><td>Tertulis: Per Novel an</td></tr><tr><td>Hasil nyata</td><td>Rp0. Belum ada tulisan terbit, belum ada payout.</td></tr></table></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Cara Kerja</h2><div class="cara-kerja"><article><span class="nomor">1</span><p>Muse riset syarat dan tarif resmi platform ini.</p></article><article><span class="nomor">2</span><p>Muse tulis artikelnya.</p></article><article><span class="nomor">3</span><p>Boss menyetujui sebelum terbit.</p></article><article><span class="nomor">4</span><p>Views atau artikel diterima jadi bayaran.</p></article></div></div><div class="dua-blok"><div class="blok nada-sebab blok-sebab"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>Kenapa Belum Lulus</h2><ul class="daftar"><li><b>Belum dikerjakan sama sekali:</b> belum ada akun, belum ada tulisan terbit.</li><li><b>Platform dan tarifnya belum jelas</b> dari screenshot, belum terverifikasi.</li><li>Novel butuh tulisan panjang, hasil paling lambat di antara pilihan menulis.</li></ul></div><div class="blok nada-baik blok-baik"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.6 2.4 3.4-.6a4 4 0 0 1-5.4 3.4L8 19.2a2 2 0 0 1-2.8-2.8l8.4-8.4a4 4 0 0 1 .9-1.5z"/></svg></span>Perbaikan</h2><ul class="daftar"><li>Cari tahu platform novel yang dimaksud dan tarif resminya.</li><li>Mulai hanya kalau tarif dan syaratnya jelas tertulis.</li><li>Akun dan payout keputusan Boss. Muse yang riset dan menulis.</li></ul></div></div></section><section class="panel-isi" id="panel-menulis-reddit" hidden><div class="panel-judul"><p class="label">GARAPAN LAIN · MENULIS</p><h2>Reddit</h2><p>Menulis, direkomendasikan grup. Belum dikerjakan, hasil Rp0.</p></div><div class="kpi tiga"><article class="nada-navy"><span>STATUS</span><b class="">Belum dikerjakan</b><small>baru dicatat dari screenshot grup</small></article><article class="nada-emas"><span>HASIL NYATA</span><b class="">Rp0</b><small>belum ada tulisan terbit</small></article><article class="nada-navy"><span>DATA</span><b class="">Screenshot grup</b><small>tarif resmi belum terverifikasi</small></article></div><div class="blok nada-uji "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/></svg></span>Sudah Dicek</h2><div class="bungkus"><table><tr><th>Hal</th><th>Isi</th></tr><tr><td>Dibayar dari</td><td>Belum disebut di screenshot</td></tr><tr><td>Rekomendasi grup</td><td>Ya</td></tr><tr><td>Hasil nyata</td><td>Rp0. Belum ada tulisan terbit, belum ada payout.</td></tr></table></div></div><div class="blok nada-kerja "><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>Cara Kerja</h2><div class="cara-kerja"><article><span class="nomor">1</span><p>Muse riset syarat dan tarif resmi platform ini.</p></article><article><span class="nomor">2</span><p>Muse tulis artikelnya.</p></article><article><span class="nomor">3</span><p>Boss menyetujui sebelum terbit.</p></article><article><span class="nomor">4</span><p>Views atau artikel diterima jadi bayaran.</p></article></div></div><div class="dua-blok"><div class="blok nada-sebab blok-sebab"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.8 20h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span>Kenapa Belum Lulus</h2><ul class="daftar"><li><b>Belum dikerjakan sama sekali:</b> belum ada akun, belum ada tulisan terbit.</li><li><b>Cara bayar belum terverifikasi.</b> Reddit pada dasarnya forum, jalur uangnya belum jelas.</li></ul></div><div class="blok nada-baik blok-baik"><h2><span class="blok-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.9 2.9 1.6 2.4 3.4-.6a4 4 0 0 1-5.4 3.4L8 19.2a2 2 0 0 1-2.8-2.8l8.4-8.4a4 4 0 0 1 .9-1.5z"/></svg></span>Perbaikan</h2><ul class="daftar"><li>Cek jalur bayar yang dimaksud grup: program resmi atau promosi produk.</li><li>Jangan spam. Akun bisa dibatasi kalau promosi sembarangan.</li><li>Akun dan payout keputusan Boss. Muse yang riset dan menulis.</li></ul></div></div></section>
 
-</div></main>
+</div><section class="panel-isi kantor" id="panel-kantor-multi" hidden>
+<div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
+<div class="kantor-kepala"><div><h2>Multi Muse</h2><p class="kantor-sub" id="mmJumlah">Memuat…</p></div>
+<div class="kantor-alat"><input class="kantor-cari" id="mmCari" type="search" placeholder="Search" aria-label="Cari karyawan">
+<button type="button" class="btn btn-emas" id="mmTambah">+ Tambah Karyawan</button></div></div>
+<div class="galat-kantor" id="mmGalat" hidden></div>
+<div class="mm-daftar" id="mmDaftar"><div class="kosong-jujur">Memuat karyawan…</div></div>
+<div class="pending-box" id="mmPending" hidden></div>
+</section>
+<section class="panel-isi kantor" id="panel-kantor-karyawan" hidden>
+<div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
+<div class="kantor-kepala"><div><h2>Karyawan</h2><p class="kantor-sub" id="kyJumlah">Memuat…</p></div>
+<div class="kantor-alat"><input class="kantor-cari" id="kyCari" type="search" placeholder="Cari nama atau username" aria-label="Cari karyawan">
+<select class="kantor-saring" id="kySaring" aria-label="Saring karyawan"><option value="">Semua</option><option value="Admin">Admin</option><option value="Member">Member</option><option value="putus">Koneksi putus</option></select></div></div>
+<div class="kt-bungkus"><table class="kt-tabel"><thead><tr><th>Karyawan</th><th>Peran</th><th>Muse</th><th>Cookie</th><th>Saldo Mingguan</th><th>Mulai kerja</th><th aria-label="Detail"></th></tr></thead>
+<tbody id="kyDaftar"><tr><td colspan="7" class="kosong-jujur">Memuat karyawan…</td></tr></tbody></table></div>
+</section>
+<section class="panel-isi kantor" id="panel-kantor-grup" hidden>
+<div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
+<div class="kantor-kepala"><div><h2>Grup</h2><p class="kantor-sub">Perintah untuk semua karyawan</p></div></div>
+<div class="galat-kantor" id="grupGalat" hidden></div>
+<div class="grup-ruang" id="grupRuang"><div class="kosong-jujur">Memuat grup…</div></div>
+<form class="grup-kirim" id="grupForm"><textarea id="grupTeks" placeholder="Tulis perintah untuk grup…" aria-label="Perintah grup" required></textarea>
+<button type="submit" class="btn btn-utama" id="grupKirim">Kirim</button></form>
+<p class="grup-catatan">Status antre artinya perintah belum terkirim ke karyawan. Balasan tampil di sini apa adanya.</p>
+</section>
+<section class="panel-isi kantor" id="panel-kantor-tugas" hidden>
+<div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
+<div class="kantor-kepala"><div><h2>Tugas</h2><p class="kantor-sub" id="tgJumlah">Memuat…</p></div>
+<div class="kantor-alat"><input class="kantor-cari" id="tgCari" type="search" placeholder="Cari tugas atau karyawan" aria-label="Cari tugas">
+<select class="kantor-saring" id="tgStatus" aria-label="Saring status tugas"><option value="">Semua status</option></select></div></div>
+<div class="kt-bungkus"><table class="kt-tabel"><thead><tr><th>Tugas</th><th>Karyawan</th><th>Status</th><th>Dibuat</th><th>Terakhir berubah</th></tr></thead>
+<tbody id="tgDaftar"><tr><td colspan="5" class="kosong-jujur">Memuat tugas…</td></tr></tbody></table></div>
+</section>
+<section class="panel-isi kantor" id="panel-kantor-laporan" hidden>
+<div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
+<div class="kantor-kepala"><div><h2>Laporan</h2><p class="kantor-sub">Ringkasan per karyawan</p></div></div>
+<div id="lapKantorIsi"><div class="kosong-jujur">Memuat laporan…</div></div>
+</section>
+<section class="panel-isi kantor" id="panel-kantor-jaringan" hidden>
+<div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
+<div class="kantor-kepala"><div><h2>Jaringan Kantor</h2><p class="kantor-sub">Koneksi dan aturan berbagi</p></div></div>
+<div id="jaringanIsi"><div class="kosong-jujur">Memuat jaringan…</div></div>
+</section>
+<section class="panel-isi kantor" id="panel-kantor-sistem" hidden>
+<div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
+<div class="kantor-kepala"><div><h2>Sistem</h2><p class="kantor-sub">Lisensi, aplikasi HP, dan pendamping laptop</p></div></div>
+<div id="sistemIsi"><div class="kosong-jujur">Memuat sistem…</div></div>
+</section>
+<div class="modal-tabir" id="modalTabir" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalJudul">
+<h3 id="modalJudul"></h3><p class="modal-sub" id="modalSub"></p><div id="modalIsi"></div>
+<div class="modal-galat" id="modalGalat" role="alert"></div>
+<div class="modal-tombol" id="modalTombol"></div></div></div>
+</main>
 <script>
 (function(){
  var grup=document.querySelectorAll('[data-grup]'),
@@ -1472,6 +1673,661 @@ stroke-linecap="round" stroke-linejoin="round"/>
  document.addEventListener('visibilitychange',function(){
    if(!document.hidden)cekVersi();});
  setInterval(cekVersi,5*60*1000);
+})();
+</script>
+<script>
+(function(){
+'use strict';
+var API='https://api.ayshiterupusat.my.id';
+var params=new URLSearchParams(location.search);
+var CONTOH=params.get('contoh')==='1'&&
+  (location.protocol==='file:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+var DATA=null, grupTanda='', grupTimer=null, memuat=false;
+
+function $(id){return document.getElementById(id);}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ambil(o,keys){if(!o)return null;for(var i=0;i<keys.length;i++){
+  if(o[keys[i]]!==undefined&&o[keys[i]]!==null&&o[keys[i]]!=='')return o[keys[i]];}return null;}
+function daftar(v){if(Array.isArray(v))return v;
+  if(v&&typeof v==='object'){var k=['items','data','list','messages','connections','rows'];
+    for(var i=0;i<k.length;i++)if(Array.isArray(v[k[i]]))return v[k[i]];}
+  return [];}
+function angka(v){if(v==null||v==='')return null;var n=Number(String(v).replace('%',''));
+  return isNaN(n)?null:n;}
+function persen(v){var n=angka(v);if(n==null)return null;
+  return (Math.round(n*10)/10).toString().replace('.',',')+'%';}
+function ribuan(v){var n=angka(v);if(n==null)return null;
+  return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function tanggalWib(v,kosong){
+  if(v==null||v==='')return kosong||'Belum tercatat';
+  var s=String(v).trim();
+  if(!/^\d{4}-\d{2}-\d{2}/.test(s))return esc(s);
+  var d=new Date(s.length===10?s+'T00:00:00+07:00':s.replace(' ','T'));
+  if(isNaN(d.getTime()))return esc(s);
+  var adaJam=/[T ]\d{2}:\d{2}/.test(s),b={};
+  new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',
+    month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+  .formatToParts(d).forEach(function(x){b[x.type]=x.value;});
+  var h=b.day+' '+b.month+' '+b.year;
+  if(adaJam)h+=', '+b.hour+'.'+b.minute+' WIB';
+  return h;}
+function tanggalSingkat(v){
+  if(v==null||v==='')return null;var s=String(v).trim();
+  if(!/^\d{4}-\d{2}-\d{2}/.test(s))return esc(s);
+  var d=new Date(s.length===10?s+'T00:00:00+07:00':s.replace(' ','T'));
+  if(isNaN(d.getTime()))return esc(s);var b={};
+  new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short'})
+  .formatToParts(d).forEach(function(x){b[x.type]=x.value;});
+  return b.day+' '+b.month;}
+function inisial(nama){var k=String(nama||'?').trim().split(/\s+/).filter(Boolean);
+  return k.length?k[0][0].toUpperCase():'?';}
+function fotoUrl(a){var f=ambil(a,['photo','photo_url','foto','foto_url','foto_profil',
+  'avatar','avatar_url','pp_url','profile_photo']);f=f?String(f).trim():'';
+  return /^(https:\/\/|data:image\/(jpeg|jpg|png|webp);base64,)/i.test(f)&&
+    !/[\s"'<>]/.test(f)?f:'';}
+function avatarHtml(a,kelas){var f=fotoUrl(a),nama=namaAkun(a);
+  if(f)return '<span class="'+kelas+'"><img src="'+esc(f)+'" alt="Foto '+esc(nama)+
+    '" loading="lazy" referrerpolicy="no-referrer" '+
+    'onerror="this.parentNode.textContent=\''+esc(inisial(nama))+'\'"></span>';
+  return '<span class="'+kelas+'">'+esc(inisial(nama))+'</span>';}
+function namaAkun(a){return String(ambil(a,['name','nama','nama_akun','display_name',
+  'full_name'])||'Akun Muse');}
+function usernameAkun(a){var u=ambil(a,['username','user_name','handle']);
+  if(!u)return '';u=String(u);return u[0]==='@'?u:'@'+u;}
+function peranAkun(a){var r=ambil(a,['role','peran','type']);
+  if(r)return /admin/i.test(String(r))?'Admin':'Member';
+  if(a&&(a.is_admin||a.admin))return 'Admin';return 'Member';}
+function terhubung(a,jenis){
+  var v=jenis==='muse'
+    ?ambil(a,['muse_connected','claude_connected','connected_muse','muse_status','muse'])
+    :ambil(a,['cookie_connected','connected_cookie','cookie_status','cookie']);
+  if(v==null)return null;
+  if(typeof v==='boolean')return v;
+  return /^(1|true|ya|terhubung|connected|aktif|ok)$/i.test(String(v).trim());}
+function statusKoneksi(a,jenis,label){
+  var t=terhubung(a,jenis);
+  if(t===null)return '<span class="putus">'+label+' ?</span>';
+  return t?'<span class="ok">'+label+' &#10003;</span>'
+          :'<span class="putus">'+label+' &#10007;</span>';}
+function idAkun(a){return String(ambil(a,['id','account_id','akun_id'])||'');}
+
+/* ---------- contoh lokal (hanya file/localhost + ?contoh=1) ---------- */
+function dataContoh(){return {
+  is_master:true,app_last_seen:new Date().toISOString(),
+  accounts:[
+   {id:'contoh-bernard',name:'Bernard Wijaya',username:'bernard.wijaya_',role:'Admin',
+    email:'contoh@contoh.id',muse_connected:true,cookie_connected:true,
+    weekly_percent:100,weekly_reset:'2027-01-02',extra_percent:30,
+    extra_remaining:1400000000,joined_at:'2026-12-23T09:00:00+07:00',
+    biodata:{Lahir:'Surakarta, 16 Desember 2000',Domisili:'Jakarta',
+      Pekerjaan:'Kreator digital'}},
+   {id:'contoh-hendra',name:'Hendra Kurniawan',username:'kurniawan.hendra2001',
+    role:'Member',muse_connected:true,cookie_connected:true,weekly_percent:3,
+    weekly_reset:'2027-01-02',extra_percent:0,extra_remaining:1000000000,
+    joined_at:'2026-12-29T10:00:00+07:00'},
+   {id:'contoh-sekar',name:'Sekar Anggraini',username:'sekar_anggraini',role:'Member',
+    muse_connected:true,cookie_connected:false,weekly_percent:12,
+    weekly_reset:'2026-12-31',extra_percent:null,extra_remaining:null,
+    joined_at:'2026-12-29T11:00:00+07:00'}],
+  tasks:[
+   {id:'t1',title:'Riset referensi trading harian',account_name:'Bernard Wijaya',
+    status:'Dikerjakan',created_at:'2026-12-31T08:35:00+07:00',
+    updated_at:'2026-12-31T09:10:00+07:00'},
+   {id:'t2',title:'Caption konten',account_name:'Hendra Kurniawan',status:'Selesai',
+    created_at:'2026-12-30T13:00:00+07:00',updated_at:'2026-12-30T14:20:00+07:00'}],
+  reports:[
+   {account_name:'Bernard Wijaya',username:'bernard.wijaya_',status:'Aktif',
+    jumlah_laporan:12,terakhir_laporan:'2026-12-31T09:55:00+07:00',
+    ringkasan:'Trading dan garapan berjalan.'},
+   {account_name:'Hendra Kurniawan',username:'kurniawan.hendra2001',status:'Aktif',
+    jumlah_laporan:3,terakhir_laporan:'2026-12-30T14:20:00+07:00',ringkasan:''}],
+  resigned:[{account_name:'Contoh Resign',username:'contoh_resign',
+    resigned_at:'2026-12-28T10:00:00+07:00'}],
+  group:{messages:[
+   {id:'g1',sender:'Boss',role:'boss',text:'Kerjakan riset hari ini, laporkan hasilnya.',
+    status:'terkirim',created_at:'2026-12-31T08:30:00+07:00'},
+   {id:'g2',sender:'Bernard Wijaya',role:'employee',text:'Siap Boss, sedang dikerjakan.',
+    status:'selesai',created_at:'2026-12-31T08:32:00+07:00'},
+   {id:'g3',sender:'Boss',role:'boss',text:'Perintah contoh yang masih antre.',
+    status:'antre',created_at:'2026-12-31T09:00:00+07:00'}]},
+  jaringan:{connections:[
+   {name:'Bernard Wijaya',username:'bernard.wijaya_',status:'Terhubung',rule:'Penuh'},
+   {name:'Hendra Kurniawan',username:'kurniawan.hendra2001',status:'Terhubung',rule:'Kerja'}]},
+  licenses:[
+   {id:'lic-utama',label:'Lisensi utama',is_master:true,status:'Aktif'},
+   {id:'lic-member',label:'Lisensi member contoh',is_master:false,status:'Aktif',
+    created_at:'2026-12-30T10:00:00+07:00'}],
+  pending_adds:[{name:'Contoh Menunggu',email:'menunggu@contoh.id',status:'Menunggu login di HP',
+    created_at:'2026-12-31T10:00:00+07:00'}]};}
+
+/* ---------- API ---------- */
+function token(){try{return localStorage.getItem('sisbook_token')||'';}catch(e){return '';}}
+function api(path,opts){
+  opts=opts||{};var headers={'x-sisbook-token':token()};
+  if(opts.body!==undefined)headers['content-type']='application/json';
+  return fetch(API+path,{method:opts.method||'GET',cache:'no-store',headers:headers,
+    body:opts.body!==undefined?JSON.stringify(opts.body):undefined})
+  .then(function(r){return r.json().catch(function(){return {};}).then(function(j){
+    if(r.status===401||r.status===403){
+      try{localStorage.removeItem('sisbook_token');
+          localStorage.removeItem('sisbook_master');}catch(e){}
+      document.dispatchEvent(new Event('sisbook-terkunci'));
+      throw new Error('Sesi lisensi habis. Masuk lagi dengan kode lisensi.');}
+    if(!r.ok)throw new Error(j.error||j.message||'Server menolak permintaan ini.');
+    return j;});});}
+function capDiperbarui(){var cap=$('dataDiperbarui');if(!cap)return;var b={};
+  new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'long',
+    year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+  .formatToParts(new Date()).forEach(function(p){b[p.type]=p.value;});
+  cap.textContent='Data diperbarui '+b.day+' '+b.month+' '+b.year+' '+
+    b.hour+'.'+b.minute+' WIB';}
+function muat(senyap){
+  if(CONTOH){DATA=dataContoh();gambarSemua();capDiperbarui();return Promise.resolve();}
+  if(!token()||memuat)return Promise.resolve();
+  memuat=true;
+  return api('/api/office/bootstrap').then(function(j){
+    DATA=j;grupTanda='';
+    try{localStorage.setItem('sisbook_master',j.is_master?'1':'0');}catch(e){}
+    if(window.aturMenuLisensi)window.aturMenuLisensi(Boolean(j.is_master));
+    gambarSemua();capDiperbarui();
+  }).catch(function(e){
+    if(!senyap){var g=$('mmGalat');if(g){g.hidden=false;
+      g.textContent='Data kantor belum bisa dimuat. '+(e.message||'')+
+      ' Data lama tidak hilang.';}}
+  }).finally(function(){memuat=false;});}
+function segarkanGrup(){
+  var panel=$('panel-kantor-grup');
+  if(!panel||panel.hidden||document.hidden||CONTOH)return;
+  if(memuat)return;memuat=true;
+  api('/api/office/bootstrap').then(function(j){
+    var tanda=JSON.stringify(j.group||null);
+    DATA=j;
+    if(tanda!==grupTanda){grupTanda=tanda;gambarGrup();}
+    capDiperbarui();
+  }).catch(function(){}).finally(function(){memuat=false;});}
+
+/* ---------- modal ---------- */
+var modalAksi=null;
+function bukaModal(judul,sub,isiHtml,tombol){
+  $('modalJudul').textContent=judul;$('modalSub').textContent=sub||'';
+  $('modalIsi').innerHTML=isiHtml||'';$('modalGalat').textContent='';
+  var wadah=$('modalTombol');wadah.innerHTML='';
+  (tombol||[{label:'Tutup'}]).forEach(function(t){
+    var b=document.createElement('button');b.type='button';
+    b.className='btn'+(t.kelas?' '+t.kelas:'');b.textContent=t.label;
+    b.addEventListener('click',function(){
+      if(t.aksi)t.aksi(b);else tutupModal();});
+    wadah.appendChild(b);});
+  $('modalTabir').hidden=false;
+  var f=$('modalIsi').querySelector('input,select,textarea');
+  if(f)setTimeout(function(){f.focus();},30);}
+function tutupModal(){$('modalTabir').hidden=true;}
+$('modalTabir').addEventListener('click',function(e){
+  if(e.target===$('modalTabir'))tutupModal();});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&!$('modalTabir').hidden)tutupModal();});
+function galatModal(pesan){$('modalGalat').textContent=pesan||'';}
+function nilai(id){var el=$(id);return el?el.value.trim():'';}
+
+/* ---------- Multi Muse ---------- */
+function saldoHtml(a){
+  var mp=angka(ambil(a,['weekly_percent','saldo_mingguan_persen','weekly_pct',
+        'mingguan_persen'])),
+      reset=tanggalSingkat(ambil(a,['weekly_reset','weekly_reset_at','reset_mingguan',
+        'reset_at','mingguan_reset'])),
+      ep=angka(ambil(a,['extra_percent','saldo_ekstra_persen','extra_pct','ekstra_persen'])),
+      sisa=angka(ambil(a,['extra_remaining','sisa_token','extra_tokens',
+        'saldo_ekstra_sisa','ekstra_sisa']));
+  var mingguan='<div class="saldo saldo-mingguan"><div class="saldo-baris">'+
+    '<span class="saldo-judul">Saldo Mingguan</span><span class="saldo-persen'+
+    (mp!==null&&mp<20?' rendah':'')+'">'+(mp===null?'Belum tercatat':persen(mp))+
+    '</span></div><div class="saldo-kecil">'+
+    (reset?'Reset '+reset:'Reset belum tercatat')+'</div>'+
+    '<div class="saldo-bar"><i style="width:'+
+    (mp===null?0:Math.max(0,Math.min(100,mp)))+'%"></i></div></div>';
+  var ekstraKosong=(ep===null&&sisa===null);
+  var ekstra='<div class="saldo saldo-ekstra"><div class="saldo-baris">'+
+    '<span class="saldo-judul">Saldo Ekstra</span><span class="saldo-persen'+
+    (ekstraKosong?' rendah':'')+'">'+
+    (ekstraKosong?'Kosong':(ep===null?'Belum tercatat':persen(ep)))+'</span></div>'+
+    '<div class="saldo-kecil">'+(ekstraKosong?'Belum ada saldo tambahan':
+      (sisa===null?'Sisa token belum tercatat':'Sisa '+ribuan(sisa)+' token'))+'</div>'+
+    '<div class="saldo-bar"><i style="width:'+
+    (ep===null?0:Math.max(0,Math.min(100,ep)))+'%"></i></div></div>';
+  return mingguan+ekstra;}
+function kartuHtml(a){
+  var id=idAkun(a);
+  return '<article class="mm-kartu"><div class="mm-kiri">'+avatarHtml(a,'mm-foto')+
+    '<div class="mm-peran">'+peranAkun(a)+'</div>'+
+    '<p class="mm-nama">'+esc(namaAkun(a))+'</p>'+
+    '<p class="mm-user">'+esc(usernameAkun(a)||'Username belum tercatat')+'</p>'+
+    '<p class="mm-status">'+statusKoneksi(a,'muse','Muse')+
+    statusKoneksi(a,'cookie','Cookie')+'</p></div>'+
+    '<div class="mm-kanan">'+saldoHtml(a)+
+    '<div class="mm-tombol">'+
+    '<button type="button" class="btn btn-utama" data-mm="buka" data-id="'+esc(id)+'">Buka</button>'+
+    '<button type="button" class="btn" data-mm="edit" data-id="'+esc(id)+'">Edit</button>'+
+    '<button type="button" class="btn" data-mm="more" data-id="'+esc(id)+'">More...</button>'+
+    '<button type="button" class="btn btn-hapus" data-mm="hapus" data-id="'+esc(id)+'">Hapus</button>'+
+    '</div></div></article>';}
+function akunDariId(id){return daftar(DATA&&DATA.accounts).filter(function(a){
+  return idAkun(a)===String(id);})[0]||null;}
+function gambarMulti(){
+  var semua=daftar(DATA&&DATA.accounts),q=($('mmCari').value||'').trim().toLowerCase();
+  $('mmJumlah').textContent=semua.length+' Muse Account';
+  var tampil=semua.filter(function(a){return !q||
+    (namaAkun(a)+' '+usernameAkun(a)+' '+peranAkun(a)).toLowerCase().indexOf(q)>-1;});
+  $('mmDaftar').innerHTML=!semua.length
+    ?'<div class="kosong-jujur"><b>Belum ada karyawan.</b><br>Klik + Tambah Karyawan, lalu selesaikan login di aplikasi HP.</div>'
+    :(!tampil.length?'<div class="kosong-jujur">Tidak ada karyawan yang cocok dengan pencarian ini.</div>'
+      :tampil.map(kartuHtml).join(''));
+  var pending=daftar(DATA&&DATA.pending_adds),box=$('mmPending');
+  if(pending.length){box.hidden=false;
+    box.innerHTML='<h3>Menunggu login di HP</h3><ul>'+pending.map(function(p){
+      var nama=ambil(p,['name','nama','email','username'])||'Karyawan baru';
+      return '<li><b>'+esc(nama)+'</b> — '+
+        esc(ambil(p,['status'])||'Menunggu login di HP')+
+        (ambil(p,['created_at','dibuat'])?' · '+tanggalWib(ambil(p,['created_at','dibuat'])):'')+
+        '</li>';}).join('')+'</ul>';
+  }else box.hidden=true;}
+function petunjukPendamping(a){
+  bukaModal('Pasang pendamping dulu',
+   'Tombol Buka di laptop memakai program pendamping kecil. Sekali pasang, sesudah itu Buka langsung membuka Muse karyawan ini di Chromium/Chrome dengan profilnya sendiri.',
+   '<p>1. Unduh 2 berkas pendamping, taruh satu folder.<br>2. Klik dua kali <b>Pasang-Pendamping.bat</b>.<br>'+
+   '3. Kembali ke halaman ini, klik <b>Buka</b> lagi.</p>'+
+   '<p>Login Muse karyawan dilakukan sekali di jendela Chromium yang terbuka. Profil tiap karyawan terpisah.</p>',
+   [{label:'Tutup'},
+    {label:'Unduh Buka-Muse.ps1',aksi:function(){
+      var l=document.createElement('a');l.href='pendamping/Buka-Muse.ps1';
+      l.download='Buka-Muse.ps1';document.body.appendChild(l);l.click();
+      l.remove();}},
+    {label:'Unduh Pasang-Pendamping.bat',kelas:'btn-utama',aksi:function(){
+      var l=document.createElement('a');l.href='pendamping/Pasang-Pendamping.bat';
+      l.download='Pasang-Pendamping.bat';document.body.appendChild(l);l.click();
+      l.remove();}}]);}
+function bukaAkun(a){
+  if(!a)return;
+  var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if(mobile){bukaModal('Buka di aplikasi HP',
+    'Di HP, Muse karyawan dibuka dari aplikasi Ayshiteru Office.',
+    '<p>Buka aplikasi <b>Ayshiteru Office</b> di HP ini, masuk tab <b>Multi Muse</b>, lalu klik <b>Buka</b> pada '+esc(namaAkun(a))+'. Halaman web ini tidak membuka Muse langsung di HP.</p>',
+    [{label:'Mengerti',kelas:'btn-utama'}]);return;}
+  if(CONTOH){petunjukPendamping(a);return;}
+  var id=idAkun(a),u=usernameAkun(a).replace(/^@/,'');
+  if(!/^[A-Za-z0-9._-]{1,80}$/.test(id)){
+    bukaModal('Belum bisa dibuka','ID karyawan ini belum tercatat dengan benar.',
+      '<p>Coba segarkan halaman. Kalau tetap sama, karyawan ini perlu didaftarkan ulang dari aplikasi HP.</p>',
+      [{label:'Tutup',kelas:'btn-utama'}]);return;}
+  var pindah=false;
+  function tandai(){pindah=true;}
+  window.addEventListener('blur',tandai,{once:true});
+  document.addEventListener('visibilitychange',function h(){
+    if(document.hidden){pindah=true;document.removeEventListener('visibilitychange',h);}});
+  location.href='ayshiteru-office://open?account='+encodeURIComponent(id)+
+    '&username='+encodeURIComponent(u);
+  setTimeout(function(){window.removeEventListener('blur',tandai);
+    if(!pindah&&!document.hidden)petunjukPendamping(a);},1200);}
+function formTambah(){
+  bukaModal('Tambah Karyawan',
+   'Isi data awal di sini. Login Muse-nya diselesaikan di aplikasi HP, karena cookie karyawan tersimpan di HP.',
+   '<label for="tNama">Nama karyawan</label><input id="tNama" autocomplete="off" placeholder="Nama karyawan">'+
+   '<label for="tEmail">Email Muse</label><input id="tEmail" type="email" autocomplete="off" placeholder="email@contoh.id">'+
+   '<label for="tUser">Username (kalau sudah tahu)</label><input id="tUser" autocomplete="off" placeholder="@username">'+
+   '<p class="grup-catatan">Sesudah disimpan, buka aplikasi Ayshiteru Office di HP dan selesaikan login karyawan ini di sana. Namanya tampil di sini sesudah login selesai.</p>',
+   [{label:'Batal'},{label:'Simpan permintaan',kelas:'btn-utama',aksi:function(b){
+     var nama=nilai('tNama'),email=nilai('tEmail');
+     if(!nama&&!email){galatModal('Isi nama atau email dulu.');return;}
+     if(CONTOH){tutupModal();return;}
+     b.disabled=true;
+     api('/api/office/accounts/request',{method:'POST',body:{name:nama,email:email,
+       username:nilai('tUser').replace(/^@/,'')}})
+     .then(function(){tutupModal();return muat();})
+     .catch(function(e){b.disabled=false;galatModal(e.message);});}}]);}
+function formEdit(a){
+  bukaModal('Edit Karyawan',namaAkun(a),
+   '<label for="eNama">Nama</label><input id="eNama" value="'+esc(namaAkun(a))+'">'+
+   '<label for="eUser">Username</label><input id="eUser" value="'+esc(usernameAkun(a).replace(/^@/,''))+'">'+
+   '<label for="eEmail">Email</label><input id="eEmail" type="email" value="'+esc(ambil(a,['email'])||'')+'">'+
+   '<label for="ePeran">Peran</label><select id="ePeran"><option'+
+   (peranAkun(a)==='Admin'?' selected':'')+'>Admin</option><option'+
+   (peranAkun(a)==='Member'?' selected':'')+'>Member</option></select>',
+   [{label:'Batal'},{label:'Simpan',kelas:'btn-utama',aksi:function(b){
+     if(CONTOH){tutupModal();return;}
+     b.disabled=true;
+     api('/api/office/accounts/'+encodeURIComponent(idAkun(a)),{method:'PATCH',
+       body:{name:nilai('eNama'),username:nilai('eUser').replace(/^@/,''),
+         email:nilai('eEmail'),role:nilai('ePeran')}})
+     .then(function(){tutupModal();return muat();})
+     .catch(function(e){b.disabled=false;galatModal(e.message);});}}]);}
+var SEMBUNYI=/token|cookie|password|secret|session|auth/i;
+function faktaHtml(obj){
+  if(!obj||typeof obj!=='object')return '';
+  return Object.keys(obj).filter(function(k){return !SEMBUNYI.test(k)&&
+    obj[k]!==null&&obj[k]!==''&&typeof obj[k]!=='object';})
+  .map(function(k){var v=obj[k];
+    var teks=/^\d{4}-\d{2}-\d{2}/.test(String(v))?tanggalWib(v):esc(v);
+    return '<div class="baris-fakta"><span>'+esc(k.replace(/_/g,' '))+'</span><b>'+
+      teks+'</b></div>';}).join('');}
+function detailAkun(a){
+  var bio=a.biodata&&typeof a.biodata==='object'?a.biodata:null;
+  var isi='<div class="baris-fakta"><span>Peran</span><b>'+peranAkun(a)+'</b></div>'+
+   '<div class="baris-fakta"><span>Username</span><b>'+esc(usernameAkun(a)||'Belum tercatat')+'</b></div>'+
+   (ambil(a,['email'])?'<div class="baris-fakta"><span>Email</span><b>'+esc(a.email)+'</b></div>':'')+
+   '<div class="baris-fakta"><span>Muse</span><b>'+(terhubung(a,'muse')?'Terhubung':'Putus / belum tercatat')+'</b></div>'+
+   '<div class="baris-fakta"><span>Cookie</span><b>'+(terhubung(a,'cookie')?'Terhubung':'Putus / belum tercatat')+'</b></div>'+
+   '<div class="baris-fakta"><span>Mulai kerja</span><b>'+
+   tanggalWib(ambil(a,['joined_at','mulai_kerja','created_at','started_at']))+'</b></div>'+
+   (bio?faktaHtml(bio):'');
+  if(!bio){var sisa={};Object.keys(a).forEach(function(k){
+      if(['id','account_id','name','nama','nama_akun','username','role','peran','email',
+        'photo','foto','avatar','avatar_url','photo_url','weekly_percent',
+        'extra_percent','extra_remaining','weekly_reset'].indexOf(k)<0)sisa[k]=a[k];});
+    isi+=faktaHtml(sisa);}
+  bukaModal(namaAkun(a),'Biodata dan status karyawan',isi,[{label:'Tutup',kelas:'btn-utama'}]);}
+function hapusAkun(a){
+  bukaModal('Hapus karyawan?',
+   namaAkun(a)+' dihapus dari daftar kantor lisensi ini. Laporan lamanya tetap tersimpan sebagai resign.',
+   '',[{label:'Batal'},{label:'Hapus',kelas:'btn-hapus',aksi:function(b){
+     if(CONTOH){tutupModal();return;}
+     b.disabled=true;
+     api('/api/office/accounts/'+encodeURIComponent(idAkun(a)),{method:'DELETE'})
+     .then(function(){tutupModal();return muat();})
+     .catch(function(e){b.disabled=false;galatModal(e.message);});}}]);}
+$('mmCari').addEventListener('input',gambarMulti);
+$('mmTambah').addEventListener('click',formTambah);
+$('mmDaftar').addEventListener('click',function(e){
+  var b=e.target.closest('[data-mm]');if(!b)return;
+  var a=akunDariId(b.getAttribute('data-id'));if(!a)return;
+  var aksi=b.getAttribute('data-mm');
+  if(aksi==='buka')bukaAkun(a);else if(aksi==='edit')formEdit(a);
+  else if(aksi==='more')detailAkun(a);else if(aksi==='hapus')hapusAkun(a);});
+
+/* ---------- Karyawan ---------- */
+function gambarKaryawan(){
+  var semua=daftar(DATA&&DATA.accounts),q=($('kyCari').value||'').trim().toLowerCase(),
+      s=$('kySaring').value;
+  var tampil=semua.filter(function(a){
+    if(s==='Admin'&&peranAkun(a)!=='Admin')return false;
+    if(s==='Member'&&peranAkun(a)!=='Member')return false;
+    if(s==='putus'&&terhubung(a,'muse')&&terhubung(a,'cookie'))return false;
+    return !q||(namaAkun(a)+' '+usernameAkun(a)).toLowerCase().indexOf(q)>-1;});
+  $('kyJumlah').textContent='Menampilkan '+tampil.length+' dari '+semua.length+' karyawan';
+  $('kyDaftar').innerHTML=!semua.length
+   ?'<tr><td colspan="7"><div class="kosong-jujur"><b>Belum ada karyawan.</b></div></td></tr>'
+   :(!tampil.length?'<tr><td colspan="7"><div class="kosong-jujur">Tidak ada yang cocok.</div></td></tr>'
+   :tampil.map(function(a){var mp=angka(ambil(a,['weekly_percent','saldo_mingguan_persen']));
+     return '<tr data-ky="'+esc(idAkun(a))+'" tabindex="0"><td><div class="kt-orang">'+
+      avatarHtml(a,'kt-ava')+'<span><span class="kt-nama">'+esc(namaAkun(a))+
+      '</span><br><span class="kt-user">'+esc(usernameAkun(a)||'Username belum tercatat')+
+      '</span></span></div></td><td><span class="pill">'+peranAkun(a)+'</span></td>'+
+      '<td>'+statusKoneksi(a,'muse','Muse')+'</td><td>'+statusKoneksi(a,'cookie','Cookie')+
+      '</td><td>'+(mp===null?'Belum tercatat':persen(mp))+'</td><td>'+
+      tanggalWib(ambil(a,['joined_at','mulai_kerja','created_at']),'Belum tercatat')+
+      '</td><td aria-hidden="true">&#8250;</td></tr>';}).join(''));}
+$('kyCari').addEventListener('input',gambarKaryawan);
+$('kySaring').addEventListener('change',gambarKaryawan);
+$('kyDaftar').addEventListener('click',function(e){
+  var tr=e.target.closest('[data-ky]');if(!tr)return;
+  var a=akunDariId(tr.getAttribute('data-ky'));if(a)detailAkun(a);});
+$('kyDaftar').addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;var tr=e.target.closest('[data-ky]');if(!tr)return;
+  var a=akunDariId(tr.getAttribute('data-ky'));if(a)detailAkun(a);});
+
+/* ---------- Grup ---------- */
+function gambarGrup(){
+  var pesan=daftar(DATA&&DATA.group),ruang=$('grupRuang');
+  grupTanda=JSON.stringify(DATA&&DATA.group||null);
+  if(!pesan.length){ruang.innerHTML='<div class="kosong-jujur"><b>Belum ada pesan grup.</b><br>Tulis perintah pertama di bawah.</div>';return;}
+  ruang.innerHTML=pesan.map(function(m){
+    var peran=String(ambil(m,['role','peran','sender_role'])||'').toLowerCase(),
+        nama=String(ambil(m,['sender','nama','from','sender_name','account_name'])||''),
+        isi=ambil(m,['text','isi','body','message','content'])||'',
+        status=ambil(m,['status','state']),
+        waktu=ambil(m,['created_at','waktu','timestamp','sent_at']);
+    var kelas=peran==='system'||peran==='sistem'?'sistem':
+      (/boss|owner|admin|user/.test(peran)||/^boss$/i.test(nama)?'boss':'');
+    var meta=[];
+    if(waktu)meta.push(tanggalWib(waktu));
+    if(status)meta.push(String(status));
+    return '<div class="bubble '+kelas+'">'+
+      (nama&&kelas!=='sistem'?'<div class="bubble-nama">'+esc(nama)+'</div>':'')+
+      '<div class="bubble-isi">'+esc(isi)+'</div>'+
+      (meta.length?'<div class="bubble-meta">'+esc(meta.join(' · '))+'</div>':'')+
+      '</div>';}).join('');
+  ruang.scrollTop=ruang.scrollHeight;}
+$('grupForm').addEventListener('submit',function(e){
+  e.preventDefault();var teks=$('grupTeks').value.trim();if(!teks)return;
+  var tombol=$('grupKirim');tombol.disabled=true;$('grupGalat').hidden=true;
+  var selesai=function(){tombol.disabled=false;};
+  if(CONTOH){DATA.group.messages.push({sender:'Boss',role:'boss',text:teks,
+    status:'antre (contoh)',created_at:new Date().toISOString()});
+    $('grupTeks').value='';gambarGrup();selesai();return;}
+  api('/api/office/group',{method:'POST',body:{text:teks}})
+  .then(function(){$('grupTeks').value='';return muat(true);})
+  .catch(function(err){var g=$('grupGalat');g.hidden=false;
+    g.textContent='Perintah belum terkirim. '+(err.message||'Coba lagi.');})
+  .finally(selesai);});
+
+/* ---------- Tugas ---------- */
+function pillStatus(s){s=String(s||'Belum tercatat');var r=s.toLowerCase();
+  var k=/selesai|done|berhasil/.test(r)?'hijau':/gagal|error|batal/.test(r)?'merah':
+    /antre|menunggu|pending/.test(r)?'emas':/dikerjakan|proses|berjalan/.test(r)?'':'abu';
+  return '<span class="pill '+k+'">'+esc(s)+'</span>';}
+function gambarTugas(){
+  var semua=daftar(DATA&&DATA.tasks),q=($('tgCari').value||'').trim().toLowerCase(),
+      st=$('tgStatus').value;
+  var statusAda={};semua.forEach(function(t){var s=ambil(t,['status']);if(s)statusAda[s]=1;});
+  var kini=$('tgStatus').value;
+  $('tgStatus').innerHTML='<option value="">Semua status</option>'+
+    Object.keys(statusAda).sort().map(function(s){
+      return '<option value="'+esc(s)+'"'+(s===kini?' selected':'')+'>'+esc(s)+'</option>';}).join('');
+  st=$('tgStatus').value;
+  var tampil=semua.filter(function(t){
+    if(st&&String(ambil(t,['status'])||'')!==st)return false;
+    var hay=[ambil(t,['title','judul','name']),ambil(t,['account_name','assignee','nama','username'])]
+      .join(' ').toLowerCase();
+    return !q||hay.indexOf(q)>-1;});
+  $('tgJumlah').textContent='Menampilkan '+tampil.length+' dari '+semua.length+' tugas';
+  $('tgDaftar').innerHTML=!semua.length
+   ?'<tr><td colspan="5"><div class="kosong-jujur"><b>Belum ada tugas.</b></div></td></tr>'
+   :(!tampil.length?'<tr><td colspan="5"><div class="kosong-jujur">Tidak ada tugas yang cocok.</div></td></tr>'
+   :tampil.map(function(t){
+     return '<tr><td><span class="kt-nama">'+esc(ambil(t,['title','judul','name'])||'Tugas')+
+      '</span>'+(ambil(t,['description','deskripsi','detail'])
+        ?'<br><span class="kt-user">'+esc(ambil(t,['description','deskripsi','detail']))+'</span>':'')+
+      '</td><td>'+esc(ambil(t,['account_name','assignee','nama'])||'Belum ditentukan')+
+      (ambil(t,['username'])?'<br><span class="kt-user">'+esc(usernameAkun(t))+'</span>':'')+
+      '</td><td>'+pillStatus(ambil(t,['status']))+'</td><td>'+
+      tanggalWib(ambil(t,['created_at','dibuat','started_at']))+'</td><td>'+
+      tanggalWib(ambil(t,['updated_at','terakhir_berubah','finished_at']))+'</td></tr>';}).join(''));}
+$('tgCari').addEventListener('input',gambarTugas);
+$('tgStatus').addEventListener('change',gambarTugas);
+
+/* ---------- Laporan kantor ---------- */
+function gambarLaporanKantor(){
+  var laporan=daftar(DATA&&DATA.reports),resign=daftar(DATA&&DATA.resigned),
+      akun=daftar(DATA&&DATA.accounts);
+  var html='';
+  if(!laporan.length&&!akun.length){
+    html='<div class="kosong-jujur"><b>Belum ada laporan.</b><br>Laporan tampil sesudah karyawan mengirim laporan dari aplikasi.</div>';
+  }else{
+    var baris=laporan.length?laporan:akun.map(function(a){return {
+      account_name:namaAkun(a),username:usernameAkun(a).replace(/^@/,''),
+      status:ambil(a,['status'])||'Aktif',
+      terakhir_laporan:ambil(a,['terakhir_laporan','last_report_at','last_report'])};});
+    html='<div class="kt-bungkus"><table class="kt-tabel"><thead><tr><th>Karyawan</th>'+
+     '<th>Status</th><th>Jumlah laporan</th><th>Laporan terakhir</th><th>Ringkasan</th></tr></thead><tbody>'+
+     baris.map(function(r){
+       var nama=ambil(r,['account_name','nama','name'])||
+         (r.akun?namaAkun(r.akun):'Akun Muse');
+       var user=ambil(r,['username'])||(r.akun?usernameAkun(r.akun):'');
+       var jml=ambil(r,['jumlah_laporan','report_count','total_laporan','jumlah']);
+       return '<tr><td><span class="kt-nama">'+esc(nama)+'</span>'+
+        (user?'<br><span class="kt-user">'+esc(String(user)[0]==='@'?user:'@'+user)+'</span>':'')+
+        '</td><td>'+pillStatus(ambil(r,['status'])||'Aktif')+'</td><td>'+
+        (jml==null?'Belum dihitung':esc(jml))+'</td><td>'+
+        tanggalWib(ambil(r,['terakhir_laporan','last_report_at','last_report','updated_at']),
+          'Belum ada laporan')+'</td><td>'+
+        esc(ambil(r,['ringkasan','summary','catatan'])||'')+'</td></tr>';}).join('')+
+     '</tbody></table></div>';}
+  html+='<h3 class="judul-bagian">Resign</h3>';
+  html+=resign.length
+    ?'<div class="kt-bungkus"><table class="kt-tabel"><thead><tr><th>Karyawan</th><th>Resign</th></tr></thead><tbody>'+
+      resign.map(function(r){return '<tr><td><span class="kt-nama">'+
+        esc(ambil(r,['account_name','nama','name'])||'Akun Muse')+'</span>'+
+        (ambil(r,['username'])?'<br><span class="kt-user">'+esc(usernameAkun(r))+'</span>':'')+
+        '</td><td>'+tanggalWib(ambil(r,['resigned_at','tanggal_resign','updated_at']))+
+        '</td></tr>';}).join('')+'</tbody></table></div>'
+    :'<div class="kosong-jujur">Belum ada karyawan resign.</div>';
+  $('lapKantorIsi').innerHTML=html;}
+
+/* ---------- Jaringan Kantor ---------- */
+function gambarJaringan(){
+  var koneksi=daftar(DATA&&DATA.jaringan);
+  if(!koneksi.length){$('jaringanIsi').innerHTML=
+    '<div class="kosong-jujur"><b>Belum ada koneksi Jaringan Kantor.</b><br>Hubungkan karyawan dari aplikasi HP, lalu daftar dan aturannya tampil di sini.</div>';
+    return;}
+  $('jaringanIsi').innerHTML='<div class="kt-bungkus"><table class="kt-tabel"><thead><tr>'+
+   '<th>Karyawan</th><th>Status</th><th>Aturan berbagi</th><th>Terakhir berubah</th></tr></thead><tbody>'+
+   koneksi.map(function(k){
+     var nama=ambil(k,['name','nama','account_name','employee_name'])||'Karyawan';
+     return '<tr><td><span class="kt-nama">'+esc(nama)+'</span>'+
+      (ambil(k,['username'])?'<br><span class="kt-user">'+esc(usernameAkun(k))+'</span>':'')+
+      '</td><td>'+pillStatus(ambil(k,['status'])||'Belum tercatat')+'</td><td>'+
+      esc(ambil(k,['rule','aturan','sharing_rule','aturan_berbagi'])||'Tertutup')+
+      '</td><td>'+tanggalWib(ambil(k,['updated_at','terakhir_berubah','connected_at']),
+        'Belum tercatat')+'</td></tr>';}).join('')+'</tbody></table></div>'+
+   '<p class="grup-catatan">Saldo, email, dan cookie tidak pernah dibagikan lewat Jaringan Kantor.</p>';}
+
+/* ---------- Sistem ---------- */
+function gambarSistem(){
+  var master=Boolean(DATA&&DATA.is_master),lisensi=daftar(DATA&&DATA.licenses),
+      terakhir=DATA?DATA.app_last_seen:null;
+  if(terakhir&&typeof terakhir==='object')
+    terakhir=ambil(terakhir,['at','time','last_seen','terakhir','updated_at']);
+  var html='<div class="kk-grid">'+
+   '<div class="kk"><h3>Aplikasi HP</h3><p>Terakhir terlihat</p><p class="besar">'+
+   tanggalWib(terakhir,'Belum pernah terlihat')+'</p></div>'+
+   '<div class="kk"><h3>Pendamping laptop</h3>'+
+   '<p>Untuk tombol Buka di laptop Windows. Sekali pasang, tiap karyawan terbuka di Chromium/Chrome dengan profilnya sendiri.</p>'+
+   '<p><a class="btn btn-emas btn-kecil" href="pendamping/Pasang-Pendamping.bat" download>Unduh Pasang-Pendamping.bat</a> '+
+   '<a class="btn btn-kecil" href="pendamping/Buka-Muse.ps1" download>Unduh Buka-Muse.ps1</a></p>'+
+   '<p>Unduh dua-duanya, taruh satu folder, klik dua kali Pasang-Pendamping.bat.</p>'+
+   '<p><a href="pendamping/README.txt" download>Cara pasang (teks simpel)</a></p></div></div>';
+  html+='<h3 class="judul-bagian">Lisensi</h3>';
+  if(!master){
+    html+='<div class="kk"><p>Status lisensi ini</p><p class="besar">Member</p>'+
+     '<p>Menu kantor di sini hanya menampilkan data lisensi ini.</p></div>';
+  }else if(!lisensi.length){
+    html+='<div class="kosong-jujur"><b>Belum ada daftar lisensi.</b></div>';
+  }else{
+    html+='<div class="kt-bungkus"><table class="kt-tabel"><thead><tr><th>Lisensi</th>'+
+     '<th>Status</th><th>Dibuat</th><th>Berakhir</th><th></th></tr></thead><tbody>'+
+     lisensi.map(function(l){
+       var id=String(ambil(l,['id','license_id'])||''),
+           nama=ambil(l,['label','nama','name'])||(l.is_master?'Lisensi utama':'Lisensi member'),
+           kode=ambil(l,['code','kode','code_masked']),
+           status=ambil(l,['status'])||'Aktif',
+           dicabut=/revok|cabut|nonaktif|suspend/i.test(String(status));
+       var tombol=l.is_master?'':
+         (dicabut
+           ?'<button type="button" class="btn btn-kecil" data-lis="restore" data-id="'+esc(id)+'">Pulihkan</button> '
+           :'<button type="button" class="btn btn-kecil" data-lis="revoke" data-id="'+esc(id)+'">Cabut</button> ')+
+         '<button type="button" class="btn btn-kecil btn-hapus" data-lis="hapus" data-id="'+esc(id)+'">Hapus</button>';
+       return '<tr><td><span class="kt-nama">'+esc(nama)+'</span>'+
+        (l.is_master?' <span class="pill emas">Utama</span>':'')+
+        (kode?'<br><span class="kt-user">'+esc(kode)+'</span>':'')+
+        '</td><td>'+pillStatus(status)+'</td><td>'+
+        tanggalWib(ambil(l,['created_at','dibuat']),'Belum tercatat')+'</td><td>'+
+        tanggalWib(ambil(l,['expires_at','berakhir']),'Tidak ada batas')+'</td><td>'+
+        tombol+'</td></tr>';}).join('')+'</tbody></table></div>';
+  }
+  if(master)html+='<p style="margin-top:16px"><button type="button" class="btn btn-utama" '+
+    'id="lisBuat">+ Buat Lisensi Member</button></p>';
+  $('sistemIsi').innerHTML=html;
+  var buat=$('lisBuat');
+  if(buat)buat.addEventListener('click',function(){
+    bukaModal('Buat Lisensi Member','Kode lisensi baru dibuat server. Simpan kodenya, tampil sekali di sini.',
+     '<label for="lisLabel">Nama lisensi</label><input id="lisLabel" placeholder="Mis. Member Andi">',
+     [{label:'Batal'},{label:'Buat lisensi',kelas:'btn-utama',aksi:function(b){
+       if(CONTOH){tutupModal();return;}
+       b.disabled=true;
+       api('/api/office/licenses',{method:'POST',body:{label:nilai('lisLabel')}})
+       .then(function(j){var kode=ambil(j,['code','kode'])||
+           (j.license?ambil(j.license,['code','kode']):null);
+         bukaModal('Lisensi dibuat',kode?'Kode ini tampil sekali. Catat sekarang.':
+           'Lisensi dibuat. Kode tidak dikembalikan server, cek daftar lisensi.',
+           kode?'<p class="besar" style="font-size:22px;font-weight:800">'+esc(kode)+'</p>':'',
+           [{label:'Selesai',kelas:'btn-utama',aksi:function(){tutupModal();muat(true);}}]);})
+       .catch(function(e){b.disabled=false;galatModal(e.message);});}}]);});}
+$('sistemIsi').addEventListener('click',function(e){
+  var b=e.target.closest('[data-lis]');if(!b)return;
+  var id=b.getAttribute('data-id'),aksi=b.getAttribute('data-lis');
+  var label=aksi==='revoke'?'Cabut lisensi ini? Member langsung tidak bisa masuk.':
+    aksi==='restore'?'Pulihkan lisensi ini?':'Hapus lisensi ini selamanya?';
+  bukaModal(label,'','',[{label:'Batal'},
+   {label:aksi==='hapus'?'Hapus':aksi==='revoke'?'Cabut':'Pulihkan',
+    kelas:aksi==='restore'?'btn-utama':'btn-hapus',aksi:function(btn){
+      if(CONTOH){tutupModal();return;}
+      btn.disabled=true;
+      var path='/api/office/licenses/'+encodeURIComponent(id)+
+        (aksi==='hapus'?'':'/'+aksi);
+      api(path,{method:aksi==='hapus'?'DELETE':'POST',body:aksi==='hapus'?undefined:{}})
+      .then(function(){tutupModal();return muat();})
+      .catch(function(err){btn.disabled=false;galatModal(err.message);});}}]);});
+
+/* ---------- kelompok menu ---------- */
+var KELOMPOK_DARI_TARGET={};
+document.querySelectorAll('.kelompok').forEach(function(k){
+  k.querySelectorAll('[data-target]').forEach(function(b){
+    KELOMPOK_DARI_TARGET[b.getAttribute('data-target')]=k.getAttribute('data-kelompok');});
+  /* tombol ber-submenu (Trading dll) tidak punya data-target */
+  k.querySelectorAll('[data-grup]').forEach(function(b){
+    KELOMPOK_DARI_TARGET['grup:'+b.getAttribute('data-grup')]=k.getAttribute('data-kelompok');});
+  var judul=k.querySelector('.kelompok-judul');
+  if(judul)judul.addEventListener('click',function(){
+    k.classList.toggle('tertutup');
+    judul.setAttribute('aria-expanded',k.classList.contains('tertutup')?'false':'true');});});
+function bukaKelompokUntuk(target){
+  var nama=KELOMPOK_DARI_TARGET[target];
+  if(!nama)return;
+  document.querySelectorAll('.kelompok').forEach(function(k){
+    if(k.getAttribute('data-kelompok')===nama){
+      k.classList.remove('tertutup');
+      var j=k.querySelector('.kelompok-judul');
+      if(j)j.setAttribute('aria-expanded','true');}});}
+document.querySelectorAll('[data-target]').forEach(function(b){
+  b.addEventListener('click',function(){bukaKelompokUntuk(b.getAttribute('data-target'));});});
+window.addEventListener('hashchange',function(){
+  bukaKelompokUntuk((location.hash||'').slice(1));});
+
+/* ---------- gambar semua + mulai ---------- */
+function gambarSemua(){
+  document.querySelectorAll('[data-contoh]').forEach(function(el){el.hidden=!CONTOH;});
+  gambarMulti();gambarKaryawan();gambarGrup();gambarTugas();
+  gambarLaporanKantor();gambarJaringan();gambarSistem();}
+if(CONTOH){
+  /* Contoh lokal: lewati gerbang lisensi, tampilkan Multi Muse. */
+  document.body.classList.remove('terkunci');
+  var gerbang=$('gerbangLisensi');if(gerbang)gerbang.hidden=true;
+  if(window.aturMenuLisensi)window.aturMenuLisensi(true);
+  var target=(location.hash||'').slice(1);
+  if(!target||!document.getElementById('panel-'+target)){
+    target=params.get('panel')||'kantor-multi';}
+  document.querySelectorAll('.panel-isi').forEach(function(p){
+    p.hidden=p.id!=='panel-'+target;});
+  document.querySelectorAll('[data-target]').forEach(function(b){
+    b.classList.toggle('aktif',b.getAttribute('data-target')===target);});
+  bukaKelompokUntuk(target);
+  if(params.get('laci')==='1')document.body.classList.add('laci-terbuka');
+  muat();
+}else{
+  document.addEventListener('sisbook-terbuka',function(){muat();});
+  if(token())muat();
+  bukaKelompokUntuk((location.hash||'').slice(1)||'kantor-multi');
+}
+grupTimer=setInterval(segarkanGrup,5000);
 })();
 </script>
 </body></html>
