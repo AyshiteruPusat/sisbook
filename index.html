@@ -408,7 +408,6 @@ overflow-wrap:anywhere}
 .lap-pill{display:inline-block;padding:5px 12px;border-radius:999px;font-size:12.5px;
 font-weight:800;white-space:nowrap}
 .lap-pill.aktif{background:#e5f6ec;color:#0f6b38;border:1px solid #b7e3c8}
-.lap-pill.resign{background:#eef2f8;color:var(--redup);border:1px solid var(--garis)}
 .lap-pill.lain{background:#fdf0d5;color:#8a5a00;border:1px solid #ecd29a}
 .lap-chip{display:inline-block;background:#fffdf4;border:1px solid #ead9a8;color:var(--navy);
 border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;margin:2px 4px 2px 0}
@@ -1240,7 +1239,6 @@ stroke-linecap="round" stroke-linejoin="round"/>
  function kelasStatus(s){
    s=String(s||'').toLowerCase();
    if(s==='aktif')return 'aktif';
-   if(s==='resign')return 'resign';
    return 'lain';
  }
  function semuaKendala(d){
@@ -1342,8 +1340,6 @@ stroke-linecap="round" stroke-linejoin="round"/>
  }
  function urut(semua){
    return semua.slice().sort(function(x,y){
-     var rx=(x.akun||{}).status==='Resign'?1:0, ry=(y.akun||{}).status==='Resign'?1:0;
-     if(rx!==ry)return rx-ry;
      return String((x.akun||{}).nama_akun||'').localeCompare(
        String((y.akun||{}).nama_akun||''),'id');
    });
@@ -1392,11 +1388,11 @@ stroke-linecap="round" stroke-linejoin="round"/>
  }
  function tampil(semua){
    SEMUA=urut(semua);
-   /* Member hanya karyawan Member (+resign); Admin tampil
+   /* Member hanya karyawan Member; Admin tampil
       di Team Admin, tidak dobel di Member. */
    MEMBER=SEMUA.filter(function(d){
      return ((d.akun||{}).peran||'')!=='Admin';});
-   var aktif=MEMBER.filter(function(d){return (d.akun||{}).status!=='Resign';}).length;
+   var aktif=MEMBER.length;
    var garapan=MEMBER.reduce(function(n,d){return n+((d.garapan||[]).length);},0);
    var blokir=MEMBER.reduce(function(n,d){return n+semuaBlokir(d).length;},0);
    ringkas.innerHTML=
@@ -1810,8 +1806,6 @@ function dataContoh(){return {
     ringkasan:'Trading dan garapan berjalan.'},
    {account_name:'Hendra Kurniawan',username:'kurniawan.hendra2001',status:'Aktif',
     jumlah_laporan:3,terakhir_laporan:'2026-12-30T14:20:00+07:00',ringkasan:''}],
-  resigned:[{account_name:'Contoh Resign',username:'contoh_resign',
-    resigned_at:'2026-12-28T10:00:00+07:00'}],
   group:{messages:[
    {id:'g1',sender:'Boss',role:'boss',text:'Kerjakan riset hari ini, laporkan hasilnya.',
     status:'terkirim',created_at:'2026-12-31T08:30:00+07:00'},
@@ -2055,7 +2049,7 @@ function detailAkun(a){
   bukaModal(namaAkun(a),'Biodata dan status karyawan',isi,[{label:'Tutup',kelas:'btn-utama'}]);}
 function hapusAkun(a){
   bukaModal('Hapus karyawan?',
-   namaAkun(a)+' dihapus dari daftar kantor lisensi ini. Laporan lamanya tetap tersimpan sebagai resign.',
+   namaAkun(a)+' dihapus dari daftar kantor lisensi ini. Akun, tugas, dan laporannya ikut terhapus bersih.',
    '',[{label:'Batal'},{label:'Hapus',kelas:'btn-hapus',aksi:function(b){
      if(CONTOH){tutupModal();return;}
      b.disabled=true;
@@ -2174,7 +2168,7 @@ $('tgStatus').addEventListener('change',gambarTugas);
 
 /* ---------- Laporan kantor ---------- */
 function gambarLaporanKantor(){
-  var laporan=daftar(DATA&&DATA.reports),resign=daftar(DATA&&DATA.resigned),
+  var laporan=daftar(DATA&&DATA.reports),
       akun=daftar(DATA&&DATA.accounts);
   var html='';
   if(!laporan.length&&!akun.length){
@@ -2199,15 +2193,6 @@ function gambarLaporanKantor(){
           'Belum ada laporan')+'</td><td>'+
         esc(ambil(r,['ringkasan','summary','catatan'])||'')+'</td></tr>';}).join('')+
      '</tbody></table></div>';}
-  html+='<h3 class="judul-bagian">Resign</h3>';
-  html+=resign.length
-    ?'<div class="kt-bungkus"><table class="kt-tabel"><thead><tr><th>Karyawan</th><th>Resign</th></tr></thead><tbody>'+
-      resign.map(function(r){return '<tr><td><span class="kt-nama">'+
-        esc(ambil(r,['account_name','nama','name'])||'Akun Muse')+'</span>'+
-        (ambil(r,['username'])?'<br><span class="kt-user">'+esc(usernameAkun(r))+'</span>':'')+
-        '</td><td>'+tanggalWib(ambil(r,['resigned_at','tanggal_resign','updated_at']))+
-        '</td></tr>';}).join('')+'</tbody></table></div>'
-    :'<div class="kosong-jujur">Belum ada karyawan resign.</div>';
   $('lapKantorIsi').innerHTML=html;}
 
 /* ---------- Jaringan Kantor ---------- */
