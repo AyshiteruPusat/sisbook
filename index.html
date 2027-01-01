@@ -652,38 +652,39 @@ padding:26px 22px;color:var(--redup);text-align:center}
 .kosong-jujur b{color:var(--navy)}
 .galat-kantor{background:#fdecea;border:1px solid #f2b8b5;color:#8a1f1a;border-radius:12px;
 padding:12px 16px;margin:0 0 16px;font-weight:600}
-/* Kartu Multi Muse */
-.mm-daftar{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+/* Kartu Multi Muse: desain dan posisi isi persis tampilan semula,
+   hanya diperkecil dan tersusun dua bilah kiri-kanan. */
+.mm-daftar{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
 @media(max-width:760px){.mm-daftar{grid-template-columns:1fr}}
-.mm-kartu{display:flex;flex-direction:column;background:#fff;
-border:1.5px solid #d8cdb2;border-radius:18px;padding:16px}
-.mm-kiri{text-align:center;border-bottom:1px solid #e3dcc8;padding-bottom:12px;
+.mm-kartu{display:grid;grid-template-columns:190px 1fr;gap:0;background:#fff;
+border:1.5px solid #d8cdb2;border-radius:16px;padding:14px 16px}
+.mm-kiri{text-align:center;border-right:1px solid #e3dcc8;padding-right:16px;
 display:flex;flex-direction:column;align-items:center}
-.mm-foto{width:64px;height:64px;border-radius:50%;border:3px solid var(--emas);
-display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;
+.mm-foto{width:62px;height:62px;border-radius:50%;border:3px solid var(--emas);
+display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:800;
 color:var(--navy);background:#fffdf6;overflow:hidden;flex:0 0 auto}
 .mm-foto img{width:100%;height:100%;object-fit:cover}
-.mm-peran{color:#5b3ea8;font-weight:800;margin:8px 0 4px;font-size:14px}
-.mm-nama{font-size:18px;font-weight:800;color:#141414;margin:0;text-align:center;width:100%}
-.mm-user{color:#5b3ea8;font-weight:600;margin:2px 0 0;text-align:center;width:100%;
-word-break:break-all;font-size:14.5px}
-.mm-status{display:flex;gap:14px;margin:5px 0 0;text-align:center;justify-content:center;width:100%;font-weight:700;font-size:14.5px}
+.mm-peran{color:#5b3ea8;font-weight:800;margin:7px 0 5px;font-size:14px}
+.mm-nama{font-size:16px;font-weight:800;color:#141414;margin:0;text-align:left;width:100%}
+.mm-user{color:#5b3ea8;font-weight:600;margin:2px 0 0;text-align:left;width:100%;
+word-break:break-all;font-size:13.5px}
+.mm-status{display:flex;gap:12px;margin:4px 0 0;text-align:left;width:100%;font-weight:700;font-size:13.5px}
 .mm-status .ok{color:#12805c}.mm-status .putus{color:#d92d20}
-.mm-kanan{padding-top:12px;display:flex;flex-direction:column;gap:9px;min-width:0}
-.saldo{border-radius:12px;padding:10px 14px 12px}
+.mm-kanan{padding-left:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.saldo{border-radius:11px;padding:9px 13px 11px}
 .saldo-mingguan{background:#eceafd}
 .saldo-ekstra{background:#e3f6ea}
-.saldo-baris{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.saldo-judul{font-weight:800;color:var(--navy);font-size:15.5px}
-.saldo-persen{font-weight:800;color:#4636c9;font-size:15.5px;white-space:nowrap}
+.saldo-baris{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.saldo-judul{font-weight:800;color:var(--navy);font-size:14.5px}
+.saldo-persen{font-weight:800;color:#4636c9;font-size:14.5px;white-space:nowrap}
 .saldo-ekstra .saldo-persen{color:#4636c9}
 .saldo-persen.rendah{color:#d97706}
-.saldo-kecil{color:#5c6b80;font-size:13.5px;margin-top:2px}
-.saldo-bar{height:7px;border-radius:99px;background:rgba(16,35,63,.12);margin-top:8px;overflow:hidden}
+.saldo-kecil{color:#5c6b80;font-size:12.5px;margin-top:2px}
+.saldo-bar{height:6px;border-radius:99px;background:rgba(16,35,63,.12);margin-top:7px;overflow:hidden}
 .saldo-bar i{display:block;height:100%;border-radius:99px;background:#4636c9}
 .saldo-ekstra .saldo-bar i{background:#12805c}
 .mm-tombol{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:2px}
-.mm-tombol .btn{min-height:38px;padding:6px 2px;font-size:13.5px}
+.mm-tombol .btn{min-height:34px;padding:5px 2px;font-size:12.5px}
 .pending-box{margin-top:18px;background:#fff;border:1px solid #ead9a8;border-radius:16px;padding:16px 20px}
 .pending-box h3{margin:0 0 8px;color:var(--navy)}
 .pending-box ul{margin:0;padding-left:18px}
@@ -751,6 +752,10 @@ border-radius:12px;padding:11px 13px;font:inherit;background:#fff;color:var(--te
 .modal-tombol{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:22px}
 .modal-galat{color:#b42318;font-weight:650;margin-top:12px}
 @media (max-width:900px){
+ .mm-kartu{grid-template-columns:1fr;padding:14px}
+ .mm-kiri{border-right:0;border-bottom:1px solid #e3dcc8;padding:0 0 12px}
+ .mm-nama,.mm-user,.mm-status{text-align:center;justify-content:center}
+ .mm-kanan{padding:12px 0 0}
  .mm-tombol{grid-template-columns:1fr 1fr}
  .kantor-cari{flex:1;min-width:0}
  .bubble{max-width:92%}
