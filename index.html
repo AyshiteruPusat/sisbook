@@ -1205,7 +1205,12 @@ stroke-linecap="round" stroke-linejoin="round"/>
    if(v==null||v==='')return kosong||'Belum ada laporan';
    var s=String(v).trim();
    if(!/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2})?/.test(s))return esc(s);
-   var d=new Date(s.replace(' ','T'));
+   /* Server bisa kirim offset tanpa titik dua (mis. +00); rapikan
+      jadi +00:00 supaya Date tidak gagal baca dan tampil mentah. */
+   var iso=s.replace(' ','T');
+   if(/[T ]\d{2}:\d{2}/.test(s))iso=iso.replace(/([+-]\d{2})(\d{2})?$/,
+     function(m,a,b){return a+':'+(b||'00');});
+   var d=new Date(iso);
    if(isNaN(d.getTime()))return esc(s);
    var adaJam=/[T ]\d{2}:\d{2}/.test(s),bagian={};
    new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',
@@ -1799,7 +1804,11 @@ function tanggalWib(v,kosong){
   if(v==null||v==='')return kosong||'Belum tercatat';
   var s=String(v).trim();
   if(!/^\d{4}-\d{2}-\d{2}/.test(s))return esc(s);
-  var d=new Date(s.length===10?s+'T00:00:00+07:00':s.replace(' ','T'));
+  /* Offset server tanpa titik dua (mis. +00) dirapikan jadi +00:00
+     supaya Date tidak gagal baca dan tanggal tampil mentah. */
+  var iso=s.length===10?s+'T00:00:00+07:00':s.replace(' ','T')
+    .replace(/([+-]\d{2})(\d{2})?$/,function(m,a,b){return a+':'+(b||'00');});
+  var d=new Date(iso);
   if(isNaN(d.getTime()))return esc(s);
   var adaJam=/[T ]\d{2}:\d{2}/.test(s),b={};
   new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',
@@ -1811,7 +1820,11 @@ function tanggalWib(v,kosong){
 function tanggalSingkat(v){
   if(v==null||v==='')return null;var s=String(v).trim();
   if(!/^\d{4}-\d{2}-\d{2}/.test(s))return esc(s);
-  var d=new Date(s.length===10?s+'T00:00:00+07:00':s.replace(' ','T'));
+  /* Offset server tanpa titik dua (mis. +00) dirapikan jadi +00:00
+     supaya Date tidak gagal baca dan tanggal tampil mentah. */
+  var iso=s.length===10?s+'T00:00:00+07:00':s.replace(' ','T')
+    .replace(/([+-]\d{2})(\d{2})?$/,function(m,a,b){return a+':'+(b||'00');});
+  var d=new Date(iso);
   if(isNaN(d.getTime()))return esc(s);var b={};
   new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short'})
   .formatToParts(d).forEach(function(x){b[x.type]=x.value;});
