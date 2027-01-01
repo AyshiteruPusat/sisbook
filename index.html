@@ -761,7 +761,7 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 
 /* Grup gaya WhatsApp Web */
 #panel-kantor-grup{background:#f0f2f5;padding:0;overflow:hidden}
-.wa-app{display:flex;height:min(78vh,820px);min-height:560px;background:#fff}
+.wa-app{display:flex;height:calc(100dvh - 76px);min-height:560px;background:#fff}
 .wa-side{width:340px;flex:0 0 340px;border-right:1px solid #e9edef;display:flex;flex-direction:column;background:#fff}
 .wa-side-kepala{background:#f0f2f5;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .wa-ava{width:42px;height:42px;border-radius:50%;background:#00a884;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex:0 0 42px}
@@ -787,7 +787,21 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 #panel-kantor-grup .grup-kirim{background:#f0f2f5;padding:10px 16px;margin:0;align-items:flex-end}
 #panel-kantor-grup .grup-kirim textarea{border:0;border-radius:24px;padding:12px 18px;min-height:48px;max-height:120px}
 #grupKirim{width:48px;height:48px;border-radius:50%;background:#00a884;color:#fff;border:0;font-size:20px;cursor:pointer;flex:0 0 48px}
-#panel-kantor-grup .grup-catatan{padding:0 16px 10px;background:#f0f2f5;margin:0}
+#grupLampiranTombol{width:48px;height:48px;border-radius:50%;background:#fff;color:#54656f;border:0;font-size:22px;cursor:pointer;flex:0 0 48px}
+.grup-lampiran-pratinjau{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 12px;margin:0 16px 8px;font-size:14px;color:#111b21}
+.grup-lampiran-pratinjau img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.grup-lampiran-pratinjau button{margin-left:auto;border:0;background:none;font-size:18px;color:#54656f;cursor:pointer}
+.bubble-lampiran img,.bubble-lampiran video{max-width:320px;width:100%;border-radius:8px;display:block;margin-bottom:6px}
+.bubble-lampiran a{color:#008069;font-weight:700;word-break:break-all}
+.grup-alat{width:48px;height:48px;border-radius:50%;background:#fff;color:#54656f;border:0;font-size:24px;cursor:pointer;flex:0 0 48px}
+.grup-menu-lampiran{position:absolute;left:8px;bottom:calc(100% + 8px);z-index:31;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(11,20,26,.22);padding:8px;min-width:230px}
+.grup-menu-lampiran button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:11px 12px;font:inherit;color:#111b21;cursor:pointer}
+.grup-menu-lampiran button:hover{background:#f0f2f5}
+.grup-menu-lampiran .ikon{width:42px;height:42px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 42px}
+.grup-emoji{position:absolute;left:8px;bottom:calc(100% + 8px);z-index:31;background:#fff;border-radius:16px;box-shadow:0 12px 32px rgba(11,20,26,.22);padding:10px;display:grid;grid-template-columns:repeat(8,38px);gap:2px}
+.grup-emoji button{border:0;background:none;font-size:24px;padding:5px;border-radius:8px;cursor:pointer}
+.grup-emoji button:hover{background:#f0f2f5}
+.grup-menu-lampiran[hidden],.grup-emoji[hidden]{display:none}
 
 /* Info grup gaya WhatsApp HP (Boss 2 Jan 2027): tab mendatar di kolom kiri,
    detail di bawah tab (daerah tanda kuning), bilah kanan khusus chat */
@@ -818,7 +832,7 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 .wa-kosong{color:#667781;padding:28px 12px}
 .wa-bisa-klik{cursor:pointer}
 @media(max-width:760px){.wa-side.tampil-info{display:flex;position:absolute;inset:0;width:100%;z-index:6}}
-@media(max-width:760px){.wa-side{display:none}.wa-app{height:74vh;min-height:520px}
+@media(max-width:760px){.wa-side{display:none}.wa-app{height:calc(100dvh - 120px);min-height:520px}
 #panel-kantor-grup .grup-ruang{padding:14px 12px}#panel-kantor-grup .bubble{max-width:85%}}
 /* Kartu ringkas / sistem */
 .kk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -1098,9 +1112,14 @@ stroke-linecap="round" stroke-linejoin="round"/>
 <div class="wa-chat">
 <div class="galat-kantor" id="grupGalat" hidden></div>
 <div class="grup-ruang" id="grupRuang"><div class="kosong-jujur">Memuat grup…</div></div>
-<form class="grup-kirim" id="grupForm"><div class="grup-tag" id="grupTag" hidden></div><textarea id="grupTeks" placeholder="Ketik pesan… @ untuk menandai karyawan" aria-label="Perintah grup" required></textarea>
+<div class="grup-lampiran-pratinjau" id="grupLampiranPratinjau" hidden></div>
+<form class="grup-kirim" id="grupForm"><div class="grup-tag" id="grupTag" hidden></div><div class="grup-menu-lampiran" id="grupMenuLampiran" hidden>
+<button type="button" data-lampiran-jenis="foto"><span class="ikon" style="background:#e91e63">&#128247;</span>Foto</button>
+<button type="button" data-lampiran-jenis="video"><span class="ikon" style="background:#7b1fa2">&#127909;</span>Video</button>
+<button type="button" data-lampiran-jenis="dokumen"><span class="ikon" style="background:#3949ab">&#128196;</span>Dokumen / File</button>
+<button type="button" data-lampiran-jenis="tautan"><span class="ikon" style="background:#008069">&#128279;</span>Tautan</button>
+</div><div class="grup-emoji" id="grupEmoji" hidden></div><button type="button" class="grup-alat" id="grupPlus" aria-label="Tambah lampiran" title="Tambah lampiran">+</button><button type="button" class="grup-alat" id="grupEmojiTombol" aria-label="Emoticon" title="Emoticon">&#128512;</button><button type="button" id="grupLampiranTombol" aria-label="Lampirkan foto, video, dokumen, atau tautan" title="Lampirkan">&#128206;</button><input type="file" id="grupLampiranInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt,.csv,.md" hidden><textarea id="grupTeks" placeholder="Ketik pesan… @ untuk menandai karyawan" aria-label="Perintah grup"></textarea>
 <button type="submit" id="grupKirim" aria-label="Kirim">&#10148;</button></form>
-<p class="grup-catatan">Ketik @ lalu klik nama karyawan. Dua nama @ menerima perintah yang sama. Rantai kerja: satu @ pelaksana, nama rekan tanpa @ di isi perintah.</p>
 </div>
 </div>
 </section>
@@ -2565,7 +2584,14 @@ function gambarGrup(){
     var kelas=peran==='system'||peran==='sistem'?'sistem':
       (/boss|owner|admin|user/.test(peran)||/^boss$/i.test(nama)?'boss':'');
     var meta=jamWib(waktu);
-    return '<div class="bubble '+kelas+'">'+
+    var lamp=m&&(m.attachment||(daftar(m.attachments)[0]));
+    var lampHtml='';
+    if(lamp&&(lamp.data_url||lamp.url)){
+      var lurl=lamp.data_url||lamp.url,lmime=String(lamp.mime||lamp.type||'');
+      if(/^image\//.test(lmime))lampHtml='<div class="bubble-lampiran"><img src="'+esc(lurl)+'" alt="'+esc(lamp.name||'gambar')+'"></div>';
+      else if(/^video\//.test(lmime))lampHtml='<div class="bubble-lampiran"><video src="'+esc(lurl)+'" controls></video></div>';
+      else lampHtml='<div class="bubble-lampiran"><a href="'+esc(lurl)+'" download="'+esc(lamp.name||'file')+'">&#128206; '+esc(lamp.name||'file')+'</a></div>';}
+    return '<div class="bubble '+kelas+'">'+lampHtml+
       (nama&&kelas!=='sistem'&&kelas!=='boss'?'<div class="bubble-nama">'+esc(nama)+'</div>':'')+
       '<div class="bubble-isi">'+esc(isi)+'</div>'+
       '<div class="bubble-meta">'+esc(meta)+
@@ -2591,6 +2617,9 @@ function waLampiranPesan(){
     var pengirim=String(ambil(m,['sender','nama','from','sender_name','account_name'])||''),
         waktu=ambil(m,['created_at','waktu','timestamp','sent_at']),
         isi=String(ambil(m,['text','isi','body','message','content'])||'');
+    if(m&&m.attachment&&(m.attachment.data_url||m.attachment.url)){
+      var at=m.attachment,atipe=String(at.mime||at.type||'').toLowerCase();
+      tambah(at.data_url||at.url,at.name,pengirim,waktu,/image|video/.test(atipe)?'media':'dokumen');}
     ['attachments','lampiran','files','media','dokumen'].forEach(function(k){
       daftar(m&&m[k]).forEach(function(a){
         if(typeof a==='string'){tambah(a,'',pengirim,waktu);return;}
@@ -2711,15 +2740,67 @@ $('grupTag').addEventListener('mousedown',function(e){
 document.addEventListener('click',function(e){
   if(!e.target.closest('#grupForm'))tutupTagGrup();});
 
+var grupLampiran=null;
+function gambarPratinjauLampiran(){
+  var box=$('grupLampiranPratinjau');
+  if(!grupLampiran){box.hidden=true;box.innerHTML='';return;}
+  box.hidden=false;
+  box.innerHTML=(/^image\//.test(grupLampiran.mime)?'<img src="'+esc(grupLampiran.data_url)+'" alt="">':'<span>&#128206;</span>')+
+    '<span>'+esc(grupLampiran.name)+'</span>'+
+    '<button type="button" id="grupLampiranHapus" aria-label="Hapus lampiran">&times;</button>';
+  $('grupLampiranHapus').addEventListener('click',function(){
+    grupLampiran=null;$('grupLampiranInput').value='';gambarPratinjauLampiran();});}
+function tutupMenuGrup(){$('grupMenuLampiran').hidden=true;$('grupEmoji').hidden=true;}
+function bukaMenuLampiran(){var m=$('grupMenuLampiran');var buka=m.hidden;tutupMenuGrup();m.hidden=!buka;}
+$('grupLampiranTombol').addEventListener('click',bukaMenuLampiran);
+$('grupPlus').addEventListener('click',bukaMenuLampiran);
+$('grupMenuLampiran').addEventListener('click',function(e){
+  var b=e.target.closest('[data-lampiran-jenis]');if(!b)return;
+  var jenis=b.getAttribute('data-lampiran-jenis');tutupMenuGrup();
+  if(jenis==='tautan'){
+    var url=window.prompt('Tempel tautannya:','https://');
+    if(url&&/^https?:\/\//i.test(url.trim())){
+      var ta=$('grupTeks');ta.value=(ta.value?ta.value.replace(/\s+$/,'')+' ':'')+url.trim()+' ';ta.focus();}
+    return;}
+  var inp=$('grupLampiranInput');
+  inp.accept=jenis==='foto'?'image/*':jenis==='video'?'video/*':
+    '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt,.csv,.md';
+  inp.click();});
+var EMOJI_GRUP=['😀','😁','😂','🤣','😊','😍','😘','😎','🤔','😴','😭','😡','👍','👏','🙏','💪','🔥','✨','🎉','❤️','🐻','🐘','🦒','🌱','📷','🎬','📄','🔗','✅','❌','⭐','💰'];
+$('grupEmoji').innerHTML=EMOJI_GRUP.map(function(e){
+  return '<button type="button" data-emoji="'+e+'">'+e+'</button>';}).join('');
+$('grupEmojiTombol').addEventListener('click',function(){
+  var m=$('grupEmoji');var buka=m.hidden;tutupMenuGrup();m.hidden=!buka;});
+$('grupEmoji').addEventListener('click',function(e){
+  var b=e.target.closest('[data-emoji]');if(!b)return;
+  var ta=$('grupTeks'),pos=ta.selectionStart||ta.value.length;
+  ta.value=ta.value.slice(0,pos)+b.getAttribute('data-emoji')+ta.value.slice(pos);
+  ta.focus();ta.setSelectionRange(pos+2,pos+2);});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#grupForm'))tutupMenuGrup();});
+$('grupLampiranInput').addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];if(!f)return;
+  var g=$('grupGalat');
+  if(f.size>8*1024*1024){g.hidden=false;g.textContent='Lampiran terlalu besar, maksimal 8 MB.';e.target.value='';return;}
+  var r=new FileReader();
+  r.onload=function(){grupLampiran={name:f.name,mime:f.type||'application/octet-stream',data_url:String(r.result)};
+    gambarPratinjauLampiran();$('grupTeks').focus();};
+  r.onerror=function(){g.hidden=false;g.textContent='Lampiran belum bisa dibaca. Coba lagi.';};
+  r.readAsDataURL(f);});
 $('grupForm').addEventListener('submit',function(e){
-  e.preventDefault();tutupTagGrup();var teks=$('grupTeks').value.trim();if(!teks)return;
+  e.preventDefault();tutupTagGrup();var teks=$('grupTeks').value.trim();
+  if(!teks&&!grupLampiran)return;
   var tombol=$('grupKirim');tombol.disabled=true;$('grupGalat').hidden=true;
   var selesai=function(){tombol.disabled=false;};
+  var lampiran=grupLampiran;
   if(CONTOH){DATA.group.messages.push({sender:'Boss',role:'boss',text:teks,
-    status:'antre (contoh)',created_at:new Date().toISOString()});
-    $('grupTeks').value='';gambarGrup();selesai();return;}
-  api('/api/office/group',{method:'POST',body:{text:teks}})
-  .then(function(){$('grupTeks').value='';return muat(true);})
+    attachment:lampiran,status:'antre (contoh)',created_at:new Date().toISOString()});
+    $('grupTeks').value='';grupLampiran=null;$('grupLampiranInput').value='';
+    gambarPratinjauLampiran();gambarGrup();selesai();return;}
+  var body={text:teks};if(lampiran)body.attachment=lampiran;
+  api('/api/office/group',{method:'POST',body:body})
+  .then(function(){$('grupTeks').value='';grupLampiran=null;$('grupLampiranInput').value='';
+    gambarPratinjauLampiran();return muat(true);})
   .catch(function(err){var g=$('grupGalat');g.hidden=false;
     g.textContent='Perintah belum terkirim. '+(err.message||'Coba lagi.');})
   .finally(selesai);});
