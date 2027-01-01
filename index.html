@@ -18,7 +18,8 @@
 body{margin:0;background:var(--latar);color:var(--teks);
 font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;
 -webkit-font-smoothing:antialiased}
-a,button,summary,input,select{cursor:pointer}
+a,button,summary,select{cursor:pointer}
+input{cursor:text}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{
 outline:3px solid rgba(201,161,59,.55);outline-offset:2px}
 ::selection{background:var(--emas);color:#fff}
@@ -393,7 +394,7 @@ outline:3px solid rgba(201,161,59,.30)}
 border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(16,35,63,.05)}
 .lap-tabel{min-width:820px}
 .lap-tabel thead th{position:sticky;top:0;z-index:2;text-align:left}
-.lap-tabel tbody tr{cursor:pointer}
+.lap-tabel tbody tr{cursor:default}
 .lap-tabel tbody tr:nth-child(even){background:#f8fafd}
 .lap-tabel tbody tr:hover{background:#fdf6e3}
 .lap-tabel td{vertical-align:middle}
@@ -604,6 +605,8 @@ scrollbar-color:rgba(201,161,59,.5) transparent;padding-right:2px}
  .lap-tabel th,.lap-tabel td{padding:12px 11px}
  .panel-judul h2{font-size:34px}
 }
+.kartu,.blok,.lap-tabel tbody tr,.kt-tabel tbody tr{cursor:default}
+.kartu a,.kartu button,.blok a,.blok button,.lap-tabel a,.lap-tabel button,.kt-tabel a,.kt-tabel button{cursor:pointer}
 </style><style id="kabar-css">
 .kabar{background:linear-gradient(120deg,#fffdf4,#fff);border:1px solid #ead9a8;
 border-left:6px solid var(--emas,#c9a13b);border-radius:18px;padding:20px 22px;margin:0 0 22px}
@@ -720,7 +723,7 @@ word-break:break-all;font-size:13px}
 .kt-tabel th{text-align:left;color:var(--redup);font-size:13px;letter-spacing:.04em;
 padding:13px 16px;border-bottom:1px solid var(--garis)}
 .kt-tabel td{padding:12px 16px;border-bottom:1px solid #eef1f6;vertical-align:middle}
-.kt-tabel tbody tr{cursor:pointer}
+.kt-tabel tbody tr{cursor:default}
 .kt-tabel tbody tr:hover{background:#fdf8ea}
 .kt-orang{display:flex;align-items:center;gap:12px;min-width:0}
 .kt-ava{width:42px;height:42px;border-radius:50%;border:2px solid var(--emas);flex:0 0 auto;
