@@ -2715,7 +2715,15 @@ function waMetaItem(it){
     esc(it.waktu?jamWib(it.waktu):'');}
 function gambarInfoGrup(){
   var akun=daftar(DATA&&DATA.accounts),lamp=waLampiranPesan();
-  $('waJmlAnggota').textContent=akun.length;
+  /* Urutan anggota Grup (Boss 2 Jan 2027): Boss paling atas,
+     lalu Admin, baru Member di bawah; urutan lama sesama
+     peran dipertahankan. */
+  akun=akun.map(function(a,i){return {a:a,i:i};})
+    .sort(function(x,y){
+      var px=peranAkun(x.a)==='Admin'?0:1,py=peranAkun(y.a)==='Admin'?0:1;
+      return px!==py?px-py:x.i-y.i;})
+    .map(function(x){return x.a;});
+  $('waJmlAnggota').textContent=akun.length+1;
   $('waJmlMedia').textContent=lamp.media.length;
   $('waJmlTautan').textContent=lamp.tautan.length;
   $('waJmlDokumen').textContent=lamp.dokumen.length;
@@ -2723,7 +2731,12 @@ function gambarInfoGrup(){
     b.classList.toggle('aktif',b.getAttribute('data-wa-tab')===waTabAktif);});
   var d=$('waInfoDetail'),html='';
   if(waTabAktif==='anggota'){
-    html=''+(akun.length?akun.map(function(a){
+    var barisBoss='<div class="wa-item" style="cursor:default;box-sizing:border-box">'+
+      '<span class="wa-ava">B</span>'+
+      '<span style="flex:1;min-width:0"><span class="wa-nama-baris"><span class="wa-nama">Boss</span>'+
+      '<span class="wa-peran admin">★ Boss</span></span>'+
+      '<span class="wa-sub">Pemilik grup</span></span></div>';
+    html=barisBoss+(akun.length?akun.map(function(a){
       return '<button type="button" class="wa-item" data-wa-tag="'+
         esc(usernameAkun(a).replace(/^@/,''))+'">'+avatarHtml(a,'wa-ava')+
         '<span style="flex:1;min-width:0"><span class="wa-nama-baris"><span class="wa-nama">'+esc(namaAkun(a))+'</span>'+
