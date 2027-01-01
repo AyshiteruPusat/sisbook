@@ -776,12 +776,13 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 .wa-tab-daftar{display:flex;flex-direction:row;background:#f0f2f5;border-bottom:1px solid #e9edef}
 .wa-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border:0;border-bottom:3px solid transparent;background:none;font:inherit;font-size:13.5px;color:#54656f;padding:11px 2px;cursor:pointer;white-space:nowrap}
 .wa-tab:hover{background:#e9edef}.wa-tab.aktif{background:#fff;font-weight:700;color:#008069;border-bottom-color:#00a884}
-.wa-tab .wa-tab-jumlah{color:#667781;font-size:12px;font-weight:600}
+.wa-tab .wa-tab-jumlah{display:none}
 .wa-info-detail{flex:1;overflow-y:auto;overflow-x:hidden;padding:8px 4px;min-height:0;background:#fff}
-.wa-info-detail h3{display:none}
-.wa-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:6px}
-.wa-media-item{border:1px solid #e9edef;border-radius:10px;overflow:hidden;background:#f0f2f5;color:#111b21;text-decoration:none}
-.wa-media-item img,.wa-media-item video{width:100%;height:96px;object-fit:cover;display:block;background:#111b21}
+.wa-info-detail h3{margin:8px 12px 12px;color:#111b21;font-size:17px}
+.wa-media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 10px 10px}
+.wa-media-item{position:relative;display:block;border-radius:12px;overflow:hidden;background:#f0f2f5;color:#111b21;text-decoration:none;aspect-ratio:1}
+.wa-media-item img,.wa-media-item video{width:100%;height:100%;object-fit:cover;display:block;background:#111b21}
+.wa-media-label{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px}
 .wa-media-cap{padding:6px 8px;font-size:12px;color:#54656f;word-break:break-all}
 .wa-tautan-item,.wa-dok-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #f0f2f5;background:#fff;padding:13px 10px;font:inherit;color:#111b21;text-decoration:none;cursor:pointer}
 .wa-tautan-item:hover,.wa-dok-item:hover{background:#f5f6f6}
@@ -1037,8 +1038,8 @@ stroke-linecap="round" stroke-linejoin="round"/>
 <div class="wa-tab-daftar" id="waTabDaftar">
 <button type="button" class="wa-tab aktif" data-wa-tab="anggota"><span>Anggota</span><span class="wa-tab-jumlah" id="waJmlAnggota"></span></button>
 <button type="button" class="wa-tab" data-wa-tab="media"><span>Media</span><span class="wa-tab-jumlah" id="waJmlMedia"></span></button>
+<button type="button" class="wa-tab" data-wa-tab="dokumen"><span>File</span><span class="wa-tab-jumlah" id="waJmlDokumen"></span></button>
 <button type="button" class="wa-tab" data-wa-tab="tautan"><span>Tautan</span><span class="wa-tab-jumlah" id="waJmlTautan"></span></button>
-<button type="button" class="wa-tab" data-wa-tab="dokumen"><span>Dokumen</span><span class="wa-tab-jumlah" id="waJmlDokumen"></span></button>
 </div>
 <div class="wa-info-detail" id="waInfoDetail"></div>
 </div>
@@ -2569,7 +2570,7 @@ function gambarInfoGrup(){
     b.classList.toggle('aktif',b.getAttribute('data-wa-tab')===waTabAktif);});
   var d=$('waInfoDetail'),html='';
   if(waTabAktif==='anggota'){
-    html='<h3>Anggota</h3>'+(akun.length?akun.map(function(a){
+    html='<h3>Anggota grup</h3>'+(akun.length?akun.map(function(a){
       return '<button type="button" class="wa-item" data-wa-tag="'+
         esc(usernameAkun(a).replace(/^@/,''))+'">'+avatarHtml(a,'wa-ava')+
         '<span><span class="wa-nama">'+esc(namaAkun(a))+'</span><br>'+
@@ -2577,27 +2578,27 @@ function gambarInfoGrup(){
         ' — klik untuk menandai</span></span></button>';}).join('')
       :'<div class="wa-kosong">Belum ada karyawan.</div>');}
   else if(waTabAktif==='media'){
-    html='<h3>Media</h3>'+(lamp.media.length?
+    html='<h3>Foto &amp; video grup</h3>'+(lamp.media.length?
       '<div class="wa-media-grid">'+lamp.media.map(function(it){
         var video=/\.(mp4|webm|mov|m4v)(\?|$)/i.test(it.url);
         var isi=video?'<video src="'+esc(it.url)+'" controls preload="metadata"></video>'
           :'<img src="'+esc(it.url)+'" alt="'+esc(it.nama)+'" loading="lazy">';
-        return '<a class="wa-media-item" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+
-          isi+'<div class="wa-media-cap">'+esc(it.nama)+'<br>'+waMetaItem(it)+'</div></a>';}).join('')+'</div>'
+        return '<a class="wa-media-item" href="'+esc(it.url)+'" target="_blank" rel="noopener" title="'+
+          esc(it.nama)+'">'+isi+'<span class="wa-media-label">'+(video?'Video':'Foto')+'</span></a>';}).join('')+'</div>'
       :'<div class="wa-kosong">Belum ada gambar atau video lampiran di grup.</div>');}
   else if(waTabAktif==='tautan'){
-    html='<h3>Tautan</h3>'+(lamp.tautan.length?lamp.tautan.map(function(it){
+    html='<h3>Tautan grup</h3>'+(lamp.tautan.length?lamp.tautan.map(function(it){
       return '<a class="wa-tautan-item" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+
         '<span class="wa-tautan-ikon">&#128279;</span><span>'+esc(it.url)+
         '<br><span class="wa-kecil">'+waMetaItem(it)+'</span></span></a>';}).join('')
       :'<div class="wa-kosong">Belum ada tautan di pesan grup.</div>');}
   else{
-    html='<h3>Dokumen</h3>'+(lamp.dokumen.length?lamp.dokumen.map(function(it){
+    html='<h3>File grup</h3>'+(lamp.dokumen.length?lamp.dokumen.map(function(it){
       var ext=(it.nama.split('.').pop()||'FILE').toUpperCase().slice(0,4);
       return '<a class="wa-dok-item" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+
         '<span class="wa-dok-ikon">'+esc(ext)+'</span><span>'+esc(it.nama)+
         '<br><span class="wa-kecil">'+waMetaItem(it)+'</span></span></a>';}).join('')
-      :'<div class="wa-kosong">Belum ada file dokumen lampiran di grup.</div>');}
+      :'<div class="wa-kosong">Belum ada file lampiran di grup.</div>');}
   d.innerHTML=html;}
 function bukaInfoGrup(){
   gambarInfoGrup();
