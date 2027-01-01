@@ -1174,7 +1174,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
 <button type="button" data-lampiran-jenis="video"><span class="ikon" style="background:#7b1fa2">&#127909;</span>Video</button>
 <button type="button" data-lampiran-jenis="dokumen"><span class="ikon" style="background:#3949ab">&#128196;</span>Dokumen / File</button>
 <button type="button" data-lampiran-jenis="tautan"><span class="ikon" style="background:#008069">&#128279;</span>Tautan</button>
-</div><div class="grup-emoji" id="grupEmoji" hidden></div><button type="button" class="grup-alat" id="grupPlus" aria-label="Tambah lampiran" title="Tambah lampiran">+</button><button type="button" class="grup-alat" id="grupEmojiTombol" aria-label="Emoticon" title="Emoticon">&#128512;</button><button type="button" id="grupLampiranTombol" aria-label="Lampirkan foto, video, dokumen, atau tautan" title="Lampirkan">&#128206;</button><input type="file" id="grupLampiranInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt,.csv,.md" hidden><textarea id="grupTeks" placeholder="Ketik pesan… @ untuk menandai karyawan" aria-label="Perintah grup"></textarea>
+</div><div class="grup-emoji" id="grupEmoji" hidden></div><button type="button" class="grup-alat" id="grupEmojiTombol" aria-label="Emoticon" title="Emoticon">&#128512;</button><button type="button" id="grupLampiranTombol" aria-label="Lampirkan foto, video, dokumen, atau tautan" title="Lampirkan">&#128206;</button><input type="file" id="grupLampiranInput" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.txt,.csv,.md" hidden><textarea id="grupTeks" placeholder="Ketik pesan… @ untuk menandai karyawan" aria-label="Perintah grup"></textarea>
 <button type="submit" id="grupKirim" aria-label="Kirim">&#10148;</button></form>
 </div>
 </div>
@@ -2902,7 +2902,6 @@ function gambarPratinjauLampiran(){
 function tutupMenuGrup(){$('grupMenuLampiran').hidden=true;$('grupEmoji').hidden=true;}
 function bukaMenuLampiran(){var m=$('grupMenuLampiran');var buka=m.hidden;tutupMenuGrup();m.hidden=!buka;}
 $('grupLampiranTombol').addEventListener('click',bukaMenuLampiran);
-$('grupPlus').addEventListener('click',bukaMenuLampiran);
 $('grupMenuLampiran').addEventListener('click',function(e){
   var b=e.target.closest('[data-lampiran-jenis]');if(!b)return;
   var jenis=b.getAttribute('data-lampiran-jenis');tutupMenuGrup();
