@@ -802,6 +802,9 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 .grup-emoji button{border:0;background:none;font-size:24px;padding:5px;border-radius:8px;cursor:pointer}
 .grup-emoji button:hover{background:#f0f2f5}
 .grup-menu-lampiran[hidden],.grup-emoji[hidden]{display:none}
+.lap-bagian{border:0;background:none;font:inherit;cursor:pointer;padding:0;text-align:left;color:inherit}
+.lap-bagian:hover{text-decoration:underline}
+button.lap-chip{cursor:pointer}
 .wa-nama-baris{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .wa-peran{font-size:12.5px;font-weight:800;white-space:nowrap}
 .wa-peran.admin{color:#b8860b}.wa-peran.member{color:#b42318}
@@ -1480,16 +1483,16 @@ stroke-linecap="round" stroke-linejoin="round"/>
  function perhatianHtml(d){
    var kendala=semuaKendala(d),blokir=semuaBlokir(d),bagian=[];
    blokir.forEach(function(x){
-     bagian.push('<span class="lap-blokir">'+esc(x.layanan||'Sosmed')+' diblokir</span>');});
-   if(kendala)bagian.push('<span class="lap-waspada">'+kendala+' kendala</span>');
-   return bagian.length?bagian.join(''):'<span class="lap-redup">Tidak ada</span>';
+     bagian.push('<button type="button" class="lap-bagian lap-blokir" data-bagian="blokir">'+esc(x.layanan||'Sosmed')+' diblokir</button>');});
+   if(kendala)bagian.push('<button type="button" class="lap-bagian lap-waspada" data-bagian="kendala">'+kendala+' kendala</button>');
+   return bagian.length?bagian.join(' '):'<span class="lap-redup">Tidak ada</span>';
  }
  function garapanRingkasHtml(d){
    var g=d.garapan||[];
    if(!g.length)return '<span class="lap-redup">Belum ada garapan</span>';
-   var tampil=g.slice(0,3).map(function(x){
-     return '<span class="lap-chip">'+teks(x.nama,'Garapan')+'</span>';}).join('');
-   if(g.length>3)tampil+='<span class="lap-chip">+'+(g.length-3)+' lagi</span>';
+   var tampil=g.slice(0,3).map(function(x,gi){
+     return '<button type="button" class="lap-chip" data-bagian="garapan" data-garapan="'+gi+'">'+teks(x.nama,'Garapan')+'</button>';}).join('');
+   if(g.length>3)tampil+='<button type="button" class="lap-chip" data-bagian="garapan" data-garapan="semua">+'+(g.length-3)+' lagi</button>';
    return tampil;
  }
  function kunci(d){var a=d.akun||{};return String(a.username||a.nama_akun||'').toLowerCase();}
@@ -1510,20 +1513,19 @@ stroke-linecap="round" stroke-linejoin="round"/>
  }
  function barisHtml(d,i,admin){
    var a=d.akun||{};
-   return '<tr data-i="'+i+'" tabindex="0" role="button" aria-label="Detail '+
-     teks(a.nama_akun,'karyawan')+'">'+
+   return '<tr data-i="'+i+'">'+
      '<td><div class="lap-orang">'+avatarHtml(a,false)+
-     '<span><span class="lap-nama">'+teks(a.nama_akun,'Akun Muse')+'</span>'+
+     '<span><button type="button" class="lap-bagian lap-nama" data-bagian="biodata">'+teks(a.nama_akun,'Akun Muse')+'</button>'+
      '<span class="lap-user">'+teks(a.username,'Username belum tercatat')+
      (admin?' · Admin':'')+'</span></span></div></td>'+
      '<td data-label="Status"><span class="lap-pill '+kelasStatus(a.status)+'">'+
      statusManusia(a.status)+'</span></td>'+
-     (admin?'<td data-label="Tugas">'+(d.tugas_admin||[]).length+' tugas</td>':'')+
+     (admin?'<td data-label="Tugas"><button type="button" class="lap-bagian" data-bagian="tugas">'+(d.tugas_admin||[]).length+' tugas</button></td>':'')+
      '<td data-label="Garapan">'+garapanRingkasHtml(d)+'</td>'+
      '<td data-label="Laporan terakhir">'+(a.terakhir_laporan?tanggalWib(a.terakhir_laporan):
      '<span class="lap-redup">Belum ada laporan</span>')+'</td>'+
      '<td data-label="Perlu perhatian">'+perhatianHtml(d)+'</td>'+
-     '<td class="lap-panah" aria-hidden="true">&#8250;</td></tr>';
+     '<td></td></tr>';
  }
  function garapanHtml(g){
    var jml=g.sudah_mengerjakan==null?'Belum dihitung':
@@ -1590,7 +1592,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
      '<div class="lap-baris"><span>Sinkron terakhir</span><b>'+
      (sinkron?tanggalWib(sinkron):'Belum tercatat')+'</b></div>'+
      '<h2>Link Web Terhubung</h2>'+linkHtml+'</div>';}
- function detailHtml(d){
+ function detailHtml(d,bagian,garapanIdx){
    var a=d.akun||{};
    var html='<div class="lap-kepala">'+avatarHtml(a,true)+
      '<div><h3>'+teks(a.nama_akun,'Akun Muse')+'</h3>'+
@@ -1604,12 +1606,18 @@ stroke-linecap="round" stroke-linejoin="round"/>
      (a.peran==='Admin'?'<div><span>Jumlah tugas</span><b>'+
        (d.tugas_admin||[]).length+' tugas</b></div>':'')+
      '</div></div>';
-   html+=biodataHtml(d);
-   html+=((d.garapan||[]).length?(d.garapan||[]).map(garapanHtml).join(''):
-     '<p class="lap-kosong">Belum ada garapan yang dilaporkan.</p>');
-   html+='<div class="blok"><h2>Kendala Akun</h2>'+daftarHtml(d.kendala)+
-     '<h2>Sosmed Diblokir</h2>'+blokirHtml(d.sosmed_diblokir)+'</div>';
-   if(a.peran==='Admin'){
+   if(!bagian||bagian==='biodata')html+=biodataHtml(d);
+   if(!bagian||bagian==='garapan'){
+     var daftarGarapan=(d.garapan||[]);
+     if(garapanIdx!=null&&garapanIdx!=='semua'&&daftarGarapan[Number(garapanIdx)])
+       daftarGarapan=[daftarGarapan[Number(garapanIdx)]];
+     html+=(daftarGarapan.length?daftarGarapan.map(garapanHtml).join(''):
+       '<p class="lap-kosong">Belum ada garapan yang dilaporkan.</p>');}
+   if(!bagian||bagian==='kendala')
+     html+='<div class="blok"><h2>Kendala Akun</h2>'+daftarHtml(d.kendala)+'</div>';
+   if(!bagian||bagian==='blokir')
+     html+='<div class="blok"><h2>Sosmed Diblokir</h2>'+blokirHtml(semuaBlokir(d))+'</div>';
+   if((!bagian||bagian==='tugas')&&a.peran==='Admin'){
      var t=d.tugas_admin||[];
      html+='<div class="blok"><h2>Tugas Admin</h2>'+
        (t.length?'<ul class="lap-daftar">'+t.map(function(x){
@@ -1617,7 +1625,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
        }).join('')+'</ul>':
        '<p class="lap-kosong">Belum ada tugas tercatat.</p>')+'</div>';
    }
-   if((d.airdrop||[]).length){
+   if(!bagian&&(d.airdrop||[]).length){
      html+='<div class="blok"><h2>Airdrop dan Giveaway</h2><ul class="lap-daftar">'+
        d.airdrop.map(function(x){
          return '<li><b>'+teks(x.nama)+'</b> — '+statusManusia(x.status)+'</li>';}).join('')+
@@ -1783,9 +1791,9 @@ stroke-linecap="round" stroke-linejoin="round"/>
      'Belum ada giveaway yang ditunggu.');
    bukaDariAlamat();
  }
- function bukaDetail(d){
+ function bukaDetail(d,bagian,garapanIdx){
    detailKunci=kunci(d);
-   detailIsi.innerHTML=detailHtml(d);
+   detailIsi.innerHTML=detailHtml(d,bagian,garapanIdx);
    tampilanDaftar.hidden=true;
    tampilanDetail.hidden=false;
    if(history.replaceState)
@@ -1800,20 +1808,17 @@ stroke-linecap="round" stroke-linejoin="round"/>
  }
  document.getElementById('lapKembali').addEventListener('click',tutupDetail);
  daftar.addEventListener('click',function(e){
-   var tr=e.target.closest('tr[data-i]');
-   if(tr)bukaDetail(MEMBER[Number(tr.getAttribute('data-i'))]);
- });
- daftar.addEventListener('keydown',function(e){
-   var tr=e.target.closest('tr[data-i]');
-   if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();
-     bukaDetail(MEMBER[Number(tr.getAttribute('data-i'))]);}
+   var btn=e.target.closest('[data-bagian]');if(!btn)return;
+   var tr=btn.closest('tr[data-i]');if(!tr)return;
+   bukaDetail(MEMBER[Number(tr.getAttribute('data-i'))],
+     btn.getAttribute('data-bagian'),btn.getAttribute('data-garapan'));
  });
  cari.addEventListener('input',gambarDaftar);
  saringStatus.addEventListener('change',gambarDaftar);
  saringGarapan.addEventListener('change',gambarDaftar);
- function bukaDetailAdmin(d){
+ function bukaDetailAdmin(d,bagian,garapanIdx){
    taDetailKunci=kunci(d);
-   document.getElementById('taDetailIsi').innerHTML=detailHtml(d);
+   document.getElementById('taDetailIsi').innerHTML=detailHtml(d,bagian,garapanIdx);
    document.getElementById('taTampilanDaftar').hidden=true;
    document.getElementById('taTampilanDetail').hidden=false;
    window.scrollTo(0,0);
@@ -1828,13 +1833,10 @@ stroke-linecap="round" stroke-linejoin="round"/>
    document.getElementById('taKembali')
      .addEventListener('click',tutupDetailAdmin);
    taTb.addEventListener('click',function(e){
-     var tr=e.target.closest('tr[data-i]');
-     if(tr)bukaDetailAdmin(ADMIN[Number(tr.getAttribute('data-i'))]);
-   });
-   taTb.addEventListener('keydown',function(e){
-     var tr=e.target.closest('tr[data-i]');
-     if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();
-       bukaDetailAdmin(ADMIN[Number(tr.getAttribute('data-i'))]);}
+     var btn=e.target.closest('[data-bagian]');if(!btn)return;
+     var tr=btn.closest('tr[data-i]');if(!tr)return;
+     bukaDetailAdmin(ADMIN[Number(tr.getAttribute('data-i'))],
+       btn.getAttribute('data-bagian'),btn.getAttribute('data-garapan'));
    });
    document.getElementById('taCari')
      .addEventListener('input',gambarDaftarAdmin);
