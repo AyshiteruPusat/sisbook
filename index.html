@@ -1047,7 +1047,6 @@ stroke-linecap="round" stroke-linejoin="round"/>
 <div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
 <div class="wa-app">
 <aside class="wa-side">
-<div class="wa-side-kepala wa-bisa-klik" data-wa-info="1" title="Info grup"><span class="wa-ava">A</span><b>Grup Kantor</b></div>
 <div class="wa-cari"><input id="waCari" type="search" placeholder="Cari karyawan" aria-label="Cari karyawan"></div>
 <div class="wa-info" id="waInfo" hidden>
 <div class="wa-info-kepala"><span class="wa-ava">G</span><div><b>Grup Ayshiteru Office</b><small id="waInfoJumlah">Info grup</small></div><button type="button" class="wa-tutup" id="waInfoTutup" aria-label="Kembali ke daftar">&#10005;</button></div>
@@ -1062,7 +1061,6 @@ stroke-linecap="round" stroke-linejoin="round"/>
 <div class="wa-daftar" id="waDaftar"></div>
 </aside>
 <div class="wa-chat">
-<div class="wa-chat-kepala wa-bisa-klik" data-wa-info="1" title="Info grup"><span class="wa-ava">G</span><div><b>Grup Ayshiteru Office</b><div class="wa-anggota" id="waAnggota">Memuat anggota…</div></div></div>
 <div class="galat-kantor" id="grupGalat" hidden></div>
 <div class="grup-ruang" id="grupRuang"><div class="kosong-jujur">Memuat grup…</div></div>
 <form class="grup-kirim" id="grupForm"><div class="grup-tag" id="grupTag" hidden></div><textarea id="grupTeks" placeholder="Ketik pesan… @ untuk menandai karyawan" aria-label="Perintah grup" required></textarea>
@@ -2518,8 +2516,7 @@ function gambarDaftarWa(pesan){
       '<span class="wa-sub">'+esc(usernameAkun(a))+' · '+esc(peranAkun(a))+
       ' — klik untuk menandai</span></span></button>';}).join('');
   $('waDaftar').innerHTML=html;
-  $('waAnggota').textContent=akun.length?
-    akun.map(function(a){return namaAkun(a);}).join(', '):'Belum ada karyawan';}
+}
 function gambarGrup(){
   var pesan=daftar(DATA&&DATA.group),ruang=$('grupRuang');
   gambarDaftarWa(pesan);
