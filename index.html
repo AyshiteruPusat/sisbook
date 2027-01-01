@@ -762,6 +762,35 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 #panel-kantor-grup .grup-kirim textarea{border:0;border-radius:24px;padding:12px 18px;min-height:48px;max-height:120px}
 #grupKirim{width:48px;height:48px;border-radius:50%;background:#00a884;color:#fff;border:0;font-size:20px;cursor:pointer;flex:0 0 48px}
 #panel-kantor-grup .grup-catatan{padding:0 16px 10px;background:#f0f2f5;margin:0}
+
+/* Info grup gaya WhatsApp: tab kiri, detail kanan (Boss 2 Jan 2027) */
+.wa-info{flex:1;display:flex;min-width:0;background:#fff}
+.wa-info[hidden]{display:none}
+.wa-info-tab{width:270px;flex:0 0 270px;border-right:1px solid #e9edef;background:#f0f2f5;display:flex;flex-direction:column}
+.wa-info-kepala{padding:16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #e9edef;background:#f0f2f5}
+.wa-info-kepala b{color:#111b21;font-size:16px;display:block;white-space:nowrap}
+.wa-info-kepala small{color:#667781;font-size:12.5px}
+.wa-tutup{margin-left:auto;border:0;background:none;font-size:22px;color:#54656f;cursor:pointer;line-height:1;padding:4px 8px}
+.wa-tab-daftar{display:flex;flex-direction:column;padding:8px}
+.wa-tab{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;font:inherit;color:#111b21;padding:13px 14px;border-radius:10px;cursor:pointer}
+.wa-tab:hover{background:#e9edef}.wa-tab.aktif{background:#d9fdd3;font-weight:700}
+.wa-tab .wa-tab-jumlah{margin-left:auto;color:#667781;font-size:13px;font-weight:600}
+.wa-info-detail{flex:1;overflow-y:auto;padding:18px 22px;min-width:0;background:#fff}
+.wa-info-detail h3{margin:0 0 14px;color:#111b21;font-size:18px}
+.wa-media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.wa-media-item{border:1px solid #e9edef;border-radius:10px;overflow:hidden;background:#f0f2f5;color:#111b21;text-decoration:none}
+.wa-media-item img,.wa-media-item video{width:100%;height:140px;object-fit:cover;display:block;background:#111b21}
+.wa-media-cap{padding:8px 10px;font-size:12.5px;color:#54656f;word-break:break-all}
+.wa-tautan-item,.wa-dok-item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #f0f2f5;background:#fff;padding:13px 6px;font:inherit;color:#111b21;text-decoration:none;cursor:pointer}
+.wa-tautan-item:hover,.wa-dok-item:hover{background:#f5f6f6}
+.wa-tautan-ikon,.wa-dok-ikon{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:#d9fdd3;color:#008069;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+.wa-dok-ikon{background:#fdecea;color:#b42318;border-radius:10px;font-size:12px}
+.wa-kecil{color:#667781;font-size:13px;word-break:break-all}
+.wa-kosong{color:#667781;padding:28px 6px}
+.wa-bisa-klik{cursor:pointer}
+@media(max-width:760px){.wa-info{flex-direction:column}.wa-info-tab{width:100%;flex:0 0 auto;border-right:0;border-bottom:1px solid #e9edef}
+.wa-tab-daftar{flex-direction:row;overflow-x:auto;padding:6px}.wa-tab{width:auto;white-space:nowrap;padding:10px 12px}
+.wa-tab .wa-tab-jumlah{margin-left:6px}.wa-info-detail{padding:14px}}
 @media(max-width:760px){.wa-side{display:none}.wa-app{height:74vh;min-height:520px}
 #panel-kantor-grup .grup-ruang{padding:14px 12px}#panel-kantor-grup .bubble{max-width:85%}}
 /* Kartu ringkas / sistem */
@@ -1001,17 +1030,28 @@ stroke-linecap="round" stroke-linejoin="round"/>
 <div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
 <div class="wa-app">
 <aside class="wa-side">
-<div class="wa-side-kepala"><span class="wa-ava">A</span><b>Grup Kantor</b></div>
+<div class="wa-side-kepala wa-bisa-klik" data-wa-info="1" title="Info grup"><span class="wa-ava">A</span><b>Grup Kantor</b></div>
 <div class="wa-cari"><input id="waCari" type="search" placeholder="Cari karyawan" aria-label="Cari karyawan"></div>
 <div class="wa-daftar" id="waDaftar"></div>
 </aside>
 <div class="wa-chat">
-<div class="wa-chat-kepala"><span class="wa-ava">G</span><div><b>Grup Ayshiteru Office</b><div class="wa-anggota" id="waAnggota">Memuat anggota…</div></div></div>
+<div class="wa-chat-kepala wa-bisa-klik" data-wa-info="1" title="Info grup"><span class="wa-ava">G</span><div><b>Grup Ayshiteru Office</b><div class="wa-anggota" id="waAnggota">Memuat anggota…</div></div></div>
 <div class="galat-kantor" id="grupGalat" hidden></div>
 <div class="grup-ruang" id="grupRuang"><div class="kosong-jujur">Memuat grup…</div></div>
 <form class="grup-kirim" id="grupForm"><div class="grup-tag" id="grupTag" hidden></div><textarea id="grupTeks" placeholder="Ketik pesan… @ untuk menandai karyawan" aria-label="Perintah grup" required></textarea>
 <button type="submit" id="grupKirim" aria-label="Kirim">&#10148;</button></form>
 <p class="grup-catatan">Ketik @ lalu klik nama karyawan. Dua nama @ menerima perintah yang sama. Rantai kerja: satu @ pelaksana, nama rekan tanpa @ di isi perintah.</p>
+</div>
+<div class="wa-info" id="waInfo" hidden>
+<div class="wa-info-tab">
+<div class="wa-info-kepala"><span class="wa-ava">G</span><div><b>Grup Ayshiteru Office</b><small id="waInfoJumlah">Info grup</small></div><button type="button" class="wa-tutup" id="waInfoTutup" aria-label="Kembali ke chat">&#10005;</button></div>
+<div class="wa-tab-daftar" id="waTabDaftar">
+<button type="button" class="wa-tab aktif" data-wa-tab="anggota"><span>Anggota</span><span class="wa-tab-jumlah" id="waJmlAnggota"></span></button>
+<button type="button" class="wa-tab" data-wa-tab="media"><span>Media</span><span class="wa-tab-jumlah" id="waJmlMedia"></span></button>
+<button type="button" class="wa-tab" data-wa-tab="tautan"><span>Tautan</span><span class="wa-tab-jumlah" id="waJmlTautan"></span></button>
+<button type="button" class="wa-tab" data-wa-tab="dokumen"><span>Dokumen</span><span class="wa-tab-jumlah" id="waJmlDokumen"></span></button>
+</div></div>
+<div class="wa-info-detail" id="waInfoDetail"></div>
 </div>
 </div>
 </section>
@@ -2450,7 +2490,7 @@ function gambarDaftarWa(pesan){
   var akun=daftar(DATA&&DATA.accounts),q=(($('waCari')||{}).value||'').toLowerCase();
   var terakhir=pesan.length?pesan[pesan.length-1]:null;
   var subTerakhir=terakhir?String(ambil(terakhir,['text','isi','body'])||''):'Belum ada pesan';
-  var html='<button type="button" class="wa-item aktif"><span class="wa-ava">G</span>'+
+  var html='<button type="button" class="wa-item aktif" data-wa-info="1"><span class="wa-ava">G</span>'+
     '<span><span class="wa-nama">Grup Ayshiteru Office</span><br>'+
     '<span class="wa-sub">'+esc(subTerakhir)+'</span></span></button>';
   html+=akun.filter(function(a){return !q||
@@ -2483,7 +2523,103 @@ function gambarGrup(){
       '<div class="bubble-meta">'+esc(meta)+
       (kelas==='boss'?centangHtml(status):'')+'</div></div>';}).join('');
   ruang.scrollTop=ruang.scrollHeight;
-  grupTanda=JSON.stringify(DATA&&DATA.group||null);}
+  grupTanda=JSON.stringify(DATA&&DATA.group||null);
+  if(!$('waInfo').hidden)gambarInfoGrup();}
+
+/* ---------- Info grup: tab Anggota/Media/Tautan/Dokumen ---------- */
+var waTabAktif='anggota';
+function waLampiranPesan(){
+  var media=[],tautan=[],dokumen=[],lihat={};
+  function tambah(url,nama,pengirim,waktu,jenis){
+    url=String(url||'').trim().replace(/[),.]+$/,'');
+    if(!url||lihat[url])return;lihat[url]=1;
+    var item={url:url,nama:nama||url.split('/').pop()||url,
+      pengirim:pengirim||'',waktu:waktu||''};
+    var rendah=url.toLowerCase().split('?')[0];
+    if(jenis==='media'||/\.(png|jpe?g|gif|webp|bmp|mp4|webm|mov|m4v)$/.test(rendah))media.push(item);
+    else if(jenis==='dokumen'||/\.(pdf|docx?|xlsx?|pptx?|zip|rar|txt|csv|md|apk)$/.test(rendah))dokumen.push(item);
+    else tautan.push(item);}
+  daftar(DATA&&DATA.group).forEach(function(m){
+    var pengirim=String(ambil(m,['sender','nama','from','sender_name','account_name'])||''),
+        waktu=ambil(m,['created_at','waktu','timestamp','sent_at']),
+        isi=String(ambil(m,['text','isi','body','message','content'])||'');
+    ['attachments','lampiran','files','media','dokumen'].forEach(function(k){
+      daftar(m&&m[k]).forEach(function(a){
+        if(typeof a==='string'){tambah(a,'',pengirim,waktu);return;}
+        var url=ambil(a,['url','href','link','src','path','file_url','download_url']);
+        var tipe=String(ambil(a,['type','jenis','mime','content_type'])||'').toLowerCase();
+        var jenis=/image|video/.test(tipe)?'media':
+          /pdf|document|spreadsheet|zip|text/.test(tipe)?'dokumen':'';
+        tambah(url,ambil(a,['name','nama','filename','file_name']),pengirim,waktu,jenis);});});
+    var cocok=isi.match(/https?:\/\/[^\s<>"')\]]+/g)||[];
+    cocok.forEach(function(u){tambah(u,'',pengirim,waktu);});
+    var kotak=isi.match(/sandbox:\/\/[^\s<>"')\]]+/g)||[];
+    kotak.forEach(function(u){tambah(u,'',pengirim,waktu);});});
+  return {media:media.reverse(),tautan:tautan.reverse(),dokumen:dokumen.reverse()};}
+function waMetaItem(it){
+  return esc(it.pengirim||'')+(it.pengirim&&it.waktu?' · ':'')+
+    esc(it.waktu?jamWib(it.waktu):'');}
+function gambarInfoGrup(){
+  var akun=daftar(DATA&&DATA.accounts),lamp=waLampiranPesan();
+  $('waJmlAnggota').textContent=akun.length;
+  $('waJmlMedia').textContent=lamp.media.length;
+  $('waJmlTautan').textContent=lamp.tautan.length;
+  $('waJmlDokumen').textContent=lamp.dokumen.length;
+  $('waInfoJumlah').textContent=akun.length+' anggota';
+  document.querySelectorAll('[data-wa-tab]').forEach(function(b){
+    b.classList.toggle('aktif',b.getAttribute('data-wa-tab')===waTabAktif);});
+  var d=$('waInfoDetail'),html='';
+  if(waTabAktif==='anggota'){
+    html='<h3>Anggota</h3>'+(akun.length?akun.map(function(a){
+      return '<button type="button" class="wa-item" data-wa-tag="'+
+        esc(usernameAkun(a).replace(/^@/,''))+'">'+avatarHtml(a,'wa-ava')+
+        '<span><span class="wa-nama">'+esc(namaAkun(a))+'</span><br>'+
+        '<span class="wa-sub">'+esc(usernameAkun(a))+' · '+esc(peranAkun(a))+
+        ' — klik untuk menandai</span></span></button>';}).join('')
+      :'<div class="wa-kosong">Belum ada karyawan.</div>');}
+  else if(waTabAktif==='media'){
+    html='<h3>Media</h3>'+(lamp.media.length?
+      '<div class="wa-media-grid">'+lamp.media.map(function(it){
+        var video=/\.(mp4|webm|mov|m4v)(\?|$)/i.test(it.url);
+        var isi=video?'<video src="'+esc(it.url)+'" controls preload="metadata"></video>'
+          :'<img src="'+esc(it.url)+'" alt="'+esc(it.nama)+'" loading="lazy">';
+        return '<a class="wa-media-item" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+
+          isi+'<div class="wa-media-cap">'+esc(it.nama)+'<br>'+waMetaItem(it)+'</div></a>';}).join('')+'</div>'
+      :'<div class="wa-kosong">Belum ada gambar atau video lampiran di grup.</div>');}
+  else if(waTabAktif==='tautan'){
+    html='<h3>Tautan</h3>'+(lamp.tautan.length?lamp.tautan.map(function(it){
+      return '<a class="wa-tautan-item" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+
+        '<span class="wa-tautan-ikon">&#128279;</span><span>'+esc(it.url)+
+        '<br><span class="wa-kecil">'+waMetaItem(it)+'</span></span></a>';}).join('')
+      :'<div class="wa-kosong">Belum ada tautan di pesan grup.</div>');}
+  else{
+    html='<h3>Dokumen</h3>'+(lamp.dokumen.length?lamp.dokumen.map(function(it){
+      var ext=(it.nama.split('.').pop()||'FILE').toUpperCase().slice(0,4);
+      return '<a class="wa-dok-item" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+
+        '<span class="wa-dok-ikon">'+esc(ext)+'</span><span>'+esc(it.nama)+
+        '<br><span class="wa-kecil">'+waMetaItem(it)+'</span></span></a>';}).join('')
+      :'<div class="wa-kosong">Belum ada file dokumen lampiran di grup.</div>');}
+  d.innerHTML=html;}
+function bukaInfoGrup(){
+  gambarInfoGrup();
+  document.querySelector('.wa-side').style.display='none';
+  document.querySelector('.wa-chat').style.display='none';
+  $('waInfo').hidden=false;}
+function tutupInfoGrup(){
+  $('waInfo').hidden=true;
+  document.querySelector('.wa-side').style.display='';
+  document.querySelector('.wa-chat').style.display='';}
+document.addEventListener('click',function(e){
+  if(e.target.closest('[data-wa-info]')){bukaInfoGrup();return;}
+  var tab=e.target.closest('[data-wa-tab]');
+  if(tab){waTabAktif=tab.getAttribute('data-wa-tab');gambarInfoGrup();}});
+$('waInfoTutup').addEventListener('click',tutupInfoGrup);
+$('waInfoDetail').addEventListener('click',function(e){
+  var b=e.target.closest('[data-wa-tag]');if(!b)return;
+  tutupInfoGrup();
+  var ta=$('grupTeks'),tag='@'+b.getAttribute('data-wa-tag')+' ';
+  ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value)+tag;
+  ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);});
 $('waCari').addEventListener('input',function(){
   gambarDaftarWa(daftar(DATA&&DATA.group));});
 $('waDaftar').addEventListener('click',function(e){
