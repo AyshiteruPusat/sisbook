@@ -802,6 +802,27 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 .grup-emoji button{border:0;background:none;font-size:24px;padding:5px;border-radius:8px;cursor:pointer}
 .grup-emoji button:hover{background:#f0f2f5}
 .grup-menu-lampiran[hidden],.grup-emoji[hidden]{display:none}
+.wa-nama-baris{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.wa-peran{font-size:12.5px;font-weight:800;white-space:nowrap}
+.wa-peran.admin{color:#b8860b}.wa-peran.member{color:#b42318}
+.grup-tanggal{align-self:center;background:#fff;color:#54656f;font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:8px;box-shadow:0 1px 1px rgba(11,20,26,.13)}
+.bubble{position:relative;cursor:pointer}
+.bubble-kutip{background:rgba(0,0,0,.06);border-left:4px solid #00a884;border-radius:6px;padding:6px 10px;margin-bottom:6px;font-size:13.5px}
+.bubble-kutip b{color:#008069;display:block}
+.bubble-diteruskan{font-size:12px;color:#667781;font-style:italic;margin-bottom:3px}
+.bubble-peran{float:right;font-size:12px;font-weight:800;margin-left:14px}
+.bubble-bintang{color:#b8860b}
+.grup-menu-pesan{position:fixed;z-index:90;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(11,20,26,.25);padding:6px;min-width:220px}
+.grup-menu-pesan button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:10px 14px;font:inherit;color:#111b21;cursor:pointer}
+.grup-menu-pesan button:hover{background:#f0f2f5}
+.grup-semat{display:flex;align-items:center;gap:10px;background:#fff;padding:8px 16px;border-bottom:1px solid #e9edef;font-size:13.5px;color:#111b21;cursor:pointer}
+.grup-semat .isi{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grup-alat-atas{display:flex;gap:8px;align-items:center;background:#f0f2f5;padding:6px 12px}
+.grup-alat-atas input{flex:1;border:0;background:#fff;border-radius:10px;padding:8px 12px;font:inherit}
+.grup-alat-atas button{border:0;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;color:#54656f}
+.grup-mengetik{padding:4px 16px;background:#efeae2;color:#008069;font-size:13.5px;font-style:italic}
+.grup-balas-pratinjau{display:flex;gap:10px;align-items:center;background:#fff;border-left:4px solid #00a884;border-radius:8px;padding:8px 12px;margin:0 16px 8px;font-size:14px;color:#111b21}
+.grup-balas-pratinjau button{margin-left:auto;border:0;background:none;font-size:18px;color:#54656f;cursor:pointer}
 
 /* Info grup gaya WhatsApp HP (Boss 2 Jan 2027): tab mendatar di kolom kiri,
    detail di bawah tab (daerah tanda kuning), bilah kanan khusus chat */
@@ -1096,9 +1117,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
 <div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
 <div class="wa-app">
 <aside class="wa-side">
-<div class="wa-cari"><input id="waCari" type="search" placeholder="Cari karyawan" aria-label="Cari karyawan"></div>
-<div class="wa-info" id="waInfo" hidden>
-<div class="wa-info-kepala"><span class="wa-ava">G</span><div><b>Grup Ayshiteru Office</b><small id="waInfoJumlah">Info grup</small></div><button type="button" class="wa-tutup" id="waInfoTutup" aria-label="Kembali ke daftar">&#10005;</button></div>
+<div class="wa-info" id="waInfo">
 <div class="wa-tab-daftar" id="waTabDaftar">
 <button type="button" class="wa-tab aktif" data-wa-tab="anggota"><span>Anggota</span><span class="wa-tab-jumlah" id="waJmlAnggota"></span></button>
 <button type="button" class="wa-tab" data-wa-tab="media"><span>Media</span><span class="wa-tab-jumlah" id="waJmlMedia"></span></button>
@@ -1107,11 +1126,14 @@ stroke-linecap="round" stroke-linejoin="round"/>
 </div>
 <div class="wa-info-detail" id="waInfoDetail"></div>
 </div>
-<div class="wa-daftar" id="waDaftar"></div>
 </aside>
 <div class="wa-chat">
+<div class="grup-alat-atas"><input id="grupCariPesan" type="search" placeholder="Cari pesan" aria-label="Cari pesan"><button type="button" id="grupHapusSemua" title="Hapus semua chat">Hapus semua chat</button></div>
+<div class="grup-semat" id="grupSemat" hidden></div>
 <div class="galat-kantor" id="grupGalat" hidden></div>
 <div class="grup-ruang" id="grupRuang"><div class="kosong-jujur">Memuat grup…</div></div>
+<div class="grup-mengetik" id="grupMengetik" hidden></div>
+<div class="grup-balas-pratinjau" id="grupBalasPratinjau" hidden></div>
 <div class="grup-lampiran-pratinjau" id="grupLampiranPratinjau" hidden></div>
 <form class="grup-kirim" id="grupForm"><div class="grup-tag" id="grupTag" hidden></div><div class="grup-menu-lampiran" id="grupMenuLampiran" hidden>
 <button type="button" data-lampiran-jenis="foto"><span class="ikon" style="background:#e91e63">&#128247;</span>Foto</button>
@@ -2554,36 +2576,46 @@ function centangHtml(status){
   if(/selesai|dibalas|dibaca|done/.test(st))return ' <span class="wa-centang baca" title="Dibalas">&#10003;&#10003;</span>';
   if(st)return ' <span class="wa-centang" title="Terkirim">&#10003;&#10003;</span>';
   return '';}
-function gambarDaftarWa(pesan){
-  var akun=daftar(DATA&&DATA.accounts),q=(($('waCari')||{}).value||'').toLowerCase();
-  var terakhir=pesan.length?pesan[pesan.length-1]:null;
-  var subTerakhir=terakhir?String(ambil(terakhir,['text','isi','body'])||''):'Belum ada pesan';
-  var html='<button type="button" class="wa-item aktif" data-wa-info="1"><span class="wa-ava">G</span>'+
-    '<span><span class="wa-nama">Grup Ayshiteru Office</span><br>'+
-    '<span class="wa-sub">'+esc(subTerakhir)+'</span></span></button>';
-  html+=akun.filter(function(a){return !q||
-    (namaAkun(a)+' '+usernameAkun(a)).toLowerCase().indexOf(q)>-1;})
-   .map(function(a){
-    return '<button type="button" class="wa-item" data-wa-tag="'+
-      esc(usernameAkun(a).replace(/^@/,''))+'">'+avatarHtml(a,'wa-ava')+
-      '<span><span class="wa-nama">'+esc(namaAkun(a))+'</span><br>'+
-      '<span class="wa-sub">'+esc(usernameAkun(a))+' · '+esc(peranAkun(a))+
-      ' — klik untuk menandai</span></span></button>';}).join('');
-  $('waDaftar').innerHTML=html;
-}
+function gambarDaftarWa(pesan){gambarInfoGrup();}
+function labelTanggalGrup(waktu){
+  var d=waktu?new Date(waktu):null;
+  if(!d||isNaN(d))return '';
+  var fmt=function(x){return x.toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'});};
+  var kini=new Date(),kemarin=new Date(Date.now()-864e5);
+  if(fmt(d)===fmt(kini))return 'Hari ini';
+  if(fmt(d)===fmt(kemarin))return 'Kemarin';
+  return d.toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'long',year:'numeric'});}
+var grupPesanTerpilih=null,grupBalas=null;
 function gambarGrup(){
   var pesan=daftar(DATA&&DATA.group),ruang=$('grupRuang');
-  gambarDaftarWa(pesan);
+  gambarInfoGrup();
+  var semat=pesan.filter(function(m){return m&&m.pinned;});
+  var barSemat=$('grupSemat');
+  if(semat.length){var sp=semat[semat.length-1];
+    barSemat.hidden=false;barSemat.setAttribute('data-semat-id',String(sp.id||''));
+    barSemat.innerHTML='<span>&#128204;</span><span class="isi"><b>Pesan tersemat'+
+      (semat.length>1?' ('+semat.length+')':'')+'</b> · '+
+      esc(ambil(sp,['text','isi','body'])||'')+'</span>';}
+  else barSemat.hidden=true;
+  var mengetik=daftar(DATA&&DATA.group_typing);
+  var barKetik=$('grupMengetik');
+  if(mengetik.length){barKetik.hidden=false;
+    barKetik.textContent=mengetik.length===1?mengetik[0]+' sedang mengetik…':
+      mengetik[0]+' dan '+(mengetik.length-1)+' lainnya sedang mengetik…';}
+  else barKetik.hidden=true;
   if(!pesan.length){ruang.innerHTML='<div class="kosong-jujur"><b>Belum ada pesan grup.</b><br>Tulis perintah pertama di bawah.</div>';return;}
-  ruang.innerHTML=pesan.map(function(m){
+  var tanggalTerakhir='';
+  ruang.innerHTML=pesan.map(function(m,idx){
     var peran=String(ambil(m,['role','peran','sender_role'])||'').toLowerCase(),
         nama=String(ambil(m,['sender','nama','from','sender_name','account_name'])||''),
         isi=ambil(m,['text','isi','body','message','content'])||'',
         status=ambil(m,['status','state']),
-        waktu=ambil(m,['created_at','waktu','timestamp','sent_at']);
-    var kelas=peran==='system'||peran==='sistem'?'sistem':
-      (/boss|owner|admin|user/.test(peran)||/^boss$/i.test(nama)?'boss':'');
-    var meta=jamWib(waktu);
+        waktu=ambil(m,['created_at','waktu','timestamp','sent_at','at']);
+    var kelas=(m&&m.system)||peran==='system'||peran==='sistem'?'sistem':
+      (/boss|owner|user/.test(peran)||/^boss$/i.test(nama)?'boss':'');
+    var label=labelTanggalGrup(waktu),pisah='';
+    if(label&&label!==tanggalTerakhir){tanggalTerakhir=label;
+      pisah='<div class="grup-tanggal">'+esc(label)+'</div>';}
     var lamp=m&&(m.attachment||(daftar(m.attachments)[0]));
     var lampHtml='';
     if(lamp&&(lamp.data_url||lamp.url)){
@@ -2591,14 +2623,22 @@ function gambarGrup(){
       if(/^image\//.test(lmime))lampHtml='<div class="bubble-lampiran"><img src="'+esc(lurl)+'" alt="'+esc(lamp.name||'gambar')+'"></div>';
       else if(/^video\//.test(lmime))lampHtml='<div class="bubble-lampiran"><video src="'+esc(lurl)+'" controls></video></div>';
       else lampHtml='<div class="bubble-lampiran"><a href="'+esc(lurl)+'" download="'+esc(lamp.name||'file')+'">&#128206; '+esc(lamp.name||'file')+'</a></div>';}
-    return '<div class="bubble '+kelas+'">'+lampHtml+
-      (nama&&kelas!=='sistem'&&kelas!=='boss'?'<div class="bubble-nama">'+esc(nama)+'</div>':'')+
+    var kutip=m&&m.quoted?'<div class="bubble-kutip"><b>'+esc(m.quoted.sender||'')+'</b>'+
+      esc(m.quoted.text||'')+'</div>':'';
+    var peranLabel=String(ambil(m,['sender_status','status_label'])||'');
+    return pisah+'<div class="bubble '+kelas+'" data-pesan-idx="'+idx+'" data-pesan-id="'+esc(m&&m.id||'')+'">'+
+      (m&&m.forwarded?'<div class="bubble-diteruskan">&#10148; Diteruskan</div>':'')+
+      (nama&&kelas!=='sistem'&&kelas!=='boss'
+        ?'<div class="bubble-nama">'+esc(nama)+
+          (peranLabel?'<span class="bubble-peran '+(peranLabel==='Admin'?'wa-peran admin':'wa-peran member')+'">'+
+            (peranLabel==='Admin'?'★ Admin':'Member')+'</span>':'')+'</div>':'')+
+      kutip+lampHtml+
       '<div class="bubble-isi">'+esc(isi)+'</div>'+
-      '<div class="bubble-meta">'+esc(meta)+
+      '<div class="bubble-meta">'+(m&&m.starred?'<span class="bubble-bintang">★</span> ':'')+
+      (m&&m.pinned?'&#128204; ':'')+esc(jamWib(waktu))+
       (kelas==='boss'?centangHtml(status):'')+'</div></div>';}).join('');
   ruang.scrollTop=ruang.scrollHeight;
-  grupTanda=JSON.stringify(DATA&&DATA.group||null);
-  if(!$('waInfo').hidden)gambarInfoGrup();}
+  grupTanda=JSON.stringify(DATA&&DATA.group||null);}
 
 /* ---------- Info grup: tab Anggota/Media/Tautan/Dokumen ---------- */
 var waTabAktif='anggota';
@@ -2642,7 +2682,6 @@ function gambarInfoGrup(){
   $('waJmlMedia').textContent=lamp.media.length;
   $('waJmlTautan').textContent=lamp.tautan.length;
   $('waJmlDokumen').textContent=lamp.dokumen.length;
-  $('waInfoJumlah').textContent=akun.length+' anggota';
   document.querySelectorAll('[data-wa-tab]').forEach(function(b){
     b.classList.toggle('aktif',b.getAttribute('data-wa-tab')===waTabAktif);});
   var d=$('waInfoDetail'),html='';
@@ -2650,9 +2689,10 @@ function gambarInfoGrup(){
     html='<h3>Anggota grup</h3>'+(akun.length?akun.map(function(a){
       return '<button type="button" class="wa-item" data-wa-tag="'+
         esc(usernameAkun(a).replace(/^@/,''))+'">'+avatarHtml(a,'wa-ava')+
-        '<span><span class="wa-nama">'+esc(namaAkun(a))+'</span><br>'+
-        '<span class="wa-sub">'+esc(usernameAkun(a))+' · '+esc(peranAkun(a))+
-        ' — klik untuk menandai</span></span></button>';}).join('')
+        '<span style="flex:1;min-width:0"><span class="wa-nama-baris"><span class="wa-nama">'+esc(namaAkun(a))+'</span>'+
+        '<span class="wa-peran '+(peranAkun(a)==='Admin'?'admin':'member')+'">'+
+        (peranAkun(a)==='Admin'?'★ Admin':'Member')+'</span></span>'+
+        '<span class="wa-sub">'+esc(usernameAkun(a))+' — klik untuk menandai</span></span></button>';}).join('')
       :'<div class="wa-kosong">Belum ada karyawan.</div>');}
   else if(waTabAktif==='media'){
     html='<h3>Foto &amp; video grup</h3>'+(lamp.media.length?
@@ -2677,32 +2717,15 @@ function gambarInfoGrup(){
         '<br><span class="wa-kecil">'+waMetaItem(it)+'</span></span></a>';}).join('')
       :'<div class="wa-kosong">Belum ada file lampiran di grup.</div>');}
   d.innerHTML=html;}
-function bukaInfoGrup(){
-  gambarInfoGrup();
-  $('waInfo').hidden=false;
-  $('waDaftar').style.display='none';
-  document.querySelector('.wa-cari').style.display='none';
-  document.querySelector('.wa-side').classList.add('tampil-info');}
-function tutupInfoGrup(){
-  $('waInfo').hidden=true;
-  $('waDaftar').style.display='';
-  document.querySelector('.wa-cari').style.display='';
-  document.querySelector('.wa-side').classList.remove('tampil-info');}
+function bukaInfoGrup(){gambarInfoGrup();}
+function tutupInfoGrup(){}
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-wa-info]')){bukaInfoGrup();return;}
   var tab=e.target.closest('[data-wa-tab]');
   if(tab){waTabAktif=tab.getAttribute('data-wa-tab');gambarInfoGrup();}});
-$('waInfoTutup').addEventListener('click',tutupInfoGrup);
 $('waInfoDetail').addEventListener('click',function(e){
   var b=e.target.closest('[data-wa-tag]');if(!b)return;
   if(window.innerWidth<=760)tutupInfoGrup();
-  var ta=$('grupTeks'),tag='@'+b.getAttribute('data-wa-tag')+' ';
-  ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value)+tag;
-  ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);});
-$('waCari').addEventListener('input',function(){
-  gambarDaftarWa(daftar(DATA&&DATA.group));});
-$('waDaftar').addEventListener('click',function(e){
-  var b=e.target.closest('[data-wa-tag]');if(!b)return;
   var ta=$('grupTeks'),tag='@'+b.getAttribute('data-wa-tag')+' ';
   ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value)+tag;
   ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);});
@@ -2740,6 +2763,80 @@ $('grupTag').addEventListener('mousedown',function(e){
 document.addEventListener('click',function(e){
   if(!e.target.closest('#grupForm'))tutupTagGrup();});
 
+function aksiGrup(action,m,text){
+  if(CONTOH){
+    var pesan=DATA.group.messages;
+    if(action==='clear_all')DATA.group.messages=[];
+    else if(action==='delete')DATA.group.messages=pesan.filter(function(x){return x!==m;});
+    else if(action==='pin'&&m)m.pinned=true;
+    else if(action==='unpin'&&m)m.pinned=false;
+    else if(action==='star'&&m)m.starred=true;
+    else if(action==='unstar'&&m)m.starred=false;
+    else if(action==='forward'&&m)pesan.push({sender:'Boss',role:'boss',
+      text:ambil(m,['text','isi','body'])||'',forwarded:true,
+      created_at:new Date().toISOString()});
+    gambarGrup();return;}
+  api('/api/office/group/action',{method:'POST',body:{action:action,
+    message_id:String(m&&m.id||''),text:text||''}})
+  .then(function(){return muat(true);})
+  .catch(function(err){var g=$('grupGalat');g.hidden=false;
+    g.textContent='Aksi belum terkirim. '+(err.message||'Coba lagi.');});}
+function tutupMenuPesan(){var m=$('grupMenuPesan');if(m)m.remove();}
+$('grupRuang').addEventListener('click',function(e){
+  if(e.target.closest('a,video,button'))return;
+  var b=e.target.closest('[data-pesan-idx]');if(!b)return;
+  var m=daftar(DATA&&DATA.group)[Number(b.getAttribute('data-pesan-idx'))];
+  if(!m)return;grupPesanTerpilih=m;tutupMenuPesan();
+  var menu=document.createElement('div');
+  menu.className='grup-menu-pesan';menu.id='grupMenuPesan';
+  menu.innerHTML=
+    '<button type="button" data-aksi="balas">Balas</button>'+
+    '<button type="button" data-aksi="salin">Salin</button>'+
+    '<button type="button" data-aksi="'+(m.pinned?'unpin':'pin')+'">'+(m.pinned?'Lepas sematan':'Sematkan')+'</button>'+
+    '<button type="button" data-aksi="'+(m.starred?'unstar':'star')+'">'+(m.starred?'Hapus bintang':'Beri bintang')+'</button>'+
+    '<button type="button" data-aksi="forward">Teruskan</button>'+
+    '<button type="button" data-aksi="make_task">Jadikan Tugas</button>'+
+    '<button type="button" data-aksi="delete">Hapus</button>';
+  document.body.appendChild(menu);
+  var r=b.getBoundingClientRect();
+  menu.style.left=Math.min(r.left,window.innerWidth-240)+'px';
+  menu.style.top=Math.min(r.bottom+4,window.innerHeight-330)+'px';
+  menu.addEventListener('click',function(ev){
+    var btn=ev.target.closest('[data-aksi]');if(!btn)return;
+    var aksi=btn.getAttribute('data-aksi');tutupMenuPesan();
+    var isi=String(ambil(m,['text','isi','body'])||'');
+    if(aksi==='balas'){
+      grupBalas={sender:String(ambil(m,['sender','nama','from'])||''),
+        text:isi.slice(0,300)};
+      var box=$('grupBalasPratinjau');box.hidden=false;
+      box.innerHTML='<span><b>'+esc(grupBalas.sender)+'</b><br>'+esc(grupBalas.text)+'</span>'+
+        '<button type="button" id="grupBalasHapus" aria-label="Batal balas">&times;</button>';
+      $('grupBalasHapus').addEventListener('click',function(){
+        grupBalas=null;box.hidden=true;box.innerHTML='';});
+      $('grupTeks').focus();}
+    else if(aksi==='salin'){
+      if(navigator.clipboard)navigator.clipboard.writeText(isi);}
+    else if(aksi==='delete'){
+      if(window.confirm('Hapus pesan ini?'))aksiGrup('delete',m);}
+    else if(aksi==='make_task'){
+      var jenis=window.confirm('Jadikan tugas Pokok? Batal = Ekstra.')?'Pokok':'Ekstra';
+      aksiGrup('make_task',m,jenis);}
+    else aksiGrup(aksi,m);});});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('#grupMenuPesan')&&!e.target.closest('[data-pesan-idx]'))tutupMenuPesan();});
+$('grupHapusSemua').addEventListener('click',function(){
+  if(window.confirm('Hapus semua chat Grup?'))aksiGrup('clear_all',null);});
+$('grupSemat').addEventListener('click',function(){
+  var id=this.getAttribute('data-semat-id');
+  var el=document.querySelector('[data-pesan-id="'+id+'"]');
+  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});
+$('grupCariPesan').addEventListener('input',function(){
+  var q=this.value.trim().toLowerCase();if(!q)return;
+  var pesan=daftar(DATA&&DATA.group);
+  for(var i=pesan.length-1;i>=0;i--){
+    if(String(ambil(pesan[i],['text','isi','body'])||'').toLowerCase().indexOf(q)>-1){
+      var el=document.querySelector('[data-pesan-idx="'+i+'"]');
+      if(el)el.scrollIntoView({block:'center'});break;}}});
 var grupLampiran=null;
 function gambarPratinjauLampiran(){
   var box=$('grupLampiranPratinjau');
@@ -2794,12 +2891,14 @@ $('grupForm').addEventListener('submit',function(e){
   var selesai=function(){tombol.disabled=false;};
   var lampiran=grupLampiran;
   if(CONTOH){DATA.group.messages.push({sender:'Boss',role:'boss',text:teks,
-    attachment:lampiran,status:'antre (contoh)',created_at:new Date().toISOString()});
-    $('grupTeks').value='';grupLampiran=null;$('grupLampiranInput').value='';
+    attachment:lampiran,quoted:grupBalas,status:'antre (contoh)',created_at:new Date().toISOString()});
+    $('grupTeks').value='';grupLampiran=null;grupBalas=null;
+    $('grupBalasPratinjau').hidden=true;$('grupLampiranInput').value='';
     gambarPratinjauLampiran();gambarGrup();selesai();return;}
-  var body={text:teks};if(lampiran)body.attachment=lampiran;
+  var body={text:teks};if(lampiran)body.attachment=lampiran;if(grupBalas)body.quoted=grupBalas;
   api('/api/office/group',{method:'POST',body:body})
-  .then(function(){$('grupTeks').value='';grupLampiran=null;$('grupLampiranInput').value='';
+  .then(function(){$('grupTeks').value='';grupLampiran=null;grupBalas=null;
+    $('grupBalasPratinjau').hidden=true;$('grupLampiranInput').value='';
     gambarPratinjauLampiran();return muat(true);})
   .catch(function(err){var g=$('grupGalat');g.hidden=false;
     g.textContent='Perintah belum terkirim. '+(err.message||'Coba lagi.');})
