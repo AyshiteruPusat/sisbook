@@ -810,7 +810,9 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 #panel-kantor-grup .grup-ruang{flex:1;background:transparent;border:0;border-radius:0;max-height:none;padding:20px 7%}
 #panel-kantor-grup .bubble{background:#fff;box-shadow:0 1px 1px rgba(11,20,26,.13);border-radius:8px;max-width:65%;color:#111b21}
 #panel-kantor-grup .bubble.boss{background:#d9fdd3;color:#111b21}
-#panel-kantor-grup .bubble-nama{color:#e91e63}
+#panel-kantor-grup .bubble-nama{color:#e91e63;display:flex;align-items:center;gap:7px}
+.bubble-pp{width:26px;height:26px;border-radius:50%;background:#00a884;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;overflow:hidden;flex:0 0 26px}
+.bubble-pp img{width:100%;height:100%;object-fit:cover}
 #panel-kantor-grup .bubble-meta{color:#667781;text-align:right}
 .wa-centang{color:#8696a0;font-weight:700}.wa-centang.baca{color:#53bdeb}
 #panel-kantor-grup .grup-kirim{background:#f0f2f5;padding:10px 16px;margin:0;align-items:flex-end}
@@ -2649,10 +2651,16 @@ function gambarGrup(){
     var kutip=m&&m.quoted?'<div class="bubble-kutip"><b>'+esc(m.quoted.sender||'')+'</b>'+
       esc(m.quoted.text||'')+'</div>':'';
     var peranLabel=String(ambil(m,['sender_status','status_label'])||'');
+    var akunPengirim=daftar(DATA&&DATA.accounts).filter(function(a){
+      var u=String(ambil(m,['sender_username','username','handle'])||'').replace(/^@/,'');
+      return (u&&usernameAkun(a).replace(/^@/,'')===u)||
+        namaAkun(a).toLowerCase()===nama.toLowerCase();})[0];
+    var ppPengirim=akunPengirim?avatarHtml(akunPengirim,'bubble-pp'):
+      '<span class="bubble-pp">'+esc(inisial(nama))+'</span>';
     return pisah+'<div class="bubble '+kelas+'" data-pesan-idx="'+idx+'" data-pesan-id="'+esc(m&&m.id||'')+'">'+
       (m&&m.forwarded?'<div class="bubble-diteruskan">&#10148; Diteruskan</div>':'')+
       (nama&&kelas!=='sistem'&&kelas!=='boss'
-        ?'<div class="bubble-nama">'+esc(nama)+
+        ?'<div class="bubble-nama">'+ppPengirim+'<span>'+esc(nama)+'</span>'+
           (peranLabel?'<span class="bubble-peran '+(peranLabel==='Admin'?'wa-peran admin':'wa-peran member')+'">'+
             (peranLabel==='Admin'?'★ Admin':'Member')+'</span>':'')+'</div>':'')+
       kutip+lampHtml+
