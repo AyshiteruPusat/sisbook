@@ -817,7 +817,7 @@ font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 .grup-menu-pesan button:hover{background:#f0f2f5}
 .grup-semat{display:flex;align-items:center;gap:10px;background:#fff;padding:8px 16px;border-bottom:1px solid #e9edef;font-size:13.5px;color:#111b21;cursor:pointer}
 .grup-semat .isi{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grup-alat-atas{display:flex;gap:8px;align-items:center;background:#f0f2f5;padding:6px 12px}
+.grup-alat-atas{display:flex;gap:8px;align-items:center;justify-content:flex-end;background:#f0f2f5;padding:6px 12px}
 .grup-alat-atas input{flex:1;border:0;background:#fff;border-radius:10px;padding:8px 12px;font:inherit}
 .grup-alat-atas button{border:0;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer;color:#54656f}
 .grup-mengetik{padding:4px 16px;background:#efeae2;color:#008069;font-size:13.5px;font-style:italic}
@@ -1128,7 +1128,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
 </div>
 </aside>
 <div class="wa-chat">
-<div class="grup-alat-atas"><input id="grupCariPesan" type="search" placeholder="Cari pesan" aria-label="Cari pesan"><button type="button" id="grupHapusSemua" title="Hapus semua chat">Hapus semua chat</button></div>
+<div class="grup-alat-atas"><input id="grupCariPesan" type="search" placeholder="Cari pesan" aria-label="Cari pesan" hidden><button type="button" id="grupCariTombol" title="Cari pesan" aria-label="Cari pesan">&#128269;</button><button type="button" id="grupTitikTiga" title="Menu grup" aria-label="Menu grup">&#8942;</button></div>
 <div class="grup-semat" id="grupSemat" hidden></div>
 <div class="galat-kantor" id="grupGalat" hidden></div>
 <div class="grup-ruang" id="grupRuang"><div class="kosong-jujur">Memuat grup…</div></div>
@@ -1717,13 +1717,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
    var aktif=MEMBER.length;
    var garapan=MEMBER.reduce(function(n,d){return n+((d.garapan||[]).length);},0);
    var blokir=MEMBER.reduce(function(n,d){return n+semuaBlokir(d).length;},0);
-   ringkas.innerHTML=
-     '<article class="nada-navy"><span>AKUN TERCATAT</span><b>'+MEMBER.length+
-     '</b><small>'+aktif+' aktif</small></article>'+
-     '<article class="nada-emas"><span>GARAPAN DILAPORKAN</span><b>'+garapan+
-     '</b><small>per akun dan per garapan</small></article>'+
-     '<article class="nada-merah"><span>SOSMED DIBLOKIR</span><b>'+blokir+
-     '</b><small>status apa adanya</small></article>';
+   ringkas.innerHTML='';ringkas.style.display='none';
    isiPilihan();
    if(pertamaKali){pertamaKali=false;
      var par=new URLSearchParams(location.search);
@@ -1737,13 +1731,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
        return n+((d.tugas_admin||[]).length);},0);
      var blokirAdmin=ADMIN.reduce(function(n,d){
        return n+semuaBlokir(d).length;},0);
-     taRingkas.innerHTML=
-       '<article class="nada-navy"><span>ADMIN TERCATAT</span><b>'+ADMIN.length+
-       '</b><small>'+ADMIN.length+' aktif</small></article>'+
-       '<article class="nada-emas"><span>TUGAS ADMIN</span><b>'+tugasAdmin+
-       '</b><small>riset dan tugas admin</small></article>'+
-       '<article class="nada-merah"><span>SOSMED DIBLOKIR</span><b>'+blokirAdmin+
-       '</b><small>status apa adanya</small></article>';
+     taRingkas.innerHTML='';taRingkas.style.display='none';
    }
    gambarDaftarAdmin();
    var drops=[];
@@ -2824,8 +2812,21 @@ $('grupRuang').addEventListener('click',function(e){
     else aksiGrup(aksi,m);});});
 document.addEventListener('click',function(e){
   if(!e.target.closest('#grupMenuPesan')&&!e.target.closest('[data-pesan-idx]'))tutupMenuPesan();});
-$('grupHapusSemua').addEventListener('click',function(){
-  if(window.confirm('Hapus semua chat Grup?'))aksiGrup('clear_all',null);});
+$('grupCariTombol').addEventListener('click',function(){
+  var inp=$('grupCariPesan');inp.hidden=!inp.hidden;if(!inp.hidden)inp.focus();});
+$('grupTitikTiga').addEventListener('click',function(){
+  tutupMenuPesan();
+  var menu=document.createElement('div');
+  menu.className='grup-menu-pesan';menu.id='grupMenuPesan';
+  menu.innerHTML='<button type="button" data-menu-grup="hapus-semua">Hapus semua chat</button>';
+  document.body.appendChild(menu);
+  var r=this.getBoundingClientRect();
+  menu.style.left=Math.min(r.left,window.innerWidth-240)+'px';
+  menu.style.top=(r.bottom+4)+'px';
+  menu.addEventListener('click',function(ev){
+    if(!ev.target.closest('[data-menu-grup]'))return;
+    tutupMenuPesan();
+    if(window.confirm('Hapus semua chat Grup?'))aksiGrup('clear_all',null);});});
 $('grupSemat').addEventListener('click',function(){
   var id=this.getAttribute('data-semat-id');
   var el=document.querySelector('[data-pesan-id="'+id+'"]');
