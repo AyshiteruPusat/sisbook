@@ -653,7 +653,8 @@ padding:26px 22px;color:var(--redup);text-align:center}
 .galat-kantor{background:#fdecea;border:1px solid #f2b8b5;color:#8a1f1a;border-radius:12px;
 padding:12px 16px;margin:0 0 16px;font-weight:600}
 /* Kartu Multi Muse */
-.mm-daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;align-items:start}
+.mm-daftar{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.mm-daftar{grid-template-columns:1fr}}
 .mm-kartu{display:flex;flex-direction:column;background:#fff;
 border:1.5px solid #d8cdb2;border-radius:18px;padding:16px}
 .mm-kiri{text-align:center;border-bottom:1px solid #e3dcc8;padding-bottom:12px;
@@ -2125,6 +2126,13 @@ function gambarMulti(){
   $('mmJumlah').textContent=semua.length+' Muse Account';
   var tampil=semua.filter(function(a){return !q||
     (namaAkun(a)+' '+usernameAkun(a)+' '+peranAkun(a)).toLowerCase().indexOf(q)>-1;});
+  /* Admin selalu paling atas, Member paling bawah; karyawan baru
+     otomatis masuk urutan sesuai perannya, urutan lama dipertahankan. */
+  tampil=tampil.map(function(a,i){return {a:a,i:i};})
+    .sort(function(x,y){
+      var px=peranAkun(x.a)==='Admin'?0:1,py=peranAkun(y.a)==='Admin'?0:1;
+      return px!==py?px-py:x.i-y.i;})
+    .map(function(x){return x.a;});
   $('mmDaftar').innerHTML=!semua.length
     ?'<div class="kosong-jujur"><b>Belum ada karyawan.</b><br>Klik + Tambah Karyawan, lalu selesaikan login di aplikasi HP.</div>'
     :(!tampil.length?'<div class="kosong-jujur">Tidak ada karyawan yang cocok dengan pencarian ini.</div>'
