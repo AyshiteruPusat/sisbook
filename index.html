@@ -668,6 +668,8 @@ color:var(--navy);background:#fffdf6;overflow:hidden;flex:0 0 auto}
 word-break:break-all}
 .mm-status{display:flex;gap:16px;margin:4px 0 0;text-align:left;width:100%;font-weight:700}
 .mm-status .ok{color:#12805c}.mm-status .putus{color:#d92d20}
+.mm-detail{grid-column:1/-1;margin-top:16px;border-top:1px solid #e3e8f2;padding-top:6px}
+.mm-detail h3{margin:8px 0 2px;color:var(--navy);font-size:15px}
 .mm-kanan{padding-left:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .saldo{border-radius:14px;padding:14px 20px 16px}
 .saldo-mingguan{background:#eceafd}
@@ -2122,7 +2124,8 @@ function kartuHtml(a){
     '<button type="button" class="btn" data-mm="edit" data-id="'+esc(id)+'">Edit</button>'+
     '<button type="button" class="btn" data-mm="more" data-id="'+esc(id)+'">More...</button>'+
     '<button type="button" class="btn btn-hapus" data-mm="hapus" data-id="'+esc(id)+'">Hapus</button>'+
-    '</div></div></article>';}
+    '</div></div><section class="mm-detail"><h3>Detail Karyawan</h3>'+
+    detailIsi(a)+'</section></article>';}
 function akunDariId(id){return daftar(DATA&&DATA.accounts).filter(function(a){
   return idAkun(a)===String(id);})[0]||null;}
 function gambarMulti(){
@@ -2262,7 +2265,7 @@ function linkTerhubungHtml(bio,sinkron){
     '</span><b>'+(cap?'Sinkron terakhir '+
       tanggalWib(cap):'Sinkron terakhir belum tercatat')+
     '</b></div>'+isi;}
-function detailAkun(a){
+function detailIsi(a){
   var bio=a.biodata&&typeof a.biodata==='object'?a.biodata:null;
   var isi='<div class="baris-fakta"><span>Peran</span><b>'+peranAkun(a)+'</b></div>'+
    '<div class="baris-fakta"><span>Username</span><b>'+esc(usernameAkun(a)||'Belum tercatat')+'</b></div>'+
@@ -2281,7 +2284,9 @@ function detailAkun(a){
         'photo','foto','avatar','avatar_url','photo_url','weekly_percent',
         'extra_percent','extra_remaining','weekly_reset'].indexOf(k)<0)sisa[k]=a[k];});
     isi+=faktaHtml(sisa);}
-  bukaModal(namaAkun(a),'Biodata dan status karyawan',isi,[{label:'Tutup',kelas:'btn-utama'}]);}
+  return isi;}
+function detailAkun(a){
+  bukaModal(namaAkun(a),'Biodata dan status karyawan',detailIsi(a),[{label:'Tutup',kelas:'btn-utama'}]);}
 function hapusAkun(a){
   bukaModal('Hapus karyawan?',
    namaAkun(a)+' dihapus dari daftar kantor lisensi ini. Akun, tugas, dan laporannya ikut terhapus bersih.',
