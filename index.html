@@ -654,7 +654,7 @@ padding:26px 22px;color:var(--redup);text-align:center}
 padding:12px 16px;margin:0 0 16px;font-weight:600}
 /* Kartu Multi Muse */
 .mm-daftar{display:grid;gap:18px}
-.mm-kartu{cursor:pointer;display:grid;grid-template-columns:300px 1fr;gap:0;background:#fff;
+.mm-kartu{display:grid;grid-template-columns:300px 1fr;gap:0;background:#fff;
 border:1.5px solid #d8cdb2;border-radius:20px;padding:20px 24px}
 .mm-kiri{text-align:center;border-right:1px solid #e3dcc8;padding-right:24px;
 display:flex;flex-direction:column;align-items:center}
@@ -668,8 +668,6 @@ color:var(--navy);background:#fffdf6;overflow:hidden;flex:0 0 auto}
 word-break:break-all}
 .mm-status{display:flex;gap:16px;margin:4px 0 0;text-align:left;width:100%;font-weight:700}
 .mm-status .ok{color:#12805c}.mm-status .putus{color:#d92d20}
-.mm-detail{grid-column:1/-1;margin-top:16px;border-top:1px solid #e3e8f2;padding-top:6px}
-.mm-detail h3{margin:8px 0 2px;color:var(--navy);font-size:15px}
 .mm-kanan{padding-left:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .saldo{border-radius:14px;padding:14px 20px 16px}
 .saldo-mingguan{background:#eceafd}
@@ -806,7 +804,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
 <p class="merek">SIS<span>BOOK</span></p>
 <p class="diperbarui" id="dataDiperbarui">Data diperbarui: memuat…</p>
-<div class="menu"><div class="kelompok" data-kelompok="kantor"><button type="button" class="kelompok-judul" aria-expanded="true"><span>KANTOR</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="kantor-multi" data-target="kantor-multi" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14"/></svg><span>Multi Muse</span></button><button type="button" class="grup-tombol" data-grup="kantor-grup" data-target="kantor-grup" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Grup</span></button><button type="button" class="grup-tombol" data-grup="kantor-tugas" data-target="kantor-tugas" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="m8.5 12 2.5 2.5L15.5 10"/></svg><span>Tugas</span></button><button type="button" class="grup-tombol" data-grup="kantor-laporan" data-target="kantor-laporan" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-8"/></svg><span>Laporan</span></button><button type="button" class="grup-tombol" data-grup="kantor-jaringan" data-target="kantor-jaringan" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg><span>Jaringan Kantor</span></button><button type="button" class="grup-tombol" data-grup="kantor-sistem" data-target="kantor-sistem" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Sistem</span></button></div></div><div class="kelompok" data-kelompok="laporan"><button type="button" class="kelompok-judul" aria-expanded="true"><span>LAPORAN</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="teamadmin" data-target="team-admin" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.4-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><span>Team Admin</span></button><button type="button" class="grup-tombol" data-grup="laporan" data-target="laporan-semua" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Member</span></button><!--KENDALA:tombol--><button type="button" class="grup-tombol" data-grup="kendala" data-target="kendala" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4.5M12 17.3v.2"/></svg><span>Kendala (9)</span></button><!--/KENDALA:tombol--><button type="button" class="grup-tombol" data-grup="airdrop" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M4 21h16"/></svg><span>Airdrop</span><span class="panah">&#9656;</span></button></div></div><div class="kelompok" data-kelompok="garapan"><button type="button" class="kelompok-judul" aria-expanded="true"><span>GARAPAN</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="trading" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg><span>Trading</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="sosial" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.1.2 3.5 1.6 4 4.4"/></svg><span>Sosial Media</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="skill" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Katalog Skill</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="garapan" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 13h16"/></svg><span>Garapan Lain</span><span class="panah">&#9656;</span></button></div></div></div>
+<div class="menu"><div class="kelompok" data-kelompok="kantor"><button type="button" class="kelompok-judul" aria-expanded="true"><span>KANTOR</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="kantor-multi" data-target="kantor-multi" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v14"/></svg><span>Multi Muse</span></button><button type="button" class="grup-tombol" data-grup="kantor-karyawan" data-target="kantor-karyawan" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.1.2 3.5 1.6 4 4.4"/></svg><span>Karyawan</span></button><button type="button" class="grup-tombol" data-grup="kantor-grup" data-target="kantor-grup" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Grup</span></button><button type="button" class="grup-tombol" data-grup="kantor-tugas" data-target="kantor-tugas" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="m8.5 12 2.5 2.5L15.5 10"/></svg><span>Tugas</span></button><button type="button" class="grup-tombol" data-grup="kantor-laporan" data-target="kantor-laporan" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-8"/></svg><span>Laporan</span></button><button type="button" class="grup-tombol" data-grup="kantor-jaringan" data-target="kantor-jaringan" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg><span>Jaringan Kantor</span></button><button type="button" class="grup-tombol" data-grup="kantor-sistem" data-target="kantor-sistem" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>Sistem</span></button></div></div><div class="kelompok" data-kelompok="laporan"><button type="button" class="kelompok-judul" aria-expanded="true"><span>LAPORAN</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="teamadmin" data-target="team-admin" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.4-5.4 7-5.4s6.2 1.8 7 5.4"/></svg><span>Team Admin</span></button><button type="button" class="grup-tombol" data-grup="laporan" data-target="laporan-semua" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Member</span></button><!--KENDALA:tombol--><button type="button" class="grup-tombol" data-grup="kendala" data-target="kendala" data-langsung="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4.5M12 17.3v.2"/></svg><span>Kendala (9)</span></button><!--/KENDALA:tombol--><button type="button" class="grup-tombol" data-grup="airdrop" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 11l5 5 5-5M4 21h16"/></svg><span>Airdrop</span><span class="panah">&#9656;</span></button></div></div><div class="kelompok" data-kelompok="garapan"><button type="button" class="kelompok-judul" aria-expanded="true"><span>GARAPAN</span><span class="lipat" aria-hidden="true">&#9662;</span></button><div class="kelompok-isi"><button type="button" class="grup-tombol" data-grup="trading" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg><span>Trading</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="sosial" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.1.2 3.5 1.6 4 4.4"/></svg><span>Sosial Media</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="skill" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Katalog Skill</span><span class="panah">&#9656;</span></button><button type="button" class="grup-tombol" data-grup="garapan" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2M4 13h16"/></svg><span>Garapan Lain</span><span class="panah">&#9656;</span></button></div></div></div>
 <button type="button" class="keluar-lisensi" id="keluarSisbook" title="Keluar dari lisensi ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Keluar</span></button>
 </nav>
 <div class="tabir" id="tabirMenu" hidden></div>
@@ -940,13 +938,20 @@ stroke-linecap="round" stroke-linejoin="round"/>
 
 </div><section class="panel-isi kantor" id="panel-kantor-multi" hidden>
 <div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
-<div class="kantor-kepala"><div><h2>Multi Muse &amp; Karyawan</h2><p class="kantor-sub" id="mmJumlah">Memuat…</p></div>
+<div class="kantor-kepala"><div><h2>Multi Muse</h2><p class="kantor-sub" id="mmJumlah">Memuat…</p></div>
 <div class="kantor-alat"><input class="kantor-cari" id="mmCari" type="search" placeholder="Search" aria-label="Cari karyawan">
-<select class="kantor-saring" id="mmSaring" aria-label="Saring karyawan"><option value="">Semua</option><option value="Admin">Admin</option><option value="Member">Member</option><option value="putus">Koneksi putus</option></select>
 <button type="button" class="btn btn-emas" id="mmTambah">+ Tambah Karyawan</button></div></div>
 <div class="galat-kantor" id="mmGalat" hidden></div>
 <div class="mm-daftar" id="mmDaftar"><div class="kosong-jujur">Memuat karyawan…</div></div>
 <div class="pending-box" id="mmPending" hidden></div>
+</section>
+<section class="panel-isi kantor" id="panel-kantor-karyawan" hidden>
+<div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
+<div class="kantor-kepala"><div><h2>Karyawan</h2><p class="kantor-sub" id="kyJumlah">Memuat…</p></div>
+<div class="kantor-alat"><input class="kantor-cari" id="kyCari" type="search" placeholder="Cari nama atau username" aria-label="Cari karyawan">
+<select class="kantor-saring" id="kySaring" aria-label="Saring karyawan"><option value="">Semua</option><option value="Admin">Admin</option><option value="Member">Member</option><option value="putus">Koneksi putus</option></select></div></div>
+<div class="kt-bungkus"><table class="kt-tabel"><thead><tr><th>Karyawan</th><th>Peran</th><th>Muse</th><th>Cookie</th><th>Saldo Mingguan</th><th>Mulai kerja</th><th aria-label="Detail"></th></tr></thead>
+<tbody id="kyDaftar"><tr><td colspan="7" class="kosong-jujur">Memuat karyawan…</td></tr></tbody></table></div>
 </section>
 <section class="panel-isi kantor" id="panel-kantor-grup" hidden>
 <div class="contoh-banner" data-contoh hidden>Data contoh untuk melihat tampilan. Bukan data asli.</div>
@@ -2112,7 +2117,7 @@ function saldoHtml(a){
   return mingguan+ekstra;}
 function kartuHtml(a){
   var id=idAkun(a);
-  return '<article class="mm-kartu" data-kartu="'+esc(id)+'" title="Klik untuk detail karyawan"><div class="mm-kiri">'+avatarHtml(a,'mm-foto')+
+  return '<article class="mm-kartu"><div class="mm-kiri">'+avatarHtml(a,'mm-foto')+
     '<div class="mm-peran">'+peranAkun(a)+'</div>'+
     '<p class="mm-nama">'+esc(namaAkun(a))+'</p>'+
     '<p class="mm-user">'+esc(usernameAkun(a)||'Username belum tercatat')+'</p>'+
@@ -2124,18 +2129,14 @@ function kartuHtml(a){
     '<button type="button" class="btn" data-mm="edit" data-id="'+esc(id)+'">Edit</button>'+
     '<button type="button" class="btn" data-mm="more" data-id="'+esc(id)+'">More...</button>'+
     '<button type="button" class="btn btn-hapus" data-mm="hapus" data-id="'+esc(id)+'">Hapus</button>'+
-    '</div></div><section class="mm-detail"><h3>Detail Karyawan</h3>'+
-    detailIsi(a)+'</section></article>';}
+    '</div></div></article>';}
 function akunDariId(id){return daftar(DATA&&DATA.accounts).filter(function(a){
   return idAkun(a)===String(id);})[0]||null;}
 function gambarMulti(){
-  var semua=daftar(DATA&&DATA.accounts),q=($('mmCari').value||'').trim().toLowerCase(),saring=$('mmSaring')?$('mmSaring').value:'';
+  var semua=daftar(DATA&&DATA.accounts),q=($('mmCari').value||'').trim().toLowerCase();
   $('mmJumlah').textContent=semua.length+' Muse Account';
-  var tampil=semua.filter(function(a){
-    if(saring==='Admin'&&peranAkun(a)!=='Admin')return false;
-    if(saring==='Member'&&peranAkun(a)!=='Member')return false;
-    if(saring==='putus'&&terhubung(a,'muse')&&terhubung(a,'cookie'))return false;
-    return !q||(namaAkun(a)+' '+usernameAkun(a)+' '+peranAkun(a)).toLowerCase().indexOf(q)>-1;});
+  var tampil=semua.filter(function(a){return !q||
+    (namaAkun(a)+' '+usernameAkun(a)+' '+peranAkun(a)).toLowerCase().indexOf(q)>-1;});
   $('mmDaftar').innerHTML=!semua.length
     ?'<div class="kosong-jujur"><b>Belum ada karyawan.</b><br>Klik + Tambah Karyawan, lalu selesaikan login di aplikasi HP.</div>'
     :(!tampil.length?'<div class="kosong-jujur">Tidak ada karyawan yang cocok dengan pencarian ini.</div>'
@@ -2265,16 +2266,13 @@ function linkTerhubungHtml(bio,sinkron){
     '</span><b>'+(cap?'Sinkron terakhir '+
       tanggalWib(cap):'Sinkron terakhir belum tercatat')+
     '</b></div>'+isi;}
-function detailIsi(a){
+function detailAkun(a){
   var bio=a.biodata&&typeof a.biodata==='object'?a.biodata:null;
   var isi='<div class="baris-fakta"><span>Peran</span><b>'+peranAkun(a)+'</b></div>'+
    '<div class="baris-fakta"><span>Username</span><b>'+esc(usernameAkun(a)||'Belum tercatat')+'</b></div>'+
    (ambil(a,['email'])?'<div class="baris-fakta"><span>Email</span><b>'+esc(a.email)+'</b></div>':'')+
    '<div class="baris-fakta"><span>Muse</span><b>'+(terhubung(a,'muse')?'Terhubung':'Putus / belum tercatat')+'</b></div>'+
    '<div class="baris-fakta"><span>Cookie</span><b>'+(terhubung(a,'cookie')?'Terhubung':'Putus / belum tercatat')+'</b></div>'+
-   '<div class="baris-fakta"><span>Status kerja</span><b>'+
-   esc(ambil(a,['employment_status','status_kerja','tetap_magang','work_status'])||
-   (bio&&ambil(bio,['employmentStatus','statusKerja','tetapMagang']))||'Belum tercatat')+'</b></div>'+
    '<div class="baris-fakta"><span>Mulai kerja</span><b>'+
    tanggalWib(ambil(a,['joined_at','mulai_kerja','created_at','started_at']))+'</b></div>'+
    (bio?faktaHtml(bio):'')+
@@ -2284,9 +2282,7 @@ function detailIsi(a){
         'photo','foto','avatar','avatar_url','photo_url','weekly_percent',
         'extra_percent','extra_remaining','weekly_reset'].indexOf(k)<0)sisa[k]=a[k];});
     isi+=faktaHtml(sisa);}
-  return isi;}
-function detailAkun(a){
-  bukaModal(namaAkun(a),'Biodata dan status karyawan',detailIsi(a),[{label:'Tutup',kelas:'btn-utama'}]);}
+  bukaModal(namaAkun(a),'Biodata dan status karyawan',isi,[{label:'Tutup',kelas:'btn-utama'}]);}
 function hapusAkun(a){
   bukaModal('Hapus karyawan?',
    namaAkun(a)+' dihapus dari daftar kantor lisensi ini. Akun, tugas, dan laporannya ikut terhapus bersih.',
@@ -2297,16 +2293,44 @@ function hapusAkun(a){
      .then(function(){tutupModal();return muat();})
      .catch(function(e){b.disabled=false;galatModal(e.message);});}}]);}
 $('mmCari').addEventListener('input',gambarMulti);
-$('mmSaring').addEventListener('change',gambarMulti);
 $('mmTambah').addEventListener('click',formTambah);
 $('mmDaftar').addEventListener('click',function(e){
-  var b=e.target.closest('[data-mm]');
-  if(!b){var k=e.target.closest('[data-kartu]');
-    if(k){var ak=akunDariId(k.getAttribute('data-kartu'));if(ak)detailAkun(ak);}return;}
+  var b=e.target.closest('[data-mm]');if(!b)return;
   var a=akunDariId(b.getAttribute('data-id'));if(!a)return;
   var aksi=b.getAttribute('data-mm');
   if(aksi==='buka')bukaAkun(a);else if(aksi==='edit')formEdit(a);
   else if(aksi==='more')detailAkun(a);else if(aksi==='hapus')hapusAkun(a);});
+
+/* ---------- Karyawan ---------- */
+function gambarKaryawan(){
+  var semua=daftar(DATA&&DATA.accounts),q=($('kyCari').value||'').trim().toLowerCase(),
+      s=$('kySaring').value;
+  var tampil=semua.filter(function(a){
+    if(s==='Admin'&&peranAkun(a)!=='Admin')return false;
+    if(s==='Member'&&peranAkun(a)!=='Member')return false;
+    if(s==='putus'&&terhubung(a,'muse')&&terhubung(a,'cookie'))return false;
+    return !q||(namaAkun(a)+' '+usernameAkun(a)).toLowerCase().indexOf(q)>-1;});
+  $('kyJumlah').textContent='Menampilkan '+tampil.length+' dari '+semua.length+' karyawan';
+  $('kyDaftar').innerHTML=!semua.length
+   ?'<tr><td colspan="7"><div class="kosong-jujur"><b>Belum ada karyawan.</b></div></td></tr>'
+   :(!tampil.length?'<tr><td colspan="7"><div class="kosong-jujur">Tidak ada yang cocok.</div></td></tr>'
+   :tampil.map(function(a){var mp=angka(ambil(a,['weekly_percent','saldo_mingguan_persen']));
+     return '<tr data-ky="'+esc(idAkun(a))+'" tabindex="0"><td><div class="kt-orang">'+
+      avatarHtml(a,'kt-ava')+'<span><span class="kt-nama">'+esc(namaAkun(a))+
+      '</span><br><span class="kt-user">'+esc(usernameAkun(a)||'Username belum tercatat')+
+      '</span></span></div></td><td><span class="pill">'+peranAkun(a)+'</span></td>'+
+      '<td>'+statusKoneksi(a,'muse','Muse')+'</td><td>'+statusKoneksi(a,'cookie','Cookie')+
+      '</td><td>'+(mp===null?'Belum tercatat':persen(mp))+'</td><td>'+
+      tanggalWib(ambil(a,['joined_at','mulai_kerja','created_at']),'Belum tercatat')+
+      '</td><td aria-hidden="true">&#8250;</td></tr>';}).join(''));}
+$('kyCari').addEventListener('input',gambarKaryawan);
+$('kySaring').addEventListener('change',gambarKaryawan);
+$('kyDaftar').addEventListener('click',function(e){
+  var tr=e.target.closest('[data-ky]');if(!tr)return;
+  var a=akunDariId(tr.getAttribute('data-ky'));if(a)detailAkun(a);});
+$('kyDaftar').addEventListener('keydown',function(e){
+  if(e.key!=='Enter')return;var tr=e.target.closest('[data-ky]');if(!tr)return;
+  var a=akunDariId(tr.getAttribute('data-ky'));if(a)detailAkun(a);});
 
 /* ---------- Grup ---------- */
 function gambarGrup(){
@@ -2533,7 +2557,7 @@ window.addEventListener('hashchange',function(){
 /* ---------- gambar semua + mulai ---------- */
 function gambarSemua(){
   document.querySelectorAll('[data-contoh]').forEach(function(el){el.hidden=!CONTOH;});
-  gambarMulti();gambarGrup();gambarTugas();
+  gambarMulti();gambarKaryawan();gambarGrup();gambarTugas();
   gambarLaporanKantor();gambarJaringan();gambarSistem();}
 if(CONTOH){
   /* Contoh lokal: lewati gerbang lisensi, tampilkan Multi Muse. */
