@@ -1623,10 +1623,51 @@ stroke-linecap="round" stroke-linejoin="round"/>
    if(s==='aktif')return 'aktif';
    return 'lain';
  }
- function semuaKendala(d){
-   var n=(d.kendala||[]).length;
-   (d.garapan||[]).forEach(function(g){n+=(g.kendala||[]).length;});
-   return n;
+ /* Satu sumber kendala untuk status dan detail klik: kendala akun
+    DAN kendala tiap garapan. Dulu status menghitung keduanya tapi
+    detail klik hanya membaca kendala akun, jadi status bilang ada
+    kendala sedangkan detailnya kosong. Isi kosong/"tidak ada" dan
+    yang sudah selesai tidak dihitung kendala. */
+ function teksKendala(x){
+   if(x==null)return '';
+   if(typeof x==='string')return x.trim();
+   var isi=x.isi||x.ringkasan||x.keterangan||x.catatan||x.deskripsi||
+     x.judul||x.nama||'';
+   return String(isi).trim();
+ }
+ function kendalaNyata(x){
+   var isi=teksKendala(x);
+   if(!isi||isi==='-'||isi==='—')return false;
+   if(/^(tidak ada|belum ada|tidak ada kendala|aman|nihil)\b/i.test(isi))
+     return false;
+   var st=typeof x==='object'?String(x.status||'').toLowerCase():'';
+   if(/selesai|resolved|done|completed|beres/.test(st))return false;
+   return true;
+ }
+ function daftarKendala(d){
+   var hasil=[],terlihat={};
+   function tambah(items,sumber){
+     (Array.isArray(items)?items:[]).forEach(function(x){
+       if(!kendalaNyata(x))return;
+       var isi=teksKendala(x),kunci=(sumber+'|'+isi).toLowerCase();
+       if(terlihat[kunci])return;terlihat[kunci]=1;
+       hasil.push({isi:isi,sumber:sumber,
+         tanggal:(typeof x==='object'&&x.tanggal)||'',
+         status:(typeof x==='object'&&x.status)||''});});}
+   tambah(d.kendala,'Akun');
+   (d.garapan||[]).forEach(function(g){
+     tambah(g.kendala,g.nama||g.kategori||'Garapan');});
+   return hasil;
+ }
+ function semuaKendala(d){return daftarKendala(d).length;}
+ function kendalaDetailHtml(d){
+   var daftar=daftarKendala(d);
+   if(!daftar.length)
+     return '<p class="lap-kosong">Tidak ada kendala tercatat.</p>';
+   return '<ul class="lap-daftar">'+daftar.map(function(k){
+     return '<li><b>'+teks(k.sumber,'Akun')+'</b> — '+teks(k.isi)+
+       (k.tanggal?' <span class="lap-user">'+tanggalWib(k.tanggal)+
+        '</span>':'')+'</li>';}).join('')+'</ul>';
  }
  function semuaBlokir(d){
    var hasil=[],terlihat={};
@@ -1702,7 +1743,9 @@ stroke-linecap="round" stroke-linejoin="round"/>
      '<div class="lap-periode"><div><b>Harian</b>'+daftarHtml(g.harian)+'</div>'+
      '<div><b>Mingguan</b>'+daftarHtml(g.mingguan)+'</div>'+
      '<div><b>Bulanan</b>'+daftarHtml(g.bulanan)+'</div></div>'+
-     '<p><b>Kendala</b></p>'+daftarHtml(g.kendala)+
+     '<p><b>Kendala</b></p>'+((g.kendala||[]).filter(kendalaNyata).length?
+       daftarHtml((g.kendala||[]).filter(kendalaNyata)):
+       '<p class="lap-kosong">Tidak ada kendala tercatat.</p>')+
      '<p><b>Sosmed diblokir</b></p>'+blokirHtml(g.sosmed_diblokir)+'</div>';
  }
 
@@ -1783,7 +1826,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
      html+=(daftarGarapan.length?daftarGarapan.map(garapanHtml).join(''):
        '<p class="lap-kosong">Belum ada garapan yang dilaporkan.</p>');}
    if(!bagian||bagian==='kendala')
-     html+='<div class="blok"><h2>Kendala Akun</h2>'+daftarHtml(d.kendala)+'</div>';
+     html+='<div class="blok"><h2>Kendala</h2>'+kendalaDetailHtml(d)+'</div>';
    if(!bagian||bagian==='blokir')
      html+='<div class="blok"><h2>Sosmed Diblokir</h2>'+blokirHtml(semuaBlokir(d))+'</div>';
    if((!bagian||bagian==='tugas')&&a.peran==='Admin'){
@@ -1904,11 +1947,8 @@ stroke-linecap="round" stroke-linejoin="round"/>
     if(tgl&&jam)return 'Terakhir aktif '+tgl+', '+jam+' WIB';
     return 'Terakhir aktif '+(tgl||jam||String(v));}
   function kendalaPertama(d){
-    var k=(d.kendala||[])[0];
-    if(!k)(d.garapan||[]).forEach(function(g){
-      if(!k)k=(g.kendala||[])[0];});
-    if(!k)return '';
-    return typeof k==='string'?k:(k.isi||k.keterangan||k.judul||'Ada kendala');}
+    var k=daftarKendala(d)[0];
+    return k?k.isi:'';}
   function akunKerja(d,g){
     if(g&&(g.akun_kerja||g.akun))return {label:g.akun_kerja||g.akun,
       status:g.status_akun||g.status||''};
