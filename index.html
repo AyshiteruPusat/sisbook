@@ -800,7 +800,8 @@ align-self:flex-start}
 font:inherit;resize:vertical;min-height:52px;background:#fff;color:var(--teks)}
 .grup-catatan{color:var(--redup);font-size:13.5px;margin:8px 0 0}
 .grup-kirim{position:relative}
-.grup-tag{position:absolute;left:0;bottom:calc(100% + 8px);z-index:30;background:#fff;border:1.5px solid #c9d2e0;border-radius:14px;box-shadow:0 12px 32px rgba(15,30,61,.18);padding:6px;min-width:260px;max-width:min(420px,92vw)}
+.grup-tag{position:absolute;left:0;bottom:calc(100% + 8px);z-index:30;background:#fff;border:1.5px solid #c9d2e0;border-radius:14px;box-shadow:0 12px 32px rgba(15,30,61,.18);padding:6px;min-width:260px;max-width:min(420px,92vw);max-height:320px;overflow-y:auto}
+.grup-tag .tag-ket{color:var(--redup);font-size:13px}
 .grup-tag button{display:flex;justify-content:space-between;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;color:var(--teks)}
 .grup-tag button:hover,.grup-tag button.aktif{background:#eef1f9}
 .grup-tag .tag-user{color:#4636c9;font-weight:800}
@@ -2543,7 +2544,14 @@ function dataContoh(){return {
     saldo:[{kind:'mingguan',label:'Saldo Mingguan',percent:12,
       sub:'Reset 31 Des'},{kind:'ekstra',label:'Saldo Ekstra',
       percent:null,sub:''}],
-    joined_at:'2026-12-29T11:00:00+07:00'}],
+    joined_at:'2026-12-29T11:00:00+07:00'},
+   {id:'contoh-maya',name:'Maya Lestari',username:'maya.lestari',
+    member_status:'Admin',is_owner:false,
+    connected:{muse:true,cookie:true},
+    saldo:[{kind:'mingguan',label:'Saldo Mingguan',percent:20,
+      sub:'Reset 2 Jan'},{kind:'ekstra',label:'Saldo Ekstra',
+      percent:10,sub:'Sisa 900.000.000 token'}],
+    joined_at:'2027-01-01T23:00:00+07:00'}],
   tasks:[
    {id:'t1',title:'Riset referensi trading harian',account_name:'Bernard Wijaya',
     status:'Dikerjakan',created_at:'2026-12-31T08:35:00+07:00',
@@ -3081,11 +3089,25 @@ function perbaruiTagGrup(){
   if(!m){tutupTagGrup();return;}
   grupTagMulai=pos-m[2].length-1;
   var q=m[2].toLowerCase();
-  var cocok=daftar(DATA&&DATA.accounts).filter(function(a){
-    return !q||(namaAkun(a)+' '+usernameAkun(a)).toLowerCase().indexOf(q)>-1;});
+  var semuaAkun=daftar(DATA&&DATA.accounts);
+  /* Pilihan grup persis aplikasi: @all semua karyawan, @member
+     semua Member, @admin semua Admin. Pemilik bukan penerima. */
+  var karyawan=semuaAkun.filter(function(a){return !a.is_owner;});
+  var grupTagPilihan=[
+    {kunci:'all',ket:'Semua karyawan tanpa terkecuali',jumlah:karyawan.length},
+    {kunci:'member',ket:'Semua Member',jumlah:karyawan.filter(function(a){
+      return peranAkun(a)==='Member';}).length},
+    {kunci:'admin',ket:'Semua Admin',jumlah:karyawan.filter(function(a){
+      return peranAkun(a)==='Admin';}).length}
+  ].filter(function(g){return g.kunci.indexOf(q)===0;});
+  var cocok=semuaAkun.filter(function(a){
+    return usernameAkun(a)&&(!q||(namaAkun(a)+' '+usernameAkun(a)).toLowerCase().indexOf(q)>-1);});
   var box=$('grupTag');
-  if(!cocok.length){box.innerHTML='<button type="button" disabled>Tidak ada karyawan yang cocok</button>';}
-  else box.innerHTML=cocok.map(function(a){
+  if(!grupTagPilihan.length&&!cocok.length){box.innerHTML='<button type="button" disabled>Tidak ada karyawan yang cocok</button>';}
+  else box.innerHTML=grupTagPilihan.map(function(g){
+    return '<button type="button" data-tag="'+g.kunci+'"'+(g.jumlah?'':' disabled')+'><span><b class="tag-user">@'+
+      g.kunci+'</b><br><span class="tag-ket">'+esc(g.ket)+'</span></span><span class="tag-peran">'+
+      (g.jumlah?g.jumlah+' orang':'belum ada')+'</span></button>';}).join('')+cocok.map(function(a){
     return '<button type="button" data-tag="'+esc(usernameAkun(a).replace(/^@/,''))+'"><span><b>'+
       esc(namaAkun(a))+'</b> <span class="tag-user">'+esc(usernameAkun(a))+
       '</span></span><span class="tag-peran">'+esc(peranAkun(a))+'</span></button>';}).join('');
