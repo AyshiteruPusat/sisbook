@@ -1926,17 +1926,40 @@ stroke-linecap="round" stroke-linejoin="round"/>
       return {kelas:'kerja',label:'Sedang kerja',sub:'Tidak ada kendala'};
     return {kelas:'kosong',label:'Belum ada laporan',
       sub:'Belum ada laporan tanggal ini'};}
+  /* Kolom Garapan hanya kategori, bukan judul tugas. Judul tugas
+     (gambar jerapah, caption IG, analisa gambar) masuk popup
+     detail kategorinya: Buat Gambar, Sosial Media, dan seterusnya. */
+  var URUTAN_KATEGORI=['Airdrop','Trading','Sosial Media pr.social',
+    'Sosial Media','Buat Gambar','Buat Video','Menulis','Microstock',
+    'Freelance','YouTube','Lainnya'];
+  function kategoriGarapan(teksKategori,teksJudul){
+    var k=String(teksKategori||'').toLowerCase();
+    var j=String(teksJudul||'').toLowerCase();
+    var s=k+' '+j;
+    if(/pr\.?\s*social/.test(s))return 'Sosial Media pr.social';
+    if(/airdrop|giveaway|testnet|faucet|quest/.test(s))return 'Airdrop';
+    if(/trading|forex|saham|kripto|crypto|emas|gold|backtest|paper|racikan|signal|sinyal|chart|analisa pasar/.test(s))return 'Trading';
+    if(/gambar|foto|ilustrasi|poster|logo|desain|image|analisa gambar|edit foto/.test(s))return 'Buat Gambar';
+    if(/video|klip|clip|reels|tiktok|shorts|edit video/.test(s))return 'Buat Video';
+    if(/caption|instagram|\big\b|facebook|threads|posting|konten sosmed|sosial media|social media/.test(s))return 'Sosial Media';
+    if(/microstock|shutterstock|adobe stock/.test(s))return 'Microstock';
+    if(/youtube/.test(s))return 'YouTube';
+    if(/menulis|artikel|blog|kaskus|idntimes/.test(s))return 'Menulis';
+    if(/freelance|projects\.co|fiverr|upwork/.test(s))return 'Freelance';
+    /* Kategori tercatat yang sudah rapi dipakai apa adanya. */
+    var rapi=URUTAN_KATEGORI.find(function(x){
+      return x.toLowerCase()===k.trim();});
+    return rapi||'Lainnya';}
   function kelompokGarapan(d,tugas){
-    var daftar=(d.garapan||[]).map(function(g){return {nama:g.nama||'Garapan',tugas:[]};});
+    var peta={};
+    function ambil(nama){if(!peta[nama])peta[nama]={nama:nama,tugas:[]};
+      return peta[nama];}
+    (d.garapan||[]).forEach(function(g){
+      ambil(kategoriGarapan(g.kategori||g.nama,g.nama));});
     tugas.forEach(function(t){
-      var nama=String(t.garapan||'').toLowerCase();
-      var k=daftar.find(function(x){return nama&&
-        String(x.nama).toLowerCase()===nama;});
-      if(!k&&daftar.length===1)k=daftar[0];
-      if(!k){k=daftar.find(function(x){return x.nama==='Tugas lain';});
-        if(!k){k={nama:daftar.length?'Tugas lain':'Tugas',tugas:[]};daftar.push(k);}}
-      k.tugas.push(t);});
-    return daftar;}
+      ambil(kategoriGarapan(t.garapan,t.judul)).tugas.push(t);});
+    return URUTAN_KATEGORI.filter(function(n){return peta[n];})
+      .map(function(n){return peta[n];});}
   function kartuDepanHtml(d,i,pilihKunci){
     var a=d.akun||{};
     var tugas=tugasKaryawan(d),selesai=tugas.filter(tugasSelesai).length;
