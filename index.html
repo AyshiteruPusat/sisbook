@@ -2082,6 +2082,31 @@ stroke-linecap="round" stroke-linejoin="round"/>
       '<button type="button" class="lap-popup-tutup" data-tutup-popup>'+
       'Tutup</button></div></div>';
     tabir.hidden=false;}
+  function bukaPopupKendala(d){
+    /* Popup kendala satu karyawan saja: judul nama karyawan yang
+       diklik, isinya hanya kendala karyawan itu (daftarKendala(d)),
+       tidak dicampur karyawan lain. */
+    var a=d.akun||{},daftar=daftarKendala(d);
+    var tabir=document.getElementById('lapPopupKendala');
+    if(!tabir){tabir=document.createElement('div');
+      tabir.id='lapPopupKendala';tabir.className='lap-popup-tabir';
+      document.body.appendChild(tabir);
+      tabir.addEventListener('click',function(e){
+        if(e.target===tabir||e.target.closest('[data-tutup-popup]'))
+          tabir.hidden=true;});}
+    tabir.innerHTML='<div class="lap-popup" role="dialog" aria-modal="true">'+
+      '<div class="lap-popup-kepala"><div><h4>Kendala — '+
+      teks(a.nama_akun,'Karyawan')+'</h4><p>'+
+      (a.username?teks(a.username)+' · ':'')+daftar.length+
+      ' kendala tercatat</p></div>'+
+      '<button type="button" class="lap-popup-x" data-tutup-popup '+
+      'aria-label="Tutup">×</button></div>'+
+      '<div class="lap-popup-isi">'+kendalaDetailHtml(d)+'</div>'+
+      '<div class="lap-popup-kaki"><small>'+
+      'Hanya kendala '+teks(a.nama_akun,'karyawan ini')+'.</small>'+
+      '<button type="button" class="lap-popup-tutup" data-tutup-popup>'+
+      'Tutup</button></div></div>';
+    tabir.hidden=false;}
   function gambarRingkasDepan(data,wadahId,judulId){
     var wadah=document.getElementById(wadahId||'lapRingkasDepan');if(!wadah)return;
     var judul=document.getElementById(judulId||'lapTanggalJudul');
@@ -2243,6 +2268,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
    var d=MEMBER[Number(kartu.getAttribute('data-i'))];if(!d)return;
    var btn=e.target.closest('[data-bagian]');
    if(btn&&btn.getAttribute('data-bagian')==='popup-garapan'){bukaPopupGarapan(d,btn.getAttribute('data-garapan'));return;}
+   if(btn&&btn.getAttribute('data-bagian')==='kendala'){bukaPopupKendala(d);return;}
     if(btn){bukaDetail(d,btn.getAttribute('data-bagian'),
      btn.getAttribute('data-garapan'));return;}
    terpilihKunci=kunci(d);gambarDaftar();
@@ -2284,6 +2310,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
      var d=ADMIN[Number(kartu.getAttribute('data-i'))];if(!d)return;
      var btn=e.target.closest('[data-bagian]');
      if(btn&&btn.getAttribute('data-bagian')==='popup-garapan'){bukaPopupGarapan(d,btn.getAttribute('data-garapan'));return;}
+     if(btn&&btn.getAttribute('data-bagian')==='kendala'){bukaPopupKendala(d);return;}
       if(btn){bukaDetailAdmin(d,btn.getAttribute('data-bagian'),btn.getAttribute('data-garapan'));return;}
      taTerpilihKunci=kunci(d);gambarDaftarAdmin();
    });
