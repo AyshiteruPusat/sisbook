@@ -910,8 +910,10 @@ button.lap-chip{cursor:pointer}
 .lap-kartu-depan{padding:10px 14px;margin-bottom:8px;border-radius:14px;cursor:default}
 .lap-kartu-depan .lap-ava{width:46px;height:46px;font-size:16px;flex:0 0 46px}
 .lap-kartu-depan .lap-nama{font-size:16.5px;font-weight:850;color:var(--navy)}
-.lap-kartu-depan .lap-user{display:block;margin-top:2px}
-.lap-kartu-depan .lap-user,.lap-aktif{display:inline;font-size:12.5px;margin:0}
+.lap-kartu-depan .lap-identitas{display:flex;flex-direction:column;gap:1px;min-width:0}
+.lap-kartu-depan .lap-nama{line-height:1.2}
+.lap-kartu-depan .lap-user{display:block;font-size:12.5px;margin:0;line-height:1.25}
+.lap-kartu-depan .lap-aktif{display:block;font-size:12.5px;margin:0;line-height:1.25;color:var(--redup);white-space:nowrap}
 .lap-uang{font-size:19px}.lap-cair{font-size:12.5px;margin-top:2px}
 .lap-progres{height:7px;margin:5px 0 0;max-width:110px}
 .lap-depan-judul{font-size:15.5px}
@@ -1898,9 +1900,9 @@ stroke-linecap="round" stroke-linejoin="round"/>
   function aktifLabel(d){var a=d.akun||{};
     var v=a.terakhir_aktif||a.last_active||a.terakhir_laporan;
     if(!v)return 'Terakhir aktif belum tercatat';
-    if(String(v).slice(0,10)===TANGGAL_DATA&&jamWib(v))
-      return 'Terakhir aktif '+jamWib(v)+' WIB';
-    return 'Terakhir aktif '+tanggalWib(v);}
+    var tgl=tanggalWib(v),jam=jamWib(v);
+    if(tgl&&jam)return 'Terakhir aktif '+tgl+', '+jam+' WIB';
+    return 'Terakhir aktif '+(tgl||jam||String(v));}
   function kendalaPertama(d){
     var k=(d.kendala||[])[0];
     if(!k)(d.garapan||[]).forEach(function(g){
@@ -1971,7 +1973,7 @@ stroke-linecap="round" stroke-linejoin="round"/>
     var st=statusDepan(d);
     var persen=target?Math.min(100,Math.round(selesai/target*100)):0;
     var kelompok=kelompokGarapan(d,tugas);
-    var aktif=aktifLabel(d).replace(/^Terakhir aktif /,'aktif ').replace(/ WIB$/,'');
+    var aktif=aktifLabel(d).replace(/^Terakhir aktif /,'Aktif ');
     var garapanBtn=kelompok.length?kelompok.map(function(k,ki){
       var sl=k.tugas.filter(tugasSelesai).length;
       return '<button type="button" class="lap-garapan-btn" '+
@@ -1983,11 +1985,13 @@ stroke-linecap="round" stroke-linejoin="round"/>
       '" data-bagian="kendala">'+st.label+'</button>':
       '<span class="lap-status-depan '+st.kelas+'">'+st.label+'</span>';
     return '<article class="lap-kartu-depan" data-i="'+i+'">'+
-      '<div><div class="lap-orang">'+avatarHtml(a,false)+'<span>'+
+      '<div><div class="lap-orang">'+avatarHtml(a,false)+
+      '<span class="lap-identitas">'+
       '<button type="button" class="lap-bagian lap-nama" data-bagian="biodata">'+
-      teks(a.nama_akun,'Akun Muse')+'</button><br>'+
+      teks(a.nama_akun,'Akun Muse')+'</button>'+
       '<span class="lap-user">'+teks(a.username,'Username belum tercatat')+
-      ' · '+teks(aktif)+'</span></span></div></div>'+
+      '</span><span class="lap-aktif">'+teks(aktif)+
+      '</span></span></div></div>'+
       '<div class="lap-garapan-tombol">'+garapanBtn+'</div>'+
       '<div><div class="lap-uang">'+rupiah(masuk)+'</div>'+
       '<div class="lap-cair">cair '+rupiah(cair)+'</div></div>'+
