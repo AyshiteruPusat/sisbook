@@ -1601,6 +1601,11 @@ stroke-linecap="round" stroke-linejoin="round"/>
      return 'lap-blokir';
    if(/terhubung|aktif|ok/.test(s))return 'lap-ok';
    return 'lap-redup';}
+ function statusLinkSingkat(status){
+   var s=String(status||'Belum tercatat').replace(/\s*\([^)]*\)\s*/g,' ').trim();
+   return s||'Belum tercatat';}
+ function userLinkSingkat(user){
+   return String(user||'').replace(/\s*\([^)]*\)\s*/g,' ').trim();}
  function biodataHtml(d){
    var b=biodataDari(d),sinkron=sinkronBiodata(d);
    var baris='';
@@ -1612,11 +1617,11 @@ stroke-linecap="round" stroke-linejoin="round"/>
      function(l){
        var layanan=l.service||l.layanan||'Layanan';
        var nama=l.accountName||l.nama||l.name||'';
-       var user=l.username||'';
-       var status=l.status?String(l.status):'Belum tercatat';
+       var user=userLinkSingkat(l.username);
+       var status=statusLinkSingkat(l.status);
        return '<li><b>'+esc(layanan)+'</b>'+
          (nama?' — '+esc(nama):'')+
-         (user?' ('+esc(user)+')':'')+
+         (user?' — '+esc(user):'')+
          ' — <span class="'+kelasLink(l.status)+'">'+
          statusManusia(status)+'</span></li>';}).join('')+'</ul>'
      :'<p class="lap-kosong">Belum ada Link Web Terhubung tercatat.</p>';
@@ -2538,13 +2543,13 @@ function linkTerhubungHtml(bio,sinkron){
   var isi=links.length?links.map(function(l){
       var layanan=l.service||l.layanan||'Layanan';
       var nama=l.accountName||l.nama||l.name||'';
-      var user=l.username||'';
+      var user=userLinkSingkat(l.username);
       /* Status apa adanya: bermasalah tampil bermasalah,
          kosong belum tercatat, tidak dikarang terhubung. */
-      var status=l.status?String(l.status):'Belum tercatat';
+      var status=statusLinkSingkat(l.status);
       return '<div class="baris-fakta"><span>'+esc(layanan)+
         '</span><b>'+(nama?esc(nama)+' ':'')+
-        (user?'('+esc(user)+') ':'')+'— '+statusManusia(status)+
+        (user?esc(user)+' ':'')+'— '+statusManusia(status)+
         '</b></div>';}).join('')
     :'<div class="baris-fakta"><span>Link Web Terhubung</span>'+
       '<b>Belum tercatat</b></div>';
