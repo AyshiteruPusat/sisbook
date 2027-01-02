@@ -2565,11 +2565,11 @@ function dataContoh(){return {
    {account_name:'Hendra Kurniawan',username:'kurniawan.hendra2001',status:'Aktif',
     jumlah_laporan:3,terakhir_laporan:'2026-12-30T14:20:00+07:00',ringkasan:''}],
   group:{messages:[
-   {id:'g1',sender:'Boss',role:'boss',text:'Kerjakan riset hari ini, laporkan hasilnya.',
+   {id:'g1',sender:'Mr. Ayshiteru Boss',role:'boss',text:'Kerjakan riset hari ini, laporkan hasilnya.',
     status:'terkirim',created_at:'2026-12-31T08:30:00+07:00'},
    {id:'g2',sender:'Bernard Wijaya',role:'employee',text:'Siap Boss, sedang dikerjakan.',
     status:'selesai',created_at:'2026-12-31T08:32:00+07:00'},
-   {id:'g3',sender:'Boss',role:'boss',text:'Perintah contoh yang masih antre.',
+   {id:'g3',sender:'Mr. Ayshiteru Boss',role:'boss',text:'Perintah contoh yang masih antre.',
     status:'antre',created_at:'2026-12-31T09:00:00+07:00'}]},
   jaringan:{connections:[
    {name:'Bernard Wijaya',username:'bernard.wijaya_',status:'Terhubung',rule:'Penuh'},
@@ -3031,9 +3031,18 @@ function gambarInfoGrup(){
     b.classList.toggle('aktif',b.getAttribute('data-wa-tab')===waTabAktif);});
   var d=$('waInfoDetail'),html='';
   if(waTabAktif==='anggota'){
+    /* Nama Boss lengkap seperti di chat (Boss 2 Jan 2027):
+       ambil nama pengirim pesan Boss dari data grup, jangan
+       cuma "Boss". Bawaan nama lengkap pemilik. */
+    var namaBoss='Mr. Ayshiteru Boss';
+    daftar(DATA&&DATA.group&&DATA.group.messages).forEach(function(m){
+      var peran=String(ambil(m,['role','peran','sender_role'])||'').toLowerCase();
+      var nama=String(ambil(m,['sender','nama','from','sender_name'])||'').trim();
+      if(/boss|owner|user/.test(peran)&&nama&&!/^boss$/i.test(nama))
+        namaBoss=nama.replace(/^Mister\s+/i,'Mr. ');});
     var barisBoss='<div class="wa-item" style="cursor:default;box-sizing:border-box">'+
-      '<span class="wa-ava">B</span>'+
-      '<span style="flex:1;min-width:0"><span class="wa-nama-baris"><span class="wa-nama">Boss</span>'+
+      '<span class="wa-ava">'+esc(inisial(namaBoss))+'</span>'+
+      '<span style="flex:1;min-width:0"><span class="wa-nama-baris"><span class="wa-nama">'+esc(namaBoss)+'</span>'+
       '<span class="wa-peran admin">★ Boss</span></span>'+
       '<span class="wa-sub">Pemilik grup</span></span></div>';
     html=barisBoss+(akun.length?akun.map(function(a){
